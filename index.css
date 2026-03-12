@@ -1,0 +1,19 @@
+.offcanvas-md{
+    --bs-offcanvas-width: 390px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+@media(min-width: 760px){
+    .offcanvas-md{
+        position: static;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+}
+
+.side-tag{
+    font-size: 0.8rem;
+}
