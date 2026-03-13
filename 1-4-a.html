@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke pembahasan yang sangat legendaris: <strong data-path-to-node="0" data-index-in-node="60"><code data-path-to-node="0" data-index-in-node="60">var</code></strong>.</p>
+                <p data-path-to-node="1">Meskipun di materi <strong data-path-to-node="1" data-index-in-node="19">ES6+</strong> tadi kita sempat singgung kalau <code data-path-to-node="1" data-index-in-node="56">var</code> sudah mulai ditinggalkan dan diganti oleh <code data-path-to-node="1" data-index-in-node="102">let</code> serta <code data-path-to-node="1" data-index-in-node="112">const</code>, kamu <strong data-path-to-node="1" data-index-in-node="124">wajib</strong> paham cara kerja <code data-path-to-node="1" data-index-in-node="147">var</code>. Kenapa? Karena di dunia kerja, kamu pasti akan ketemu kode-kode lama (legacy code), apalagi kalau kamu sedang membedah <em data-path-to-node="1" data-index-in-node="271">plugin</em> WordPress atau <em data-path-to-node="1" data-index-in-node="293">template</em> lama yang masih pakai gaya lama.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu <code data-path-to-node="3" data-index-in-node="11">var</code>?</h3>
+                <p data-path-to-node="4"><code data-path-to-node="4" data-index-in-node="0">var</code> (singkatan dari <em data-path-to-node="4" data-index-in-node="20">variable</em>) adalah cara paling pertama dan paling lama untuk mendeklarasikan variabel di JavaScript sejak bahasa ini lahir.</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Contoh Penulisan:</strong></p>
+                <div class="code-block ng-tns-c2107590554-265 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ2gM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-265 ng-star-inserted"><span class="ng-tns-c2107590554-265">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-265 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-265">
+                <div class="animated-opacity ng-tns-c2107590554-265">
+                <pre class="ng-tns-c2107590554-265"><code class="code-container formatted ng-tns-c2107590554-265" data-test-id="code-content"><span class="hljs-keyword">var</span> nama = <span class="hljs-string">"Bro Developer"</span>;
+                <span class="hljs-keyword">var</span> totalBuku = <span class="hljs-number">10</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Sifat "Ajaib" (dan Bahaya) dari <code data-path-to-node="8" data-index-in-node="35">var</code></h3>
+                <p data-path-to-node="9">Ada tiga hal utama yang membedakan <code data-path-to-node="9" data-index-in-node="35">var</code> dengan variabel modern (<code data-path-to-node="9" data-index-in-node="63">let</code>/<code data-path-to-node="9" data-index-in-node="67">const</code>). Sebagai orang yang biasa pakai PHP, bagian ini mungkin terasa agak aneh:</p>
+                <h4 data-path-to-node="10">A. Function Scope (Bukan Block Scope)</h4>
+                <p data-path-to-node="11">Di JavaScript, <code data-path-to-node="11" data-index-in-node="15">var</code> itu tidak peduli dengan kurung kurawal <code data-path-to-node="11" data-index-in-node="58">{ }</code> milik <code data-path-to-node="11" data-index-in-node="68">if</code>, <code data-path-to-node="11" data-index-in-node="72">for</code>, atau <code data-path-to-node="11" data-index-in-node="82">while</code>. Dia hanya peduli pada <strong data-path-to-node="11" data-index-in-node="111">Function</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-266 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ2wM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-266 ng-star-inserted"><span class="ng-tns-c2107590554-266">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-266 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-266">
+                <div class="animated-opacity ng-tns-c2107590554-266">
+                <pre class="ng-tns-c2107590554-266"><code class="code-container formatted ng-tns-c2107590554-266" data-test-id="code-content"><span class="hljs-keyword">if</span> (<span class="hljs-literal">true</span>) {
+                    <span class="hljs-keyword">var</span> hobi = <span class="hljs-string">"Coding"</span>;
+                }
+
+                <span class="hljs-built_in">console</span>.log(hobi); <span class="hljs-comment">// Output: "Coding" (Tetap muncul!)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="13">Di PHP atau bahasa lain, variabel <code data-path-to-node="13" data-index-in-node="34">hobi</code> harusnya mati di dalam <code data-path-to-node="13" data-index-in-node="62">if</code>. Tapi dengan <code data-path-to-node="13" data-index-in-node="78">var</code>, dia "bocor" ke luar. Ini sering bikin <em data-path-to-node="13" data-index-in-node="121">bug</em> kalau kamu nggak hati-hati.</p>
+                <h4 data-path-to-node="14">B. Bisa Dideklarasikan Ulang (Re-declaration)</h4>
+                <p data-path-to-node="15">Dengan <code data-path-to-node="15" data-index-in-node="7">var</code>, kamu bisa membuat variabel dengan nama yang sama berkali-kali tanpa diprotes oleh browser.</p>
+                <div class="code-block ng-tns-c2107590554-267 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ3AM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-267 ng-star-inserted"><span class="ng-tns-c2107590554-267">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-267 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-267">
+                <div class="animated-opacity ng-tns-c2107590554-267">
+                <pre class="ng-tns-c2107590554-267"><code class="code-container formatted ng-tns-c2107590554-267" data-test-id="code-content"><span class="hljs-keyword">var</span> mobil = <span class="hljs-string">"Avanza"</span>;
+                <span class="hljs-keyword">var</span> mobil = <span class="hljs-string">"Tesla"</span>; <span class="hljs-comment">// Tidak error!</span>
+
+                <span class="hljs-built_in">console</span>.log(mobil); <span class="hljs-comment">// Output: "Tesla"</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="17">Bayangkan kalau kodinganmu sudah ribuan baris di project Blog Personal-mu, lalu kamu nggak sengaja pakai nama variabel yang sama. <code data-path-to-node="17" data-index-in-node="130">var</code> bakal menimpa data lamamu tanpa peringatan.</p>
+                <h4 data-path-to-node="18">C. Hoisting (Pengangkatan)</h4>
+                <p data-path-to-node="19">Ini yang paling unik. JavaScript akan menarik semua deklarasi <code data-path-to-node="19" data-index-in-node="62">var</code> ke paling atas kode sebelum dijalankan.</p>
+                <div class="code-block ng-tns-c2107590554-268 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ3QM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-268 ng-star-inserted"><span class="ng-tns-c2107590554-268">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-268 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-268">
+                <div class="animated-opacity ng-tns-c2107590554-268">
+                <pre class="ng-tns-c2107590554-268"><code class="code-container formatted ng-tns-c2107590554-268" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(pesan); <span class="hljs-comment">// Output: undefined (Bukan error!)</span>
+                <span class="hljs-keyword">var</span> pesan = <span class="hljs-string">"Halo Bro"</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="21">Secara logika, harusnya error karena <code data-path-to-node="21" data-index-in-node="37">pesan</code> belum dibuat. Tapi karena <strong data-path-to-node="21" data-index-in-node="69">Hoisting</strong>, JS menganggap variabelnya sudah ada tapi belum ada isinya.</p>
+                <hr data-path-to-node="22" />
+                <h3 data-path-to-node="23">3. Kenapa Dulu Orang Pakai <code data-path-to-node="23" data-index-in-node="27">var</code>?</h3>
+                <p data-path-to-node="24">Dulu tidak ada pilihan lain! Sebelum tahun 2015 (ES6), <code data-path-to-node="24" data-index-in-node="55">var</code> adalah satu-satunya cara. Itulah kenapa kodingan JS jaman dulu kelihatan penuh dengan <code data-path-to-node="24" data-index-in-node="145">var</code>.</p>
+                <hr data-path-to-node="25" />
+                <h3 data-path-to-node="26">4. Kapan Harus Pakai <code data-path-to-node="26" data-index-in-node="21">var</code> Sekarang?</h3>
+                <p data-path-to-node="27">Jawabannya: <strong data-path-to-node="27" data-index-in-node="12">Hampir tidak pernah.</strong></p>
+                <p data-path-to-node="28">Di era pengembangan modern:</p>
+                <ul data-path-to-node="29">
+                <li>
+                <p data-path-to-node="29,0,0">Gunakan <code data-path-to-node="29,0,0" data-index-in-node="8">const</code> untuk data yang tidak akan berubah.</p>
+                </li>
+                <li>
+                <p data-path-to-node="29,1,0">Gunakan <code data-path-to-node="29,1,0" data-index-in-node="8">let</code> untuk data yang nilainya bisa berubah.</p>
+                </li>
+                </ul>
+                <p data-path-to-node="30">Menggunakan <code data-path-to-node="30" data-index-in-node="12">var</code> sekarang dianggap sebagai <em data-path-to-node="30" data-index-in-node="42">bad practice</em> karena sifatnya yang sulit diprediksi (bocor scope dan hoisting).</p>
+                <hr data-path-to-node="31" />
+                <h3 data-path-to-node="32">Tips buat Workflow Kamu (2 Laptop &amp; GitHub)</h3>
+                <p data-path-to-node="33">Kalau kamu sedang belajar dari tutorial lama atau buka kodingan <em data-path-to-node="33" data-index-in-node="64">legacy</em>, dan kamu melihat banyak <code data-path-to-node="33" data-index-in-node="96">var</code>, saran saya: <strong data-path-to-node="33" data-index-in-node="113">Coba ubah ke <code data-path-to-node="33" data-index-in-node="126">let</code> atau <code data-path-to-node="33" data-index-in-node="135">const</code></strong>.</p>
+                <p data-path-to-node="34">Jika setelah diubah kodenya jadi error (misal karena variabelnya jadi tidak terbaca di luar blok), itu tandanya struktur kodenya kurang rapi dan perlu diperbaiki. Ini adalah cara bagus buat melatih insting kodingmu agar lebih bersih (clean code).</p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

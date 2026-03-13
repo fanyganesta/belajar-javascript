@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p>Ini adalah bagian yang paling seru karena kita akan membahas bagaimana "suasana kerja" di dalam browser saat kodingan JavaScript-mu mulai dieksekusi.</p>
+                <p>Kalau JS Engine (seperti V8) adalah <strong data-path-to-node="1" data-index-in-node="36">mesinnya</strong>, maka Browser adalah <strong data-path-to-node="1" data-index-in-node="66">pabriknya</strong>. Di dalam pabrik ini, ada banyak bagian yang bekerja serempak. Kita menyebut ekosistem ini sebagai <strong data-path-to-node="1" data-index-in-node="175">JavaScript Runtime Environment</strong>.</p>
+                <p>Ada 4 komponen utama yang harus kamu pahami agar tidak bingung saat ngoding nanti:</p>
+                <h2 data-path-to-node="4">1. Memory Heap &amp; Call Stack</h2>
+                <p data-path-to-node="5">Ini adalah bagian internal dari JS Engine yang kita bahas tadi:</p>
+                <ul data-path-to-node="6">
+                <li>
+                <p data-path-to-node="6,0,0"><strong data-path-to-node="6,0,0" data-index-in-node="0">Memory Heap:</strong> Tempat menyimpan variabel, objek, dan fungsi yang kamu buat.</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,1,0"><strong data-path-to-node="6,1,0" data-index-in-node="0">Call Stack:</strong> Tempat mencatat baris kode mana yang sedang dijalankan. JS itu bersifat <em data-path-to-node="6,1,0" data-index-in-node="84">Single-Threaded</em>, artinya dia cuma bisa mengerjakan <strong data-path-to-node="6,1,0" data-index-in-node="135">satu hal dalam satu waktu</strong>. Kalau fungsi A memanggil fungsi B, maka fungsi B ditumpuk di atas fungsi A.</p>
+                </li>
+                </ul>
+                <h2 data-path-to-node="8">2. Web APIs (Senjata Tambahan Browser)</h2>
+                <p data-path-to-node="9">Karena JS aslinya "lemah" (tidak bisa akses timer, tidak bisa akses database, tidak bisa akses internet sendirian), maka Browser meminjamkan kekuatannya lewat <strong data-path-to-node="9" data-index-in-node="159">Web APIs</strong>. Contohnya:</p>
+                <ul data-path-to-node="10">
+                <li>
+                <p data-path-to-node="10,0,0"><code data-path-to-node="10,0,0" data-index-in-node="0">DOM API</code>: Untuk manipulasi HTML (seperti <code data-path-to-node="10,0,0" data-index-in-node="40">classList</code> atau <code data-path-to-node="10,0,0" data-index-in-node="55">parentElement</code> yang kamu tanya sebelumnya).</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,1,0"><code data-path-to-node="10,1,0" data-index-in-node="0">setTimeout</code>: Untuk membuat delay.</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,2,0"><code data-path-to-node="10,2,0" data-index-in-node="0">Fetch / XMLHttpRequest</code>: Untuk mengambil data dari server (seperti saat kamu pakai PHP).</p>
+                </li>
+                </ul>
+                <h2 data-path-to-node="12">3. Callback Queue &amp; Microtask Queue</h2>
+                <p data-path-to-node="13">Bayangkan ini sebagai <strong data-path-to-node="13" data-index-in-node="22">antrean</strong>. Ketika sebuah proses di Web API selesai (misalnya timer 3 detik sudah habis), hasilnya tidak langsung masuk ke Call Stack (karena nanti bisa merusak urutan kode yang lagi jalan). Hasil itu akan masuk ke antrean ini dulu.</p>
+                <h2 data-path-to-node="15">4. The Event Loop (Sang Konduktor)</h2>
+                <p data-path-to-node="16">Ini adalah rahasia terbesar kenapa JavaScript bisa terlihat melakukan banyak hal sekaligus padahal dia cuma punya satu tangan (single-threaded).</p>
+                <p data-path-to-node="17">Tugas <strong data-path-to-node="17" data-index-in-node="6">Event Loop</strong> sangat sederhana:</p>
+                <ol start="1" data-path-to-node="18">
+                <li>
+                <p data-path-to-node="18,0,0">Dia terus menerus mengecek: <em data-path-to-node="18,0,0" data-index-in-node="28">"Apakah Call Stack kosong?"</em></p>
+                </li>
+                <li>
+                <p data-path-to-node="18,1,0">Kalau <strong data-path-to-node="18,1,0" data-index-in-node="6">Call Stack kosong</strong>, dia akan melihat ke <strong data-path-to-node="18,1,0" data-index-in-node="45">Callback Queue</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="18,2,0">Kalau ada antrean di sana, dia akan mengambil antrean pertama dan memasukkannya ke Call Stack untuk dijalankan.</p>
+                </li>
+                </ol>
+                <h2 data-path-to-node="20">Contoh Skenario Biar Kebayang:</h2>
+                <p data-path-to-node="21">Coba perhatikan kode "jebakan" ini:</p>
+                <div class="code-block ng-tns-c2107590554-76 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahcKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQcw">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-76 ng-star-inserted"><span class="ng-tns-c2107590554-76">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-76 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-76">
+                <div class="animated-opacity ng-tns-c2107590554-76">
+                <pre class="ng-tns-c2107590554-76"><code class="code-container formatted ng-tns-c2107590554-76" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Satu"</span>);
+
+                <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function"><span class="hljs-keyword">function</span>() </span>{
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Dua (dari timer)"</span>);
+                }, <span class="hljs-number">0</span>); <span class="hljs-comment">// Delay 0 milidetik</span>
+
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Tiga"</span>);
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="23"><strong data-path-to-node="23" data-index-in-node="0">Hasilnya bukan 1, 2, 3. Tapi: 1, 3, 2.</strong> Kok bisa? Padahal delay-nya 0?</p>
+                <ol start="1" data-path-to-node="24">
+                <li>
+                <p data-path-to-node="24,0,0"><code data-path-to-node="24,0,0" data-index-in-node="0">console.log("Satu")</code> masuk ke <strong data-path-to-node="24,0,0" data-index-in-node="29">Call Stack</strong> &rarr; Muncul di layar &rarr; Selesai (dibuang dari stack).</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,1,0"><code data-path-to-node="24,1,0" data-index-in-node="0">setTimeout</code> masuk ke <strong data-path-to-node="24,1,0" data-index-in-node="20">Call Stack</strong>. Karena ini bagian dari <strong data-path-to-node="24,1,0" data-index-in-node="55">Web API</strong>, Browser mengambil alih dan menjalankan timernya di luar stack. Karena 0ms, dia langsung selesai dan masuk ke <strong data-path-to-node="24,1,0" data-index-in-node="173">Callback Queue</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,2,0">Tapi, Event Loop melihat <strong data-path-to-node="24,2,0" data-index-in-node="25">Call Stack belum kosong</strong>, karena ada <code data-path-to-node="24,2,0" data-index-in-node="61">console.log("Tiga")</code> yang sedang antre.</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,3,0"><code data-path-to-node="24,3,0" data-index-in-node="0">console.log("Tiga")</code> dijalankan &rarr; Selesai.</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,4,0">Baru setelah Call Stack benar-benar kosong, Event Loop mengambil si "Dua" dari <strong data-path-to-node="24,4,0" data-index-in-node="79">Callback Queue</strong> dan memasukkannya ke <strong data-path-to-node="24,4,0" data-index-in-node="115">Call Stack</strong>.</p>
+                </li>
+                </ol>
+                <h2 data-path-to-node="26">Kenapa Ini Penting Buat Kamu?</h2>
+                <p data-path-to-node="27">Sebagai orang yang sudah terbiasa dengan <strong data-path-to-node="27" data-index-in-node="41">PHP</strong>, kamu harus tahu perbedaannya:</p>
+                <ul data-path-to-node="28">
+                <li>
+                <p data-path-to-node="28,0,0">Di <strong data-path-to-node="28,0,0" data-index-in-node="3">PHP</strong>, biasanya kode berjalan secara <em data-path-to-node="28,0,0" data-index-in-node="38">synchronous</em> (baris 1 selesai, baru baris 2).</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,1,0">Di <strong data-path-to-node="28,1,0" data-index-in-node="3">JavaScript</strong>, banyak hal terjadi secara <em data-path-to-node="28,1,0" data-index-in-node="41">asynchronous</em> (jalan di latar belakang).</p>
+                </li>
+                </ul>
+                <p data-path-to-node="29">Kalau kamu tidak paham cara Browser menjalankan JS ini, kamu bakal bingung kenapa data yang kamu ambil dari API belum muncul padahal kodenya sudah lewat.</p>
+                <h2 data-path-to-node="31">Pembahasan Baru: Render Queue</h2>
+                <p data-path-to-node="32">Selain urusan kode, Browser juga punya <strong data-path-to-node="32" data-index-in-node="39">Render Queue</strong>. Setiap 16.6ms (untuk layar 60Hz), browser mencoba menggambar ulang tampilan (repaint). Kalau JavaScript-mu melakukan perhitungan yang terlalu berat di Call Stack tanpa henti, Browser tidak sempat menggambar, dan akhirnya websitemu terasa "patah-patah" atau <em data-path-to-node="32" data-index-in-node="310">lag</em>.</p>
+
+                <br> <br>
+
+                <p>============================================================</p>
+                <p>============================================================</p>
+
+                <br> <br>
+
+                <p>Bagian ini memang "jantung" dari JavaScript yang membedakannya dengan bahasa lain seperti PHP. Mari kita bedah pelan-pelan dengan analogi yang lebih santai.</p>
+                <h3 data-path-to-node="2">1. Apa itu Web API? (Si Asisten Browser)</h3>
+                <p data-path-to-node="3">Bayangkan JavaScript itu adalah seorang <strong data-path-to-node="3" data-index-in-node="40">Koki</strong> yang hanya punya <strong data-path-to-node="3" data-index-in-node="62">satu tangan</strong> (Single-threaded). Dia cuma bisa memotong bawang atau menggoreng satu per satu.</p>
+                <p data-path-to-node="4"><strong data-path-to-node="4" data-index-in-node="0">Web API</strong> adalah <strong data-path-to-node="4" data-index-in-node="15">Asisten-asisten</strong> di dapur yang disediakan oleh Browser.</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0">Ada asisten bagian <strong data-path-to-node="5,0,0" data-index-in-node="19">Timer</strong> (<code data-path-to-node="5,0,0" data-index-in-node="26">setTimeout</code>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0">Ada asisten bagian <strong data-path-to-node="5,1,0" data-index-in-node="19">Pengambil Bahan</strong> dari pasar/internet (<code data-path-to-node="5,1,0" data-index-in-node="56">fetch</code> atau AJAX).</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,2,0">Ada asisten bagian <strong data-path-to-node="5,2,0" data-index-in-node="19">Pencatat Kejadian</strong> (Event Listeners seperti <code data-path-to-node="5,2,0" data-index-in-node="62">click</code>).</p>
+                </li>
+                </ul>
+                <p data-path-to-node="6"><strong data-path-to-node="6" data-index-in-node="0">Cara kerjanya:</strong> Saat si Koki (JS) bertemu instruksi seperti "Tunggu 5 detik", dia tidak akan berdiri diam mematung selama 5 detik. Dia akan bilang ke <strong data-path-to-node="6" data-index-in-node="149">Asisten Timer</strong>: <em data-path-to-node="6" data-index-in-node="164">"Tolong hitungin 5 detik ya, nanti kalau sudah selesai kasih tahu aku!"</em>. Lalu si Koki lanjut memotong sayur yang lain.</p>
+                <h3 data-path-to-node="8">2. Mengapa Ada Callback Queue? (Ruang Tunggu)</h3>
+                <p data-path-to-node="9">Setelah <strong data-path-to-node="9" data-index-in-node="8">Asisten (Web API)</strong> tadi selesai tugasnya (misalnya sudah 5 detik), dia tidak boleh langsung lari ke meja Koki dan menaruh hasilnya di sana. Kenapa? Karena si Koki mungkin lagi sibuk pegang pisau! Kalau tiba-tiba diganggu, dapur bisa berantakan (error).</p>
+                <p data-path-to-node="10">Maka, ada yang namanya <strong data-path-to-node="10" data-index-in-node="23">Callback Queue</strong> (Ruang Tunggu). Hasil kerja asisten tadi (biasanya berupa fungsi/callback) disuruh antre dulu di sini. Mereka baru boleh masuk ke meja kerja Koki (<strong data-path-to-node="10" data-index-in-node="185">Call Stack</strong>) kalau mejanya sudah benar-benar kosong dan bersih.</p>
+                <h3 data-path-to-node="12">3. Bagaimana Cara Tahu Kode Kita Masuk Mana?</h3>
+                <p data-path-to-node="13">Ini aturan mainnya, Bro. Kamu bisa membedakan mana yang dijalankan langsung dan mana yang harus antre:</p>
+                <h4 data-path-to-node="14">A. Kode yang Dijalankan Langsung (Synchronous)</h4>
+                <p data-path-to-node="15">Semua kode standar seperti perhitungan matematika, variabel, <code data-path-to-node="15" data-index-in-node="61">console.log</code>, atau <code data-path-to-node="15" data-index-in-node="79">if-else</code> akan langsung masuk ke <strong data-path-to-node="15" data-index-in-node="110">Call Stack</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-84 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQgQE">
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-84">
+                <div class="animated-opacity ng-tns-c2107590554-84">
+                <pre class="ng-tns-c2107590554-84"><code class="code-container formatted ng-tns-c2107590554-84" data-test-id="code-content"><span class="hljs-keyword">let</span> a = <span class="hljs-number">10</span>;           <span class="hljs-comment">// Langsung jalan</span>
+                <span class="hljs-built_in">console</span>.log(a);       <span class="hljs-comment">// Langsung jalan</span>
+                <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">sapa</span>() </span>{ ... } <span class="hljs-comment">// Langsung jalan</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <h4 data-path-to-node="17">B. Kode yang Harus Antre (Asynchronous)</h4>
+                <p data-path-to-node="18">Setiap kali kamu melihat fungsi yang memiliki <strong data-path-to-node="18" data-index-in-node="46">"Waktu Tunggu"</strong> atau <strong data-path-to-node="18" data-index-in-node="66">"Menunggu Kejadian"</strong>, itu pasti melewati Web API dan masuk ke Callback Queue.</p>
+                <ul data-path-to-node="19">
+                <li>
+                <p data-path-to-node="19,0,0"><strong data-path-to-node="19,0,0" data-index-in-node="0">Timer:</strong> <code data-path-to-node="19,0,0" data-index-in-node="7">setTimeout(() =&gt; { ... }, 1000)</code></p>
+                </li>
+                <li>
+                <p data-path-to-node="19,1,0"><strong data-path-to-node="19,1,0" data-index-in-node="0">Event:</strong> <code data-path-to-node="19,1,0" data-index-in-node="7">button.addEventListener('click', () =&gt; { ... })</code></p>
+                </li>
+                <li>
+                <p data-path-to-node="19,2,0"><strong data-path-to-node="19,2,0" data-index-in-node="0">Network:</strong> <code data-path-to-node="19,2,0" data-index-in-node="9">fetch('url').then(() =&gt; { ... })</code></p>
+                </li>
+                </ul>
+                <p data-path-to-node="20"><strong data-path-to-node="20" data-index-in-node="0">Ciri-cirinya:</strong> Biasanya ada fungsi di dalam fungsi (callback) yang baru akan jalan <em data-path-to-node="20" data-index-in-node="82">nanti</em> setelah sesuatu selesai.</p>
+                <h3 data-path-to-node="22">Contoh Nyata dalam Dunia Web Developer</h3>
+                <p data-path-to-node="23">Ingat saat kamu mengerjakan <strong data-path-to-node="23" data-index-in-node="28">PHP</strong>? Di PHP, kalau kamu minta data dari database, seluruh website "berhenti" sampai datanya dapat.</p>
+                <p data-path-to-node="24">Di <strong data-path-to-node="24" data-index-in-node="3">JavaScript</strong>:</p>
+                <ol start="1" data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0">Kamu minta data ke server lewat <code data-path-to-node="25,0,0" data-index-in-node="32">fetch</code> (<strong data-path-to-node="25,0,0" data-index-in-node="39">Web API</strong> yang kerja).</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0">Sambil nunggu data datang, JS tetap bisa menjalankan animasi atau menerima input ketikan user (<strong data-path-to-node="25,1,0" data-index-in-node="95">Call Stack</strong> tetap jalan).</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0">Begitu data datang, perintah untuk menampilkan data itu antre di <strong data-path-to-node="25,2,0" data-index-in-node="65">Callback Queue</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,3,0">Begitu kamu berhenti ngetik atau animasi selesai, <strong data-path-to-node="25,3,0" data-index-in-node="50">Event Loop</strong> memasukkan data tadi ke layar.</p>
+                </li>
+                </ol>
+                <h3 data-path-to-node="27">Kesimpulan Sederhana:</h3>
+                <ul data-path-to-node="28">
+                <li>
+                <p data-path-to-node="28,0,0"><strong data-path-to-node="28,0,0" data-index-in-node="0">Call Stack:</strong> Meja kerja utama (cuma bisa satu tugas).</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,1,0"><strong data-path-to-node="28,1,0" data-index-in-node="0">Web API:</strong> Asisten yang membantu tugas di luar meja (nunggu, ambil data).</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,2,0"><strong data-path-to-node="28,2,0" data-index-in-node="0">Callback Queue:</strong> Pintu antrean sebelum balik ke meja kerja.</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,3,0"><strong data-path-to-node="28,3,0" data-index-in-node="0">Event Loop:</strong> Satpam yang mengizinkan antrean masuk kalau meja kerja sudah kosong.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

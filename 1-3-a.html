@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke pondasi paling dasar dari kode JavaScript: <strong data-path-to-node="0" data-index-in-node="68">Statement</strong> (Pernyataan). Kalau di bahasa manusia, <em data-path-to-node="0" data-index-in-node="117">statement</em> itu ibarat satu kalimat utuh yang diakhiri tanda titik.</p>
+                <p data-path-to-node="1">Di JavaScript, <em data-path-to-node="1" data-index-in-node="15">statement</em> adalah instruksi yang kita berikan kepada komputer untuk melakukan sesuatu.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Statement? (Perintah Kerja)</h3>
+                <p data-path-to-node="4">Bayangkan kamu sedang memberikan instruksi ke asistenmu.</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><em data-path-to-node="5,0,0" data-index-in-node="0">"Ambilkan kopi."</em> (Satu perintah/statement)</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><em data-path-to-node="5,1,0" data-index-in-node="0">"Taruh gula dua sendok."</em> (Statement kedua)</p>
+                </li>
+                </ul>
+                <p data-path-to-node="6">Dalam kodingan, setiap baris yang memerintahkan komputer untuk beraksi disebut statement.</p>
+                <p data-path-to-node="7"><strong data-path-to-node="7" data-index-in-node="0">Contoh:</strong></p>
+                <div class="code-block ng-tns-c2107590554-180 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ2AI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-180 ng-star-inserted"><span class="ng-tns-c2107590554-180">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-180 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-180">
+                <div class="animated-opacity ng-tns-c2107590554-180">
+                <pre class="ng-tns-c2107590554-180"><code class="code-container formatted ng-tns-c2107590554-180" data-test-id="code-content"><span class="hljs-keyword">let</span> x = <span class="hljs-number">10</span>;           <span class="hljs-comment">// Statement 1: Deklarasi variabel</span>
+                <span class="hljs-keyword">let</span> y = <span class="hljs-number">20</span>;           <span class="hljs-comment">// Statement 2: Deklarasi variabel</span>
+                <span class="hljs-keyword">let</span> z = x + y;        <span class="hljs-comment">// Statement 3: Melakukan perhitungan</span>
+                <span class="hljs-built_in">console</span>.log(z);       <span class="hljs-comment">// Statement 4: Menampilkan hasil</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="9">Setiap baris di atas adalah satu perintah yang dieksekusi secara berurutan oleh <strong data-path-to-node="9" data-index-in-node="80">JS Engine</strong> dari atas ke bawah.</p>
+                <h3 data-path-to-node="11">2. Semicolon (Titik Koma <code data-path-to-node="11" data-index-in-node="25">;</code>)</h3>
+                <p data-path-to-node="12">Di PHP, kamu <strong data-path-to-node="12" data-index-in-node="13">wajib</strong> pakai titik koma di akhir baris, kalau tidak kodenya bakal error (<em data-path-to-node="12" data-index-in-node="85">syntax error</em>).</p>
+                <p data-path-to-node="13">Di JavaScript, titik koma itu <strong data-path-to-node="13" data-index-in-node="30">opsional tapi sangat disarankan</strong>. JS punya fitur namanya <em data-path-to-node="13" data-index-in-node="86">Automatic Semicolon Insertion</em> (ASI), di mana browser akan otomatis "menebak" di mana akhir kalimatmu.</p>
+                <p data-path-to-node="14"><strong data-path-to-node="14" data-index-in-node="0">Tapi hati-hati, Bro:</strong></p>
+                <ul data-path-to-node="15">
+                <li>
+                <p data-path-to-node="15,0,0"><strong data-path-to-node="15,0,0" data-index-in-node="0">Gaya Lama (seperti PHP):</strong> Selalu pakai <code data-path-to-node="15,0,0" data-index-in-node="38">;</code> di akhir. Ini paling aman agar tidak terjadi error yang aneh-aneh.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,0"><strong data-path-to-node="15,1,0" data-index-in-node="0">Gaya Modern:</strong> Banyak developer sekarang mulai meninggalkan <code data-path-to-node="15,1,0" data-index-in-node="58">;</code> untuk membuat kode kelihatan lebih bersih.</p>
+                </li>
+                </ul>
+                <blockquote data-path-to-node="16">
+                <p data-path-to-node="16,0"><strong data-path-to-node="16,0" data-index-in-node="0">Saran saya:</strong> Karena kamu terbiasa dengan PHP, tetaplah pakai <code data-path-to-node="16,0" data-index-in-node="60">;</code> dulu supaya konsisten dan menghindari <em data-path-to-node="16,0" data-index-in-node="100">bug</em> yang sulit dicari.</p>
+                </blockquote>
+                <h3 data-path-to-node="18">3. White Space (Spasi Kosong)</h3>
+                <p data-path-to-node="19">JavaScript sangat santai soal spasi. Kamu mau kasih spasi satu atau sepuluh, JS tetap membacanya sama.</p>
+                <div class="code-block ng-tns-c2107590554-181 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ2QI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-181 ng-star-inserted"><span class="ng-tns-c2107590554-181">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-181 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-181">
+                <div class="animated-opacity ng-tns-c2107590554-181">
+                <pre class="ng-tns-c2107590554-181"><code class="code-container formatted ng-tns-c2107590554-181" data-test-id="code-content"><span class="hljs-comment">// Ini sama saja bagi JS:</span>
+                <span class="hljs-keyword">let</span> nama=<span class="hljs-string">"Bro"</span>;
+                <span class="hljs-keyword">let</span> nama   =   <span class="hljs-string">"Bro"</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="21"><strong data-path-to-node="21" data-index-in-node="0">Tips Rapih:</strong> Gunakan spasi untuk membuat kodemu enak dibaca. Seperti yang kita bahas di bagian <strong data-path-to-node="21" data-index-in-node="94">Prettier</strong> tadi, biarkan text editor yang merapikan spasi ini secara otomatis untukmu.</p>
+                <h3 data-path-to-node="23">4. Code Blocks (Kurung Kurawal <code data-path-to-node="23" data-index-in-node="31">{ }</code>)</h3>
+                <p data-path-to-node="24">Kadang kita ingin mengelompokkan beberapa statement untuk dijalankan bersama-sama (misal dalam <code data-path-to-node="24" data-index-in-node="95">if</code> atau <code data-path-to-node="24" data-index-in-node="103">function</code>). Kelompok ini disebut <strong data-path-to-node="24" data-index-in-node="135">Code Block</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-182 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ2gI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-182 ng-star-inserted"><span class="ng-tns-c2107590554-182">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-182 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-182">
+                <div class="animated-opacity ng-tns-c2107590554-182">
+                <pre class="ng-tns-c2107590554-182"><code class="code-container formatted ng-tns-c2107590554-182" data-test-id="code-content"><span class="hljs-keyword">if</span> (x &gt; <span class="hljs-number">5</span>) {
+                <span class="hljs-comment">// Semua di dalam sini adalah satu blok statement</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"X lebih besar dari 5"</span>);
+                alert(<span class="hljs-string">"Peringatan!"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="26" />
+                <h3 data-path-to-node="27">5. Komentar (Catatan untuk Diri Sendiri)</h3>
+                <p data-path-to-node="28">Sebagai developer yang sering pindah laptop, kamu pasti butuh catatan supaya tidak bingung saat baca kode lama.</p>
+                <ul data-path-to-node="29">
+                <li>
+                <p data-path-to-node="29,0,0"><code data-path-to-node="29,0,0" data-index-in-node="0">//</code> : Komentar satu baris (seperti di PHP).</p>
+                </li>
+                <li>
+                <p data-path-to-node="29,1,0"><code data-path-to-node="29,1,0" data-index-in-node="0">/* ... */</code> : Komentar banyak baris (seperti di PHP).</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-183 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ2wI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-183 ng-star-inserted"><span class="ng-tns-c2107590554-183">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-183 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-183">
+                <div class="animated-opacity ng-tns-c2107590554-183">
+                <pre class="ng-tns-c2107590554-183"><code class="code-container formatted ng-tns-c2107590554-183" data-test-id="code-content"><span class="hljs-comment">// Ini perintah untuk menampilkan nama (Hanya catatan, tidak dijalankan)</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Halo Bro!"</span>); 
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="31" />
+                <h3 data-path-to-node="32">Hubungannya dengan Workflow Kamu</h3>
+                <p data-path-to-node="33">Saat kamu bikin file JS di VS Code nanti, setiap kali kamu menulis perintah, ingatlah bahwa itu adalah sebuah <strong data-path-to-node="33" data-index-in-node="110">Statement</strong>. Kalau kamu lupa kasih titik koma atau salah tulis kurung kurawal, si "Satpam" (ESLint) di VS Code akan langsung kasih tahu.</p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

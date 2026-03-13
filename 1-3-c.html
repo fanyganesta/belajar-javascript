@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Bahasan mengenai <strong data-path-to-node="0" data-index-in-node="28">Semicolon</strong> (titik koma <code data-path-to-node="0" data-index-in-node="50">;</code>) ini sebenarnya cukup "kontroversial" di dunia JavaScript, beda banget sama di <strong data-path-to-node="0" data-index-in-node="131">PHP</strong> yang aturannya sangat kaku.</p>
+                <p data-path-to-node="1">Mari kita bahas mendalam tapi tetap santai.</p>
+                <h3 data-path-to-node="3">1. Apa Fungsi Semicolon di JavaScript?</h3>
+                <p data-path-to-node="4">Sama seperti di PHP, semicolon digunakan untuk <strong data-path-to-node="4" data-index-in-node="47">memisahkan antar statement</strong>. Dia memberi tahu JS Engine: <em data-path-to-node="4" data-index-in-node="103">"Instruksi ini sudah selesai, silakan lanjut ke instruksi berikutnya."</em></p>
+                <h3 data-path-to-node="6">2. Semicolon: Wajib atau Opsional?</h3>
+                <p data-path-to-node="7">Ini bedanya sama PHP. Di PHP, kalau kamu lupa <code data-path-to-node="7" data-index-in-node="46">;</code>, kodinganmu pasti <em data-path-to-node="7" data-index-in-node="66">error</em>. Di JavaScript, semicolon itu <strong data-path-to-node="7" data-index-in-node="102">opsional</strong>.</p>
+                <p data-path-to-node="8">JavaScript punya fitur keren (tapi kadang menjebak) bernama <strong data-path-to-node="8" data-index-in-node="60">ASI (Automatic Semicolon Insertion)</strong>. Jadi, kalau kamu lupa tulis <code data-path-to-node="8" data-index-in-node="125">;</code>, si Browser atau Node.js bakal otomatis "nambahin" titik koma di belakang layar saat kode dijalankan.</p>
+                <p data-path-to-node="9"><strong data-path-to-node="9" data-index-in-node="0">Contoh:</strong>&nbsp;</p>
+                <div class="code-block ng-tns-c2107590554-206 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQjQM">
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-206">
+                <div class="animated-opacity ng-tns-c2107590554-206">
+                <pre class="ng-tns-c2107590554-206"><code class="code-container formatted ng-tns-c2107590554-206" data-test-id="code-content"><span class="hljs-comment">// Tanpa semicolon (tetap jalan)</span>
+                <span class="hljs-keyword">let</span> nama = <span class="hljs-string">"Bro"</span>
+                <span class="hljs-built_in">console</span>.log(nama)
+
+                <span class="hljs-comment">// Pakai semicolon (juga jalan)</span>
+                <span class="hljs-keyword">let</span> pekerjaan = <span class="hljs-string">"Web Dev"</span>;
+                <span class="hljs-built_in">console</span>.log(pekerjaan);
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="11" />
+                <h3 data-path-to-node="12">3. Kapan ASI (Otomatisasi) Bisa Berbahaya?</h3>
+                <p data-path-to-node="13">Walaupun kelihatan membantu, ASI kadang salah tebak. Ini yang sering bikin <em data-path-to-node="13" data-index-in-node="75">bug</em> misterius.</p>
+                <p data-path-to-node="14"><strong data-path-to-node="14" data-index-in-node="0">Contoh Kasus "Jebakan":</strong></p>
+                <div class="code-block ng-tns-c2107590554-207 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQjgM">
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-207">
+                <div class="animated-opacity ng-tns-c2107590554-207">
+                <pre class="ng-tns-c2107590554-207"><code class="code-container formatted ng-tns-c2107590554-207" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">ambilData</span>() </span>{
+                <span class="hljs-keyword">return</span>
+                {
+                    <span class="hljs-attr">status</span>: <span class="hljs-string">"Sukses"</span>
+                }
+                }
+
+                <span class="hljs-built_in">console</span>.log(ambilData()); 
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="16">Kamu mungkin berharap hasilnya <code data-path-to-node="16" data-index-in-node="31">{status: "Sukses"}</code>. Tapi karena ada <em data-path-to-node="16" data-index-in-node="67">enter</em> setelah <code data-path-to-node="16" data-index-in-node="81">return</code>, JS Engine otomatis nambahin <code data-path-to-node="16" data-index-in-node="117">;</code> tepat setelah kata <code data-path-to-node="16" data-index-in-node="138">return</code>. Hasilnya? Fungsinya mengembalikan <code data-path-to-node="16" data-index-in-node="180">undefined</code> dan kode di bawahnya tidak pernah dijalankan.</p>
+                <h3 data-path-to-node="18">4. Mana yang Harus Kamu Pilih?</h3>
+                <p data-path-to-node="19">Sebagai pengembang yang biasa pakai <strong data-path-to-node="19" data-index-in-node="36">PHP</strong>, saya sangat menyarankan: <strong data-path-to-node="19" data-index-in-node="66">Tetap gunakan Semicolon.</strong></p>
+                <p data-path-to-node="20"><strong data-path-to-node="20" data-index-in-node="0">Alasannya:</strong></p>
+                <ol start="1" data-path-to-node="21">
+                <li>
+                <p data-path-to-node="21,0,0"><strong data-path-to-node="21,0,0" data-index-in-node="0">Konsistensi:</strong> Kamu nggak bakal bingung pas pindah-pindah koding antara file PHP dan JS.</p>
+                </li>
+                <li>
+                <p data-path-to-node="21,1,0"><strong data-path-to-node="21,1,0" data-index-in-node="0">Mencegah Bug:</strong> Menghindari masalah ASI seperti contoh di atas.</p>
+                </li>
+                <li>
+                <p data-path-to-node="21,2,0"><strong data-path-to-node="21,2,0" data-index-in-node="0">Standar Profesional:</strong> Banyak perusahaan besar (seperti Google) mewajibkan penggunaan semicolon dalam <em data-path-to-node="21,2,0" data-index-in-node="100">style guide</em> mereka.</p>
+                </li>
+                </ol>
+                <h3 data-path-to-node="23">5. Tips buat Kamu di VS Code</h3>
+                <p data-path-to-node="24">Karena kita sudah bahas soal <strong data-path-to-node="24" data-index-in-node="29">Text Editor</strong>, kamu nggak perlu pusing mikirin semicolon secara manual setiap saat.</p>
+                <ul data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0">Gunakan ekstensi <strong data-path-to-node="25,0,0" data-index-in-node="17">Prettier</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0">Atur di settings: <code data-path-to-node="25,1,0" data-index-in-node="18">"semi": true</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0">Setiap kali kamu tekan <strong data-path-to-node="25,2,0" data-index-in-node="23">Save (Ctrl + S)</strong>, Prettier bakal otomatis nambahin semicolon di semua baris yang butuh. Praktis, kan?</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="27">Hubungannya dengan Workflow Kamu</h3>
+                <p data-path-to-node="28">Ingat, saat kamu nanti sinkronisasi kode lewat <strong data-path-to-node="28" data-index-in-node="47">GitHub</strong>, menggunakan semicolon bikin kodemu lebih "stabil" saat di-minify (dikecilkan ukurannya untuk performa web). Ini penting banget buat optimasi blog personalmu nanti.</p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

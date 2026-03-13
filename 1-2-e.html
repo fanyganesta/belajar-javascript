@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p>Karena tadi kita sudah singgung <strong data-path-to-node="0" data-index-in-node="43">NPM</strong> di bagian Node.js, sekarang kita bedah lebih dalam. Sebagai orang yang biasa pakai <strong data-path-to-node="0" data-index-in-node="130">GitHub</strong> untuk sinkronisasi proyek di dua laptop, memahami <em data-path-to-node="0" data-index-in-node="187">Package Manager</em> ini bakal jadi penyelamat hidupmu.</p>
+                <h3 data-path-to-node="2">1. Apa Itu Package Manager? (Si Manajer Belanja)</h3>
+                <p data-path-to-node="3">Bayangkan kamu sedang membangun sebuah fitur "Upload Gambar" untuk blog personalmu. Daripada kamu pusing koding manual cara <em data-path-to-node="3" data-index-in-node="124">resize</em> gambar, cara kasih <em data-path-to-node="3" data-index-in-node="150">watermark</em>, dan cara validasi tipe file dari nol, kamu bisa cari "paket" (library) yang sudah jadi buatan orang lain.</p>
+                <p data-path-to-node="4"><strong data-path-to-node="4" data-index-in-node="0">Package Manager</strong> adalah alat yang membantumu:</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><strong data-path-to-node="5,0,0" data-index-in-node="0">Mencari</strong> paket kode yang kamu butuhkan.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><strong data-path-to-node="5,1,0" data-index-in-node="0">Menginstal</strong> paket tersebut ke dalam proyekmu.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,2,0"><strong data-path-to-node="5,2,0" data-index-in-node="0">Mengelola</strong> versi paket tersebut (supaya kalau ada update, kamu tinggal klik tombol).</p>
+                </li>
+                </ul>
+                <p data-path-to-node="6"><strong data-path-to-node="6" data-index-in-node="0">Analogi:</strong> Kalau kamu main <strong data-path-to-node="6" data-index-in-node="25">WordPress</strong>, <em data-path-to-node="6" data-index-in-node="36">Package Manager</em> itu seperti menu <strong data-path-to-node="6" data-index-in-node="69">Plugins</strong>. Kamu tinggal cari, klik instal, dan fiturnya langsung bisa dipakai di website-mu.</p>
+                <h3 data-path-to-node="8">2. NPM vs Yarn vs Pnpm (Pemain di Dunia JS)</h3>
+                <p data-path-to-node="9">Ada beberapa jenis "Manajer" yang populer di dunia JavaScript:</p>
+                <ul data-path-to-node="10">
+                <li>
+                <p data-path-to-node="10,0,0"><strong data-path-to-node="10,0,0" data-index-in-node="0">NPM (Node Package Manager):</strong> Ini yang paling tua dan standar. Begitu kamu instal Node.js, NPM otomatis ada di laptopmu. Sangat stabil dan punya koleksi paket terbesar di dunia.</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,1,0"><strong data-path-to-node="10,1,0" data-index-in-node="0">Yarn:</strong> Dibuat oleh Facebook. Dulu sangat populer karena jauh lebih cepat dari NPM, meski sekarang NPM sudah mulai mengejar kecepatannya.</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,2,0"><strong data-path-to-node="10,2,0" data-index-in-node="0">Pnpm:</strong> Pemain baru yang lagi naik daun karena sangat hemat ruang penyimpanan (disk space). Cocok kalau penyimpanan laptopmu terbatas.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="12">3. File Sakti: <code data-path-to-node="12" data-index-in-node="15">package.json</code></h3>
+                <p data-path-to-node="13">Setiap kali kamu menggunakan <em data-path-to-node="13" data-index-in-node="29">Package Manager</em>, akan muncul satu file bernama <strong data-path-to-node="13" data-index-in-node="76"><code data-path-to-node="13" data-index-in-node="76">package.json</code></strong>. Ini adalah file paling penting dalam proyekmu!</p>
+                <p data-path-to-node="14"><strong data-path-to-node="14" data-index-in-node="0">Kenapa Penting?</strong> Ingat workflow kamu yang pakai <strong data-path-to-node="14" data-index-in-node="47">2 laptop</strong>? Kamu tidak perlu meng-upload folder library yang berat (biasanya ribuan file) ke GitHub.</p>
+                <ol start="1" data-path-to-node="15">
+                <li>
+                <p data-path-to-node="15,0,0">Kamu cukup upload file <code data-path-to-node="15,0,0" data-index-in-node="23">package.json</code> ke GitHub.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,0">Di laptop kedua, kamu tinggal buka terminal dan ketik <code data-path-to-node="15,1,0" data-index-in-node="54">npm install</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,2,0">NPM akan membaca file <code data-path-to-node="15,2,0" data-index-in-node="22">package.json</code> tersebut dan mendownload ulang semua library yang dibutuhkan secara otomatis.</p>
+                </li>
+                </ol>
+                <p><strong data-path-to-node="16,0" data-index-in-node="0">Analogi:</strong> <code data-path-to-node="16,0" data-index-in-node="9">package.json</code> itu seperti <strong data-path-to-node="16,0" data-index-in-node="34">Daftar Belanjaan</strong>. Kamu tidak perlu bawa belanjaannya dari satu rumah ke rumah lain, cukup bawa daftar belanjaannya, lalu belanja di toko terdekat rumah barumu.</p>
+                <h3 data-path-to-node="18">4. Perbedaan dengan Composer (PHP)</h3>
+                <p data-path-to-node="19">Karena kamu sudah mainan PHP, kamu pasti akan merasa familiar:</p>
+                <ul data-path-to-node="20">
+                <li>
+                <p data-path-to-node="20,0,0">Di PHP, kamu pakai <strong data-path-to-node="20,0,0" data-index-in-node="19">Composer</strong> (file-nya <code data-path-to-node="20,0,0" data-index-in-node="38">composer.json</code>, foldernya <code data-path-to-node="20,0,0" data-index-in-node="63">vendor</code>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="20,1,0">Di JavaScript, kamu pakai <strong data-path-to-node="20,1,0" data-index-in-node="26">NPM</strong> (file-nya <code data-path-to-node="20,1,0" data-index-in-node="40">package.json</code>, foldernya <code data-path-to-node="20,1,0" data-index-in-node="64">node_modules</code>).</p>
+                </li>
+                </ul>
+                <p data-path-to-node="21">Keduanya punya konsep yang identik: mengelola ketergantungan (dependencies) agar kodinganmu tidak perlu nulis semuanya dari nol.</p>
+                <h3 data-path-to-node="23">5. Cara Pakai Sederhana (Contoh Praktek)</h3>
+                <p data-path-to-node="24">Misal kamu mau instal library untuk memformat tanggal (seperti <em data-path-to-node="24" data-index-in-node="63">Moment.js</em> atau <em data-path-to-node="24" data-index-in-node="78">date-fns</em>):</p>
+                <ol start="1" data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0">Buka terminal di folder proyekmu.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0">Ketik <code data-path-to-node="25,1,0" data-index-in-node="6">npm init -y</code> (untuk buat file <code data-path-to-node="25,1,0" data-index-in-node="35">package.json</code> pertama kali).</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0">Ketik <code data-path-to-node="25,2,0" data-index-in-node="6">npm install date-fns</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,3,0">Sekarang folder <code data-path-to-node="25,3,0" data-index-in-node="16">node_modules</code> muncul, dan kamu siap pakai library-nya di file JS-mu!</p>
+                </li>
+                </ol>
+                <h3 data-path-to-node="27">Saran buat Kamu, Bro:</h3>
+                <p data-path-to-node="28">Karena kamu sering menggunakan GitHub untuk pindah antar laptop, pastikan kamu menambahkan folder <code data-path-to-node="28" data-index-in-node="98">node_modules</code> ke dalam file <strong data-path-to-node="28" data-index-in-node="125"><code data-path-to-node="28" data-index-in-node="125">.gitignore</code></strong>. Jangan pernah upload folder itu ke GitHub karena ukurannya sangat besar dan isinya bisa ribuan file kecil yang bakal bikin proses <em data-path-to-node="28" data-index-in-node="267">push/pull</em> jadi lambat banget.</p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

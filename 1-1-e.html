@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p>Ini pembahasan yang sangat fundamental. Memahami perbedaan <strong data-path-to-node="0" data-index-in-node="70">Interpreter</strong> dan <strong data-path-to-node="0" data-index-in-node="86">Compiler</strong> akan membuatmu sadar kenapa JavaScript itu "ajaib" karena dia sebenarnya menggunakan keduanya sekaligus!</p>
+                <p>Mari kita bedah perbedaannya dengan analogi yang paling gampang: <strong data-path-to-node="1" data-index-in-node="65">Menerjemahkan Buku Masakan.</strong></p>
+                <h3 data-path-to-node="3">1. Interpreter (Penerjemah Lisan)</h3>
+                <p data-path-to-node="4">Bayangkan kamu punya buku resep masakan dalam bahasa Jepang, dan kamu punya seorang <strong data-path-to-node="4" data-index-in-node="84">penerjemah</strong> di sampingmu.</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><strong data-path-to-node="5,0,0" data-index-in-node="0">Cara Kerja:</strong> Si penerjemah membaca <strong data-path-to-node="5,0,0" data-index-in-node="34">satu baris</strong>, lalu langsung memberitahumu instruksinya, lalu kamu kerjakan. Baris demi baris.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><strong data-path-to-node="5,1,0" data-index-in-node="0">Kelebihan:</strong> Kamu bisa langsung masak <strong data-path-to-node="5,1,0" data-index-in-node="36">sekarang juga</strong> tanpa menunggu seluruh buku selesai diterjemahkan. Kalau ada salah di baris ke-5, kamu langsung tahu saat itu juga.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,2,0"><strong data-path-to-node="5,2,0" data-index-in-node="0">Kekurangan:</strong> Kalau kamu mau masak resep yang sama besok, si penerjemah harus <strong data-path-to-node="5,2,0" data-index-in-node="76">mengulang lagi</strong> proses terjemahannya dari awal baris demi baris. Ini melelahkan dan lambat untuk tugas yang berulang.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="7">2. Compiler (Penerjemah Tulisan)</h3>
+                <p data-path-to-node="8">Sekarang bayangkan kamu mengirim buku resep Jepang itu ke <strong data-path-to-node="8" data-index-in-node="58">jasa penerjemah</strong>.</p>
+                <ul data-path-to-node="9">
+                <li>
+                <p data-path-to-node="9,0,0"><strong data-path-to-node="9,0,0" data-index-in-node="0">Cara Kerja:</strong> Mereka membaca <strong data-path-to-node="9,0,0" data-index-in-node="27">seluruh isi buku</strong>, menerjemahkannya ke bahasa Indonesia, lalu menjilidnya menjadi satu <strong data-path-to-node="9,0,0" data-index-in-node="113">buku baru</strong> yang full bahasa Indonesia.</p>
+                </li>
+                <li>
+                <p data-path-to-node="9,1,0"><strong data-path-to-node="9,1,0" data-index-in-node="0">Kelebihan:</strong> Begitu buku versi Indonesia jadi, kamu bisa memasak dengan sangat <strong data-path-to-node="9,1,0" data-index-in-node="77">cepat</strong> karena tidak perlu menunggu orang menerjemahkan lagi. Komputer (CPU) sangat suka ini karena instruksinya sudah dalam "bahasa mesin" yang matang.</p>
+                </li>
+                <li>
+                <p data-path-to-node="9,2,0"><strong data-path-to-node="9,2,0" data-index-in-node="0">Kekurangan:</strong> Kamu harus <strong data-path-to-node="9,2,0" data-index-in-node="23">menunggu lama</strong> di awal (proses <em data-path-to-node="9,2,0" data-index-in-node="53">compilation</em>) sebelum bisa mulai masak. Kalau ada salah ketik di halaman tengah, kamu baru tahu setelah seluruh proses jilid selesai.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="11">3. Tabel Perbandingan Cepat</h3>
+                <table data-path-to-node="12">
+                <thead>
+                <tr>
+                <td><strong>Fitur</strong></td>
+                <td><strong>Interpreter</strong></td>
+                <td><strong>Compiler</strong></td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><span data-path-to-node="12,1,0,0"><strong data-path-to-node="12,1,0,0" data-index-in-node="0">Langkah Kerja</strong></span></td>
+                <td><span data-path-to-node="12,1,1,0">Baris demi baris.</span></td>
+                <td><span data-path-to-node="12,1,2,0">Seluruh kode sekaligus.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="12,2,0,0"><strong data-path-to-node="12,2,0,0" data-index-in-node="0">Waktu Mulai</strong></span></td>
+                <td><span data-path-to-node="12,2,1,0">Sangat cepat (langsung jalan).</span></td>
+                <td><span data-path-to-node="12,2,2,0">Lambat (ada proses kompilasi).</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="12,3,0,0"><strong data-path-to-node="12,3,0,0" data-index-in-node="0">Kecepatan Jalan</strong></span></td>
+                <td><span data-path-to-node="12,3,1,0">Lebih lambat.</span></td>
+                <td><span data-path-to-node="12,3,2,0">Sangat cepat (siap pakai).</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="12,4,0,0"><strong data-path-to-node="12,4,0,0" data-index-in-node="0">Output</strong></span></td>
+                <td><span data-path-to-node="12,4,1,0">Tidak menghasilkan file baru.</span></td>
+                <td><span data-path-to-node="12,4,2,0">Menghasilkan file baru (misal: <code data-path-to-node="12,4,2,0" data-index-in-node="31">.exe</code>).</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="12,5,0,0"><strong data-path-to-node="12,5,0,0" data-index-in-node="0">Contoh Bahasa</strong></span></td>
+                <td><span data-path-to-node="12,5,1,0">JavaScript (aslinya), Python, PHP.</span></td>
+                <td><span data-path-to-node="12,5,2,0">C++, Java, Rust, Go.</span></td>
+                </tr>
+                </tbody>
+                </table>
+                <h3 data-path-to-node="14">4. Plot Twist: JavaScript Punya Keduanya! (JIT Compilation)</h3>
+                <p data-path-to-node="15">Nah, ini "pembahasan baru" yang sempat kita senggol sebelumnya. JavaScript modern (lewat Engine V8) merasa Interpreter terlalu lambat untuk web yang berat, tapi Compiler murni juga terlalu lama nunggunya.</p>
+                <p data-path-to-node="16">Akhirnya mereka menciptakan <strong data-path-to-node="16" data-index-in-node="28">JIT (Just-In-Time) Compilation</strong>.</p>
+                <p data-path-to-node="17"><strong data-path-to-node="17" data-index-in-node="0">Strateginya begini:</strong></p>
+                <ol start="1" data-path-to-node="18">
+                <li>
+                <p data-path-to-node="18,0,0"><strong data-path-to-node="18,0,0" data-index-in-node="0">Awalnya:</strong> JS bertindak sebagai <strong data-path-to-node="18,0,0" data-index-in-node="30">Interpreter</strong>. Begitu kamu buka web, dia langsung menjalankan kodemu baris demi baris supaya web cepat terbuka.</p>
+                </li>
+                <li>
+                <p data-path-to-node="18,1,0"><strong data-path-to-node="18,1,0" data-index-in-node="0">Sambil Jalan:</strong> Ada bagian mesin yang memantau (<em data-path-to-node="18,1,0" data-index-in-node="46">Profiler</em>). Jika dia melihat ada fungsi yang dijalankan berkali-kali (misalnya fungsi hitung diskon di toko online), dia akan bilang: <em data-path-to-node="18,1,0" data-index-in-node="179">"Wah, ini fungsi penting!"</em>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="18,2,0"><strong data-path-to-node="18,2,0" data-index-in-node="0">Kompilasi:</strong> Bagian tersebut langsung <strong data-path-to-node="18,2,0" data-index-in-node="36">dikompilasi</strong> menjadi <em data-path-to-node="18,2,0" data-index-in-node="56">Machine Code</em> yang super cepat saat itu juga (Just-In-Time).</p>
+                </li>
+                <li>
+                <p data-path-to-node="18,3,0"><strong data-path-to-node="18,3,0" data-index-in-node="0">Hasilnya:</strong> Kamu dapat kecepatan "start" ala Interpreter, dan kecepatan "eksekusi" ala Compiler.</p>
+                </li>
+                </ol>
+                <h3 data-path-to-node="20">Kenapa Ini Penting Buat Kamu sebagai Web Dev?</h3>
+                <p data-path-to-node="21">Sebagai orang yang biasa pakai <strong data-path-to-node="21" data-index-in-node="31">PHP</strong>, PHP itu secara <em data-path-to-node="21" data-index-in-node="51">default</em> mirip Interpreter (meskipun sekarang sudah ada JIT juga di versi terbaru). Tapi di <strong data-path-to-node="21" data-index-in-node="142">JavaScript</strong>, karena dia jalan di browser user yang spek laptopnya beda-beda, JIT ini sangat membantu agar pengalaman user tetap mulus.</p>
+                <p data-path-to-node="22"><strong data-path-to-node="22" data-index-in-node="0">Tips:</strong> Itulah alasan kenapa kalau kamu koding JS dan melakukan kesalahan <em data-path-to-node="22" data-index-in-node="72">Syntax</em>, kadang-kadang browser langsung protes di awal, tapi kalau kesalahannya adalah logika (misal: bagi dengan nol), browser baru protes saat baris itu dijalankan.</p>
+                <p data-path-to-node="22">&nbsp;</p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

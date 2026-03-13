@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Bro! Seringkali pemula cuma tahu <code data-path-to-node="0" data-index-in-node="39">console.log()</code>, padahal di dalam Browser DevTools, objek <code data-path-to-node="0" data-index-in-node="95">console</code> itu punya banyak "senjata rahasia" yang bisa bikin proses <em data-path-to-node="0" data-index-in-node="161">debugging</em> (mencari error) jadi jauh lebih cepat dan rapi.</p>
+                <p data-path-to-node="1">Apalagi kamu sedang membangun sistem <strong data-path-to-node="1" data-index-in-node="37">CRUD</strong> dan <strong data-path-to-node="1" data-index-in-node="46">Blog</strong>, fitur-fitur <code data-path-to-node="1" data-index-in-node="64">console</code> ini bakal bantu banget buat ngecek data dari database MySQL-mu.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Leveling Up: Bukan Cuma <code data-path-to-node="3" data-index-in-node="27">log()</code></h3>
+                <p data-path-to-node="4">Console punya tingkatan (level) pesan agar kamu bisa membedakan mana yang cuma info, mana yang peringatan, dan mana yang error fatal.</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><strong data-path-to-node="5,0,0" data-index-in-node="0"><code data-path-to-node="5,0,0" data-index-in-node="0">console.info()</code></strong>: Mirip <code data-path-to-node="5,0,0" data-index-in-node="22">log</code>, tapi di beberapa browser ada ikon "i" kecil. Gunakan untuk informasi umum.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><strong data-path-to-node="5,1,0" data-index-in-node="0"><code data-path-to-node="5,1,0" data-index-in-node="0">console.warn()</code></strong>: Muncul dengan warna <strong data-path-to-node="5,1,0" data-index-in-node="36">kuning</strong>. Gunakan untuk memperingatkan potensi masalah (misal: "Koneksi database lambat").</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,2,0"><strong data-path-to-node="5,2,0" data-index-in-node="0"><code data-path-to-node="5,2,0" data-index-in-node="0">console.error()</code></strong>: Muncul dengan warna <strong data-path-to-node="5,2,0" data-index-in-node="37">merah</strong>. Gunakan saat terjadi error fatal (misal: "Gagal insert data ke MySQL").</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="13">3. Mengukur Kecepatan Kode dengan <code data-path-to-node="13" data-index-in-node="34">console.time()</code></h3>
+                <p data-path-to-node="14">Sebagai orang yang peduli dengan <strong data-path-to-node="14" data-index-in-node="33">Performance Optimization</strong> (PageSpeed Insights), kamu pasti mau tahu berapa lama sebuah fungsi berjalan.</p>
+                <div class="code-block ng-tns-c2107590554-144 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ9gE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-144 ng-star-inserted"><span class="ng-tns-c2107590554-144">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-144 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-144">
+                <div class="animated-opacity ng-tns-c2107590554-144">
+                <pre class="ng-tns-c2107590554-144"><code class="code-container formatted ng-tns-c2107590554-144" data-test-id="code-content"><span class="hljs-built_in">console</span>.time(<span class="hljs-string">"Proses-Data"</span>);
+
+                <span class="hljs-comment">// Simulasi proses berat</span>
+                <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">1000000</span>; i++) {
+                    <span class="hljs-comment">// hitung sesuatu...</span>
+                }
+
+                <span class="hljs-built_in">console</span>.timeEnd(<span class="hljs-string">"Proses-Data"</span>);
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="16"><em data-path-to-node="16" data-index-in-node="0">Hasilnya:</em> Console akan memunculkan waktu eksak (misal: <code data-path-to-node="16" data-index-in-node="55">Proses-Data: 12.45ms</code>). Sangat berguna untuk cek performa loop atau fetch data.</p>
+                <h3 data-path-to-node="18">4. Merapikan Console dengan <code data-path-to-node="18" data-index-in-node="28">console.group()</code></h3>
+                <p data-path-to-node="19">Kalau kamu punya banyak log yang muncul barengan, console bisa jadi berantakan. Gunakan <code data-path-to-node="19" data-index-in-node="88">group</code> untuk membungkusnya dalam folder yang bisa di-<em data-path-to-node="19" data-index-in-node="140">collapse</em> (buka-tutup).</p>
+                <div class="code-block ng-tns-c2107590554-145 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ9wE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-145 ng-star-inserted"><span class="ng-tns-c2107590554-145">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-145 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-145">
+                <div class="animated-opacity ng-tns-c2107590554-145">
+                <pre class="ng-tns-c2107590554-145"><code class="code-container formatted ng-tns-c2107590554-145" data-test-id="code-content"><span class="hljs-built_in">console</span>.group(<span class="hljs-string">"Detail User"</span>);
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Nama: Bro Developer"</span>);
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Pekerjaan: Web Dev"</span>);
+                <span class="hljs-built_in">console</span>.groupEnd();
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="21" />
+                <h3 data-path-to-node="22">5. <code data-path-to-node="22" data-index-in-node="3">console.assert()</code> (Cek Kondisi)</h3>
+                <p data-path-to-node="23">Ini keren, Bro. Dia cuma akan memunculkan pesan error <strong data-path-to-node="23" data-index-in-node="54">JIKA</strong> kondisinya salah (<code data-path-to-node="23" data-index-in-node="77">false</code>). Kalau benar, dia diam saja.</p>
+                <div class="code-block ng-tns-c2107590554-146 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ-AE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-146 ng-star-inserted"><span class="ng-tns-c2107590554-146">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-146 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-146">
+                <div class="animated-opacity ng-tns-c2107590554-146">
+                <pre class="ng-tns-c2107590554-146"><code class="code-container formatted ng-tns-c2107590554-146" data-test-id="code-content"><span class="hljs-keyword">let</span> totalBuku = <span class="hljs-number">0</span>;
+                <span class="hljs-comment">// Harusnya totalBuku tidak boleh nol</span>
+                <span class="hljs-built_in">console</span>.assert(totalBuku &gt; <span class="hljs-number">0</span>, <span class="hljs-string">"Waduh, data buku kosong nih!"</span>);
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="25" />
+                <h3 data-path-to-node="26">6. Tips Berguna: <code data-path-to-node="26" data-index-in-node="17">console.clear()</code> &amp; <code data-path-to-node="26" data-index-in-node="35">copy()</code></h3>
+                <ul data-path-to-node="27">
+                <li>
+                <p data-path-to-node="27,0,0"><strong data-path-to-node="27,0,0" data-index-in-node="0"><code data-path-to-node="27,0,0" data-index-in-node="0">console.clear()</code></strong>: Menghapus semua sampah di console supaya bersih lagi (bisa juga pakai shortcut <code data-path-to-node="27,0,0" data-index-in-node="96">Ctrl + L</code>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="27,1,0"><strong data-path-to-node="27,1,0" data-index-in-node="0"><code data-path-to-node="27,1,0" data-index-in-node="0">copy(object)</code></strong>: Ini trik rahasia di Chrome. Jika kamu punya object besar di console, ketik <code data-path-to-node="27,1,0" data-index-in-node="89">copy(namaVariabel)</code> lalu tekan Enter. Sekarang datanya sudah ada di <em data-path-to-node="27,1,0" data-index-in-node="156">clipboard</em> dan siap kamu <em data-path-to-node="27,1,0" data-index-in-node="180">paste</em> ke VS Code atau Notepad.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="29">Hubungannya dengan Workflow Kamu (GitHub &amp; XAMPP)</h3>
+                <p data-path-to-node="30">Saat kamu sinkronisasi kerjaan antara dua laptop lewat GitHub, seringkali konfigurasi path atau database bisa sedikit bergeser. Menggunakan <code data-path-to-node="30" data-index-in-node="140">console.warn()</code> atau <code data-path-to-node="30" data-index-in-node="160">console.table()</code> saat pertama kali halaman dimuat bisa bantu kamu memastikan lingkungan di laptop kedua sudah "sehat" sebelum lanjut koding.</p>
+                <p data-path-to-node="16">&nbsp;</p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

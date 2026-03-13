@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p>Memahami perbedaan <strong data-path-to-node="0" data-index-in-node="39">ES5</strong> dan <strong data-path-to-node="0" data-index-in-node="47">ES6+</strong> itu ibarat membandingkan HP jadul yang cuma bisa SMS/Telepon dengan Smartphone modern. Keduanya sama-sama alat komunikasi, tapi cara pakainya beda banget.</p>
+                <p data-path-to-node="1">ES6 (yang rilis tahun 2015) adalah revolusi terbesar JavaScript. Kalau kamu melihat tutorial di internet dan kodenya kelihatan "aneh" atau beda, biasanya itu karena perbedaan versi ini.</p>
+                <p data-path-to-node="2">Mari kita bedah perbedaan utamanya dengan contoh nyata:</p>
+                <h3 data-path-to-node="4">1. Deklarasi Variabel (<code data-path-to-node="4" data-index-in-node="23">var</code> vs <code data-path-to-node="4" data-index-in-node="30">let</code> &amp; <code data-path-to-node="4" data-index-in-node="36">const</code>)</h3>
+                <p data-path-to-node="5">Ini adalah perubahan yang paling sering kamu temui.</p>
+                <ul data-path-to-node="6">
+                <li>
+                <p data-path-to-node="6,0,0"><strong data-path-to-node="6,0,0" data-index-in-node="0">ES5 (<code data-path-to-node="6,0,0" data-index-in-node="5">var</code>):</strong> Sifatnya "bebas" tapi sering bikin pusing karena <em data-path-to-node="6,0,0" data-index-in-node="60">Function Scope</em>. Variabelnya bisa diakses di luar blok (seperti di dalam <code data-path-to-node="6,0,0" data-index-in-node="132">if</code> atau <code data-path-to-node="6,0,0" data-index-in-node="140">for</code>), yang sering bikin <em data-path-to-node="6,0,0" data-index-in-node="164">bug</em> tidak sengaja.</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,1,0"><strong data-path-to-node="6,1,0" data-index-in-node="0">ES6+ (<code data-path-to-node="6,1,0" data-index-in-node="6">let</code> &amp; <code data-path-to-node="6,1,0" data-index-in-node="12">const</code>):</strong> Sifatnya <em data-path-to-node="6,1,0" data-index-in-node="29">Block Scope</em>. Artinya, kalau kamu bikin variabel di dalam kurung kurawal <code data-path-to-node="6,1,0" data-index-in-node="101">{ }</code>, dia tidak akan bocor ke luar.</p>
+                <ul data-path-to-node="6,1,1">
+                <li>
+                <p data-path-to-node="6,1,1,0,0"><code data-path-to-node="6,1,1,0,0" data-index-in-node="0">let</code>: Untuk data yang bisa berubah.</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,1,1,1,0"><code data-path-to-node="6,1,1,1,0" data-index-in-node="0">const</code>: Untuk data tetap (Konstanta).</p>
+                </li>
+                </ul>
+                </li>
+                </ul>
+                <h3 data-path-to-node="8">2. Penulisan Fungsi (<em data-path-to-node="8" data-index-in-node="21">Arrow Functions</em>)</h3>
+                <p data-path-to-node="9">ES6 memperkenalkan cara menulis fungsi yang jauh lebih ringkas.</p>
+                <ul data-path-to-node="10">
+                <li>
+                <p data-path-to-node="10,0,0"><strong data-path-to-node="10,0,0" data-index-in-node="0">ES5:</strong></p>
+                <div class="code-block ng-tns-c2107590554-108 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQvwE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-108 ng-star-inserted"><span class="ng-tns-c2107590554-108">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-108 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-108">
+                <div class="animated-opacity ng-tns-c2107590554-108">
+                <pre class="ng-tns-c2107590554-108"><code class="code-container formatted ng-tns-c2107590554-108" data-test-id="code-content"><span class="hljs-keyword">var</span> sapa = <span class="hljs-function"><span class="hljs-keyword">function</span>(<span class="hljs-params">nama</span>) </span>{
+                    <span class="hljs-keyword">return</span> <span class="hljs-string">"Halo "</span> + nama;
+                };
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="10,1,0"><strong data-path-to-node="10,1,0" data-index-in-node="0">ES6+ (Arrow Function):</strong></p>
+                <div class="code-block ng-tns-c2107590554-109 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQwAE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-109 ng-star-inserted"><span class="ng-tns-c2107590554-109">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-109 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-109">
+                <div class="animated-opacity ng-tns-c2107590554-109">
+                <pre class="ng-tns-c2107590554-109"><code class="code-container formatted ng-tns-c2107590554-109" data-test-id="code-content"><span class="hljs-keyword">const</span> sapa = <span class="hljs-function">(<span class="hljs-params">nama</span>) =&gt;</span> <span class="hljs-string">`Halo <span class="hljs-subst">${nama}</span>`</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="10,1,2"><em data-path-to-node="10,1,2" data-index-in-node="0">Lebih pendek, tidak butuh kata <code data-path-to-node="10,1,2" data-index-in-node="31">function</code>, dan kalau cuma satu baris tidak butuh <code data-path-to-node="10,1,2" data-index-in-node="79">return</code>.</em></p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="12">3. Menggabungkan String (<em data-path-to-node="12" data-index-in-node="25">Template Literals</em>)</h3>
+                <p data-path-to-node="13">Dulu kalau mau menggabungkan teks dengan variabel, kita harus pakai tanda tambah (<code data-path-to-node="13" data-index-in-node="82">+</code>) yang bikin kode berantakan.</p>
+                <ul data-path-to-node="14">
+                <li>
+                <p data-path-to-node="14,0,0"><strong data-path-to-node="14,0,0" data-index-in-node="0">ES5:</strong></p>
+                <div class="code-block ng-tns-c2107590554-110 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQwQE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-110 ng-star-inserted"><span class="ng-tns-c2107590554-110">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-110 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-110">
+                <div class="animated-opacity ng-tns-c2107590554-110">
+                <pre class="ng-tns-c2107590554-110"><code class="code-container formatted ng-tns-c2107590554-110" data-test-id="code-content"><span class="hljs-keyword">var</span> nama = <span class="hljs-string">"Bro"</span>;
+                <span class="hljs-keyword">var</span> pesan = <span class="hljs-string">"Halo, selamat datang "</span> + nama + <span class="hljs-string">" di kelas JS."</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="14,1,0"><strong data-path-to-node="14,1,0" data-index-in-node="0">ES6+:</strong></p>
+                <div class="code-block ng-tns-c2107590554-111 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQwgE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-111 ng-star-inserted"><span class="ng-tns-c2107590554-111">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-111 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-111">
+                <div class="animated-opacity ng-tns-c2107590554-111">
+                <pre class="ng-tns-c2107590554-111"><code class="code-container formatted ng-tns-c2107590554-111" data-test-id="code-content"><span class="hljs-keyword">const</span> nama = <span class="hljs-string">"Bro"</span>;
+                <span class="hljs-keyword">const</span> pesan = <span class="hljs-string">`Halo, selamat datang <span class="hljs-subst">${nama}</span> di kelas JS.`</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="14,1,2"><em data-path-to-node="14,1,2" data-index-in-node="0">Pakai tanda backtick (<code data-path-to-node="14,1,2" data-index-in-node="22">`</code>), variabel tinggal dimasukkan ke dalam <code data-path-to-node="14,1,2" data-index-in-node="63">${ }</code>. Jauh lebih bersih!</em></p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="16">4. Objek &amp; Array (<em data-path-to-node="16" data-index-in-node="18">Destructuring</em>)</h3>
+                <p data-path-to-node="17">ES6 mempermudah kita mengambil data dari dalam Objek atau Array.</p>
+                <ul data-path-to-node="18">
+                <li>
+                <p data-path-to-node="18,0,0"><strong data-path-to-node="18,0,0" data-index-in-node="0">ES5:</strong></p>
+                <div class="code-block ng-tns-c2107590554-112 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQwwE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-112 ng-star-inserted"><span class="ng-tns-c2107590554-112">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-112 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-112">
+                <div class="animated-opacity ng-tns-c2107590554-112">
+                <pre class="ng-tns-c2107590554-112"><code class="code-container formatted ng-tns-c2107590554-112" data-test-id="code-content"><span class="hljs-keyword">var</span> user = { <span class="hljs-attr">nama</span>: <span class="hljs-string">"Budi"</span>, <span class="hljs-attr">umur</span>: <span class="hljs-number">25</span> };
+                <span class="hljs-keyword">var</span> nama = user.nama;
+                <span class="hljs-keyword">var</span> umur = user.umur;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="18,1,0"><strong data-path-to-node="18,1,0" data-index-in-node="0">ES6+ (Destructuring):</strong></p>
+                <div class="code-block ng-tns-c2107590554-113 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQxAE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-113 ng-star-inserted"><span class="ng-tns-c2107590554-113">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-113 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-113">
+                <div class="animated-opacity ng-tns-c2107590554-113">
+                <pre class="ng-tns-c2107590554-113"><code class="code-container formatted ng-tns-c2107590554-113" data-test-id="code-content"><span class="hljs-keyword">const</span> { nama, umur } = user;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="18,1,2"><em data-path-to-node="18,1,2" data-index-in-node="0">Satu baris saja, JS otomatis mencari kunci yang sama di dalam objek.</em></p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="20">5. Pemrograman Berbasis Objek (<em data-path-to-node="20" data-index-in-node="31">Classes</em>)</h3>
+                <p data-path-to-node="21">Karena kamu terbiasa dengan <strong data-path-to-node="21" data-index-in-node="28">PHP</strong>, kamu pasti suka ini. ES6 membuat JavaScript punya "Class" seperti PHP, meskipun di belakang layar sistemnya tetap berbeda.</p>
+                <ul data-path-to-node="22">
+                <li>
+                <p data-path-to-node="22,0,0"><strong data-path-to-node="22,0,0" data-index-in-node="0">ES5:</strong> Pakai <code data-path-to-node="22,0,0" data-index-in-node="11">prototype</code> yang jujur saja... sangat membingungkan buat pemula.</p>
+                </li>
+                <li>
+                <p data-path-to-node="22,1,0"><strong data-path-to-node="22,1,0" data-index-in-node="0">ES6+:</strong></p>
+                <div class="code-block ng-tns-c2107590554-114 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQxQE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-114 ng-star-inserted"><span class="ng-tns-c2107590554-114">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-114 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-114">
+                <div class="animated-opacity ng-tns-c2107590554-114">
+                <pre class="ng-tns-c2107590554-114"><code class="code-container formatted ng-tns-c2107590554-114" data-test-id="code-content"><span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Mobil</span> </span>{
+                    <span class="hljs-function"><span class="hljs-title">constructor</span>(<span class="hljs-params">merk</span>)</span> {
+                        <span class="hljs-built_in">this</span>.merk = merk;
+                    }
+                    <span class="hljs-function"><span class="hljs-title">jalan</span>()</span> {
+                        <span class="hljs-built_in">console</span>.log(<span class="hljs-built_in">this</span>.merk + <span class="hljs-string">" sedang jalan..."</span>);
+                    }
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                </ul>
+                <hr data-path-to-node="23" />
+                <h3 data-path-to-node="24">Kenapa Kamu Harus Pakai ES6+ Sekarang?</h3>
+                <ol start="1" data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0"><strong data-path-to-node="25,0,0" data-index-in-node="0">Lebih Ringkas:</strong> Mengetik lebih sedikit, hasil lebih banyak.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0"><strong data-path-to-node="25,1,0" data-index-in-node="0">Lebih Aman:</strong> <code data-path-to-node="25,1,0" data-index-in-node="12">let</code> dan <code data-path-to-node="25,1,0" data-index-in-node="20">const</code> mencegah error variabel yang tertukar atau terhapus tidak sengaja.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0"><strong data-path-to-node="25,2,0" data-index-in-node="0">Standar Industri:</strong> Hampir semua <em data-path-to-node="25,2,0" data-index-in-node="31">framework</em> modern (React, Vue) dan Node.js mewajibkan gaya ES6 ke atas.</p>
+                </li>
+                </ol>
+                <h3 data-path-to-node="26">Kesimpulan untuk Belajar:</h3>
+                <p data-path-to-node="27">Jangan pusing menghafal gaya ES5. Cukup tahu saja kalau ada kode pakai <code data-path-to-node="27" data-index-in-node="71">var</code> dan banyak tanda <code data-path-to-node="27" data-index-in-node="92">+</code>, itu gaya lama. Fokuslah membiasakan tanganmu mengetik gaya <strong data-path-to-node="27" data-index-in-node="154">ES6+</strong> karena itu yang akan kamu pakai di dunia kerja.</p>
+                <p><em data-path-to-node="10,1,2" data-index-in-node="0">&nbsp;</em></p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

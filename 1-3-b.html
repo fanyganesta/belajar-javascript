@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Setelah paham <strong data-path-to-node="0" data-index-in-node="27">Statement</strong> (kalimat perintah), sekarang kita bahas pasangannya: <strong data-path-to-node="0" data-index-in-node="90">Expression</strong> (Ungkapan).</p>
+                <p data-path-to-node="1">Kalau Statement adalah <strong data-path-to-node="1" data-index-in-node="23">perintah untuk bertindak</strong>, maka Expression adalah <strong data-path-to-node="1" data-index-in-node="72">kepingan kode yang menghasilkan sebuah nilai</strong>.</p>
+                <h3 data-path-to-node="3">1. Apa Itu Expression? (Pencari Nilai)</h3>
+                <p data-path-to-node="4">Analogi paling gampang:</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><strong data-path-to-node="5,0,0" data-index-in-node="0">Statement:</strong> "Tolong hitung total belanjaan ini!" (Perintah)</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><strong data-path-to-node="5,1,0" data-index-in-node="0">Expression:</strong> <code data-path-to-node="5,1,0" data-index-in-node="12">5000 + 2000</code> (Proses yang menghasilkan nilai <strong data-path-to-node="5,1,0" data-index-in-node="56">7000</strong>)</p>
+                </li>
+                </ul>
+                <p data-path-to-node="6">Segala sesuatu yang bisa dievaluasi oleh JavaScript menjadi sebuah nilai (angka, teks, atau boolean) disebut Expression.</p>
+                <p data-path-to-node="7"><strong data-path-to-node="7" data-index-in-node="0">Contoh:</strong></p>
+                <div class="code-block ng-tns-c2107590554-195 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ8wI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-195 ng-star-inserted"><span class="ng-tns-c2107590554-195">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-195 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-195">
+                <div class="animated-opacity ng-tns-c2107590554-195">
+                <pre class="ng-tns-c2107590554-195"><code class="code-container formatted ng-tns-c2107590554-195" data-test-id="code-content"><span class="hljs-number">5</span>               <span class="hljs-comment">// Expression (menghasilkan nilai 5)</span>
+                <span class="hljs-string">"Halo Bro"</span>      <span class="hljs-comment">// Expression (menghasilkan nilai "Halo Bro")</span>
+                <span class="hljs-number">2</span> + <span class="hljs-number">3</span>           <span class="hljs-comment">// Expression (menghasilkan nilai 5)</span>
+                x * y           <span class="hljs-comment">// Expression (menghasilkan nilai hasil kali x dan y)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="9" />
+                <h3 data-path-to-node="10">2. Perbedaan Statement vs Expression</h3>
+                <p data-path-to-node="11">Ini bagian yang sering bikin bingung, tapi tenang, kuncinya simpel: <strong data-path-to-node="11" data-index-in-node="68">Apakah dia menghasilkan nilai yang bisa disimpan?</strong></p>
+                <table data-path-to-node="12">
+                <thead>
+                <tr>
+                <td><strong>Fitur</strong></td>
+                <td><strong>Statement (Pernyataan)</strong></td>
+                <td><strong>Expression (Ungkapan)</strong></td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><span data-path-to-node="12,1,0,0"><strong data-path-to-node="12,1,0,0" data-index-in-node="0">Tujuan</strong></span></td>
+                <td><span data-path-to-node="12,1,1,0">Menyuruh komputer melakukan aksi.</span></td>
+                <td><span data-path-to-node="12,1,2,0">Menghitung atau mencari nilai.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="12,2,0,0"><strong data-path-to-node="12,2,0,0" data-index-in-node="0">Hasil</strong></span></td>
+                <td><span data-path-to-node="12,2,1,0">Melakukan sesuatu (cetak, simpan, dll).</span></td>
+                <td><span data-path-to-node="12,2,2,0">Menjadi sebuah nilai.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="12,3,0,0"><strong data-path-to-node="12,3,0,0" data-index-in-node="0">Analogi</strong></span></td>
+                <td><span data-path-to-node="12,3,1,0">Kalimat perintah ("Makan!").</span></td>
+                <td><span data-path-to-node="12,3,2,0">Kata benda atau frasa ("Nasi goreng").</span></td>
+                </tr>
+                </tbody>
+                </table>
+                <p data-path-to-node="13"><strong data-path-to-node="13" data-index-in-node="0">Contoh Gabungan:</strong> <code data-path-to-node="13" data-index-in-node="17">let total = 5 * 10;</code></p>
+                <ul data-path-to-node="14">
+                <li>
+                <p data-path-to-node="14,0,0"><code data-path-to-node="14,0,0" data-index-in-node="0">5 * 10</code> adalah <strong data-path-to-node="14,0,0" data-index-in-node="14">Expression</strong> (karena menghasilkan 50).</p>
+                </li>
+                <li>
+                <p data-path-to-node="14,1,0"><code data-path-to-node="14,1,0" data-index-in-node="0">let total = 5 * 10;</code> secara utuh adalah <strong data-path-to-node="14,1,0" data-index-in-node="39">Statement</strong> (karena memerintahkan komputer untuk membuat variabel dan mengisinya).</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="15" />
+                <h3 data-path-to-node="16">3. Jenis-Jenis Expression yang Sering Dipakai</h3>
+                <p data-path-to-node="17">Sebagai pengembang PHP, kamu pasti sudah sering pakai ini tanpa sadar:</p>
+                <ol start="1" data-path-to-node="18">
+                <li>
+                <p data-path-to-node="18,0,0"><strong data-path-to-node="18,0,0" data-index-in-node="0">Arithmetic Expression:</strong> Menghasilkan angka. Contoh: <code data-path-to-node="18,0,0" data-index-in-node="51">10 - 2</code>, <code data-path-to-node="18,0,0" data-index-in-node="59">x / y</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="18,1,0"><strong data-path-to-node="18,1,0" data-index-in-node="0">String Expression:</strong> Menghasilkan teks. Contoh: <code data-path-to-node="18,1,0" data-index-in-node="46">"Belajar " + "JavaScript"</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="18,2,0"><strong data-path-to-node="18,2,0" data-index-in-node="0">Logical Expression:</strong> Menghasilkan <code data-path-to-node="18,2,0" data-index-in-node="33">true</code> atau <code data-path-to-node="18,2,0" data-index-in-node="43">false</code>. Contoh: <code data-path-to-node="18,2,0" data-index-in-node="58">x &gt; y</code>, <code data-path-to-node="18,2,0" data-index-in-node="65">isLoggedIn &amp;&amp; isAdmin</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="18,3,0"><strong data-path-to-node="18,3,0" data-index-in-node="0">Primary Expression:</strong> Nilai dasar itu sendiri. Contoh: <code data-path-to-node="18,3,0" data-index-in-node="53">100</code>, <code data-path-to-node="18,3,0" data-index-in-node="58">true</code>, <code data-path-to-node="18,3,0" data-index-in-node="64">this</code>, atau variabel itu sendiri.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="19" />
+                <h3 data-path-to-node="20">4. Expression dalam "Keseharian" Coding</h3>
+                <p data-path-to-node="21">Nanti pas kamu lanjut membangun <strong data-path-to-node="21" data-index-in-node="32">Blog Personal</strong>-mu, kamu bakal sering pakai Expression di tempat-tempat seperti ini:</p>
+                <ul data-path-to-node="22">
+                <li>
+                <p data-path-to-node="22,0,0"><strong data-path-to-node="22,0,0" data-index-in-node="0">Di dalam <code data-path-to-node="22,0,0" data-index-in-node="9">if</code>:</strong> <code data-path-to-node="22,0,0" data-index-in-node="13">if (usia &gt;= 18)</code> &rarr; <code data-path-to-node="22,0,0" data-index-in-node="31">usia &gt;= 18</code> adalah Expression yang menghasilkan <em data-path-to-node="22,0,0" data-index-in-node="78">true</em> atau <em data-path-to-node="22,0,0" data-index-in-node="88">false</em>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="22,1,0"><strong data-path-to-node="22,1,0" data-index-in-node="0">Di dalam pemanggilan fungsi:</strong> <code data-path-to-node="22,1,0" data-index-in-node="29">console.log(2026 - tahunLahir)</code> &rarr; <code data-path-to-node="22,1,0" data-index-in-node="62">2026 - tahunLahir</code> adalah Expression.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="24">5. Mengapa Penting Membedakannya?</h3>
+                <p data-path-to-node="25">Kadang ada tempat di JavaScript yang <strong data-path-to-node="25" data-index-in-node="37">HANYA</strong> menerima Expression, tidak boleh Statement. Contohnya saat nanti kamu belajar <em data-path-to-node="25" data-index-in-node="121">Arrow Function</em> yang ringkas atau <em data-path-to-node="25" data-index-in-node="154">Ternary Operator</em> (pengganti <code data-path-to-node="25" data-index-in-node="182">if-else</code> singkat).</p>
+                <p data-path-to-node="26"><strong data-path-to-node="26" data-index-in-node="0">Contoh Ternary (Expression):</strong></p>
+                <div class="code-block ng-tns-c2107590554-196 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ9wI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-196 ng-star-inserted"><span class="ng-tns-c2107590554-196">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-196 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-196">
+                <div class="animated-opacity ng-tns-c2107590554-196">
+                <pre class="ng-tns-c2107590554-196"><code class="code-container formatted ng-tns-c2107590554-196" data-test-id="code-content"><span class="hljs-keyword">const</span> status = (skor &gt; <span class="hljs-number">70</span>) ? <span class="hljs-string">"Lulus"</span> : <span class="hljs-string">"Gagal"</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="28">Di sini, <code data-path-to-node="28" data-index-in-node="9">(skor &gt; 70) ? "Lulus" : "Gagal"</code> adalah satu Expression besar yang menghasilkan satu kata antara "Lulus" atau "Gagal".</p>
+                <h3 data-path-to-node="30">Ringkasan Buat Kamu, Bro:</h3>
+                <ul data-path-to-node="31">
+                <li>
+                <p data-path-to-node="31,0,0"><strong data-path-to-node="31,0,0" data-index-in-node="0">Expression</strong> adalah bagian dari kode yang punya "harga/nilai".</p>
+                </li>
+                <li>
+                <p data-path-to-node="31,1,0"><strong data-path-to-node="31,1,0" data-index-in-node="0">Statement</strong> adalah "bos" yang mengatur Expression tersebut mau diapakan (disimpan, dicetak, atau dibandingkan).</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

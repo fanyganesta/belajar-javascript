@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p>Ini adalah "Laboratorium" wajib bagi setiap Web Developer. <strong data-path-to-node="0" data-index-in-node="72">Browser DevTools</strong> adalah sekumpulan alat inspeksi dan debugging yang sudah tertanam di dalam browser (Chrome, Edge, Firefox).</p>
+                <p>Sebagai pengembang PHP dan WordPress, kamu mungkin sudah sering pakai ini untuk cek CSS. Tapi untuk <strong data-path-to-node="1" data-index-in-node="100">JavaScript</strong>, DevTools punya fungsi yang jauh lebih sakti.</p>
+                <h2 data-path-to-node="3">1. Cara Membuka DevTools</h2>
+                <p data-path-to-node="4">Cukup tekan salah satu dari ini di browsermu:</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><strong data-path-to-node="5,0,0" data-index-in-node="0">F12</strong> (Windows/Linux)</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><strong data-path-to-node="5,1,0" data-index-in-node="0">Right Click</strong> &gt; <strong data-path-to-node="5,1,0" data-index-in-node="14">Inspect</strong> (Periksa)</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,2,0"><strong data-path-to-node="5,2,0" data-index-in-node="0">Cmd + Option + I</strong> (Mac)</p>
+                </li>
+                </ul>
+                <h2 data-path-to-node="7">2. Tab Paling Penting untuk JavaScript</h2>
+                <p data-path-to-node="8">Ada dua tab yang bakal jadi "sahabat karib" kamu saat belajar JS:</p>
+                <h3 data-path-to-node="9">A. Tab Console (Tempat Ngobrol)</h3>
+                <p data-path-to-node="10">Ini adalah tempat kamu melihat pesan error dan hasil dari <code data-path-to-node="10" data-index-in-node="58">console.log()</code>. Kamu juga bisa mengetikkan kode JS langsung di sini untuk tes cepat.</p>
+                <ul data-path-to-node="11">
+                <li>
+                <p data-path-to-node="11,0,0"><strong data-path-to-node="11,0,0" data-index-in-node="0">Tips:</strong> Kalau kodemu tidak jalan, hal pertama yang harus dilakukan adalah cek Console. Jika ada tulisan merah, itu adalah pesan error dari <strong data-path-to-node="11,0,0" data-index-in-node="137">JS Engine</strong>.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="12">B. Tab Sources (Tempat Operasi)</h3>
+                <p data-path-to-node="13">Di sinilah tempat "Magic" terjadi. Kamu bisa melihat semua file JS yang dimuat oleh website tersebut.</p>
+                <ul data-path-to-node="14">
+                <li>
+                <p data-path-to-node="14,0,0"><strong data-path-to-node="14,0,0" data-index-in-node="0">Breakpoints:</strong> Kamu bisa menghentikan jalannya kode di baris tertentu (seperti menekan tombol <em data-path-to-node="14,0,0" data-index-in-node="92">Pause</em> pada film). Saat berhenti, kamu bisa melihat isi variabel satu per satu. Ini jauh lebih efektif daripada pakai <code data-path-to-node="14,0,0" data-index-in-node="209">console.log</code> terus-menerus.</p>
+                </li>
+                </ul>
+                <h2 data-path-to-node="16">3. Fitur Rahasia DevTools untuk Pemula</h2>
+                <h3 data-path-to-node="17">1. Live Expression (Mata-mata Variabel)</h3>
+                <p data-path-to-node="18">Klik ikon <strong data-path-to-node="18" data-index-in-node="10">Mata (Eye)</strong> di Console. Kamu bisa memasukkan nama variabel di sana, dan nilainya akan terus terpantau secara <em data-path-to-node="18" data-index-in-node="118">real-time</em> tanpa kamu harus ketik ulang.</p>
+                <h3 data-path-to-node="19">2. Preserve Log</h3>
+                <p data-path-to-node="20">Centang pilihan <strong data-path-to-node="20" data-index-in-node="16">Preserve Log</strong> di pengaturan Console. Ini berguna supaya pesan error tidak hilang saat halaman di-<em data-path-to-node="20" data-index-in-node="112">refresh</em>. Sangat membantu saat kamu sedang debug form login atau pengiriman data ke PHP.</p>
+                <h3 data-path-to-node="21">3. Network Tab (Cek Jalur Data)</h3>
+                <p data-path-to-node="22">Karena kamu punya basic PHP, tab ini krusial. Kamu bisa melihat apakah permintaan data (Fetch/AJAX) dari JavaScript benar-benar sampai ke file PHP-mu atau malah error 404/500.</p>
+                <h2 data-path-to-node="24">4. Latihan Kecil di Console</h2>
+                <p data-path-to-node="25">Coba buka Console sekarang di halaman ini, lalu ketik kode ES6 sederhana ini:</p>
+                <div class="code-block ng-tns-c2107590554-128 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQ3AE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-128 ng-star-inserted"><span class="ng-tns-c2107590554-128">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-128 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-128">
+                <div class="animated-opacity ng-tns-c2107590554-128">
+                <pre class="ng-tns-c2107590554-128"><code class="code-container formatted ng-tns-c2107590554-128" data-test-id="code-content"><span class="hljs-keyword">const</span> belajar = [<span class="hljs-string">"HTML"</span>, <span class="hljs-string">"CSS"</span>, <span class="hljs-string">"JS"</span>];
+                <span class="hljs-built_in">console</span>.table(belajar);
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <ul data-path-to-node="27">
+                <li>
+                <p data-path-to-node="27,0,0"><strong data-path-to-node="27,0,0" data-index-in-node="0">Kenapa pakai <code data-path-to-node="27,0,0" data-index-in-node="13">console.table</code>?</strong> Karena hasilnya akan muncul dalam bentuk tabel yang rapi, bukan sekadar list teks biasa. Ini keren banget buat liat data Array atau Object!</p>
+                </li>
+                </ul>
+                <h2 data-path-to-node="29">Ringkasan Setup Kamu:</h2>
+                <ol start="1" data-path-to-node="30">
+                <li>
+                <p data-path-to-node="30,0,0">Buka Browser (Chrome/Edge direkomendasikan karena Engine V8-nya paling standar).</p>
+                </li>
+                <li>
+                <p data-path-to-node="30,1,0">Buka DevTools (<strong data-path-to-node="30,1,0" data-index-in-node="15">F12</strong>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="30,2,0">Siapkan tab <strong data-path-to-node="30,2,0" data-index-in-node="12">Console</strong> di satu sisi dan <strong data-path-to-node="30,2,0" data-index-in-node="37">Sources</strong> di sisi lain.</p>
+                </li>
+                </ol>
+                <p data-path-to-node="31"><strong data-path-to-node="31" data-index-in-node="0">Tips Bro:</strong> Sebagai pengembang yang biasa pakai dua laptop dan GitHub, DevTools ini adalah alat bantu utama untuk memastikan kode yang kamu tarik dari GitHub sudah berjalan dengan benar di lingkungan lokal (XAMPP) sebelum kamu <em data-path-to-node="31" data-index-in-node="225">commit</em> lagi.</p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

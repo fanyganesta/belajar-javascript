@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p>Ini pembahasan yang agak "berat" tapi seru banget kalau kamu mau paham jeroan JavaScript. Kalau tadi kita bahas kulitnya, sekarang kita bahas <strong data-path-to-node="0" data-index-in-node="153">mesin (engine)</strong> yang bikin kode itu jalan di komputer.</p>
+                <h2 data-path-to-node="2">1. Apa Itu JavaScript Engine?</h2>
+                <p data-path-to-node="3">Secara sederhana, <strong data-path-to-node="3" data-index-in-node="18">JavaScript Engine</strong> adalah sebuah program komputer yang bertugas mengeksekusi kode JavaScript.</p>
+                <p data-path-to-node="4">Komputer atau prosesor itu sebenarnya "gaptek", mereka cuma paham bahasa mesin (angka <code data-path-to-node="4" data-index-in-node="86">0</code> dan <code data-path-to-node="4" data-index-in-node="92">1</code>). Mereka nggak paham instruksi seperti <code data-path-to-node="4" data-index-in-node="133">console.log()</code> atau <code data-path-to-node="4" data-index-in-node="152">if (x &gt; 5)</code>. Nah, tugas Engine inilah yang menjadi <strong data-path-to-node="4" data-index-in-node="202">penerjemah</strong> dari kode yang kamu tulis menjadi bahasa yang dipahami mesin.</p>
+                <h3 data-path-to-node="5">Engine yang Paling Terkenal:</h3>
+                <ul data-path-to-node="6">
+                <li>
+                <p data-path-to-node="6,0,0"><strong data-path-to-node="6,0,0" data-index-in-node="0">V8:</strong> Milik Google. Dipakai di Google Chrome dan <strong data-path-to-node="6,0,0" data-index-in-node="47">Node.js</strong>. Ini yang paling populer dan super cepat.</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,1,0"><strong data-path-to-node="6,1,0" data-index-in-node="0">SpiderMonkey:</strong> Milik Mozilla (dipakai di Firefox). Ini adalah engine JS pertama di dunia!</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,2,0"><strong data-path-to-node="6,2,0" data-index-in-node="0">JavaScriptCore:</strong> Milik Apple (dipakai di Safari).</p>
+                </li>
+                </ul>
+                <h2 data-path-to-node="8">2. Bagaimana Cara Kerja Mesin Ini? (Proses di Balik Layar)</h2>
+                <p data-path-to-node="9">JavaScript itu unik. Dia bukan bahasa <em data-path-to-node="9" data-index-in-node="38">Compiled</em> murni (seperti C++) tapi juga bukan <em data-path-to-node="9" data-index-in-node="83">Interpreted</em> murni (seperti Python zaman dulu). Dia menggunakan teknik keren bernama <strong data-path-to-node="9" data-index-in-node="167">Just-In-Time (JIT) Compilation</strong>.</p>
+                <p data-path-to-node="10">Berikut alurnya secara mendetail:</p>
+                <ol start="1" data-path-to-node="11">
+                <li>
+                <p data-path-to-node="11,0,0"><strong data-path-to-node="11,0,0" data-index-in-node="0">Parsing:</strong> Engine membaca kodemu dan mengubahnya menjadi struktur data yang disebut <strong data-path-to-node="11,0,0" data-index-in-node="82">AST (Abstract Syntax Tree)</strong>. Bayangkan ini seperti membedah kalimat sesuai subjek, predikat, dan objek.</p>
+                </li>
+                <li>
+                <p data-path-to-node="11,1,0"><strong data-path-to-node="11,1,0" data-index-in-node="0">Compilation:</strong> AST diubah menjadi <em data-path-to-node="11,1,0" data-index-in-node="32">Bytecode</em> (bahasa tingkat rendah yang lebih ringkas).</p>
+                </li>
+                <li>
+                <p data-path-to-node="11,2,0"><strong data-path-to-node="11,2,0" data-index-in-node="0">Execution:</strong> Engine menjalankan kode tersebut.</p>
+                </li>
+                <li>
+                <p data-path-to-node="11,3,0"><strong data-path-to-node="11,3,0" data-index-in-node="0">Optimization:</strong> Sambil kode jalan, si Engine memantau. Kalau ada fungsi yang dipanggil berulang-ulang, Engine akan mengubahnya menjadi <strong data-path-to-node="11,3,0" data-index-in-node="133">Machine Code</strong> yang sangat efisien agar jalannya makin ngebut.</p>
+                </li>
+                </ol>
+                <h3 data-path-to-node="15">A. ECMAScript (ES6, ES7, dst.)</h3>
+                <p data-path-to-node="16">Kamu bakal sering dengar "ES6". <strong data-path-to-node="16" data-index-in-node="32">ECMAScript</strong> adalah standar atau "buku panduan" resmi JavaScript.</p>
+                <ul data-path-to-node="17">
+                <li>
+                <p data-path-to-node="17,0,0"><strong data-path-to-node="17,0,0" data-index-in-node="0">Analogi:</strong> JavaScript adalah "bahasa gaulnya", sedangkan ECMAScript adalah "Kamus Besar Bahasa Indonesia (KBBI)".</p>
+                </li>
+                <li>
+                <p data-path-to-node="17,1,0">Setiap tahun ada update fitur baru (ES2023, ES2024). Sebagai pemula, fokuslah belajar <strong data-path-to-node="17,1,0" data-index-in-node="86">ES6+</strong> karena itu standar industri saat ini.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="18">B. TypeScript (TS)</h3>
+                <p data-path-to-node="19">Ini sedang sangat populer! <strong data-path-to-node="19" data-index-in-node="27">TypeScript</strong> adalah "kakak" dari JavaScript.</p>
+                <ul data-path-to-node="20">
+                <li>
+                <p data-path-to-node="20,0,0">Di JS, kamu bisa simpan angka di variabel, lalu tiba-tiba diubah jadi teks (ini sering bikin error).</p>
+                </li>
+                <li>
+                <p data-path-to-node="20,1,0">Di TS, kamu <strong data-path-to-node="20,1,0" data-index-in-node="12">wajib</strong> menentukan tipenya sejak awal. Kalau kamu bilang itu angka, ya harus angka terus. Ini bikin kodingan lebih aman dan rapi, terutama buat proyek besar.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="21">C. Runtime: Node.js, Deno, dan Bun</h3>
+                <p data-path-to-node="22">Dulu JS cuma bisa jalan di Browser. Sekarang ada yang namanya <strong data-path-to-node="22" data-index-in-node="62">Runtime</strong>:</p>
+                <ul data-path-to-node="23">
+                <li>
+                <p data-path-to-node="23,0,0"><strong data-path-to-node="23,0,0" data-index-in-node="0">Node.js:</strong> Yang paling senior. Berkat Node.js, kamu bisa pakai JS untuk buat backend (mirip PHP).</p>
+                </li>
+                <li>
+                <p data-path-to-node="23,1,0"><strong data-path-to-node="23,1,0" data-index-in-node="0">Deno:</strong> Dibuat oleh pencipta Node.js untuk memperbaiki kekurangan Node.js.</p>
+                </li>
+                <li>
+                <p data-path-to-node="23,2,0"><strong data-path-to-node="23,2,0" data-index-in-node="0">Bun:</strong> Pemain baru yang lagi viral karena diklaim jauh lebih cepat daripada Node.js dan Deno.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="24">D. WebAssembly (Wasm)</h3>
+                <p data-path-to-node="25">Ini pembahasan tingkat lanjut. Singkatnya, <strong data-path-to-node="25" data-index-in-node="43">Wasm</strong> memungkinkan bahasa berat seperti C++ atau Rust jalan di browser bareng JavaScript. Ini dipakai buat hal-hal berat seperti video editor online atau game 3D di web.</p>
+                <p data-path-to-node="25">&nbsp;</p>
+                <p data-path-to-node="25">=========================================================</p>
+                <p data-path-to-node="25">=========================================================</p>
+                <br>
+                <br>
+                <p data-path-to-node="25">Mari kita bedah lebih dalam lagi. Kalau tadi kita bahas kulitnya, sekarang kita masuk ke ruang mesinnya. Memahami <strong data-path-to-node="0" data-index-in-node="125">JS Engine</strong> itu ibarat mengerti bagaimana bensin diubah menjadi tenaga di mobil.</p>
+                <p data-path-to-node="25">Di dalam sebuah JS Engine (seperti <strong data-path-to-node="1" data-index-in-node="35">V8</strong>-nya Google), terjadi proses yang sangat cepat dan cerdas agar kode yang kita tulis tidak "lemot".</p>
+                <h2 data-path-to-node="3">1. Komponen Utama di Dalam Engine</h2>
+                <p data-path-to-node="4">JS Engine bukan cuma satu kotak program, tapi terdiri dari beberapa bagian yang bekerja sama:</p>
+                <h3 data-path-to-node="5">A. Parser (Si Pembaca)</h3>
+                <p data-path-to-node="6">Saat kamu memuat file <code data-path-to-node="6" data-index-in-node="22">.js</code>, <strong data-path-to-node="6" data-index-in-node="27">Parser</strong> akan membaca kode baris demi baris. Dia mengecek apakah ada kesalahan penulisan (syntax error). Hasil dari pembacaan ini adalah <strong data-path-to-node="6" data-index-in-node="162">AST (Abstract Syntax Tree)</strong>&mdash;sebuah pohon hierarki yang memetakan struktur kodemu.</p>
+                <h3 data-path-to-node="7">B. Interpreter (Si Penerjemah Cepat)</h3>
+                <p data-path-to-node="8">V8 punya interpreter bernama <strong data-path-to-node="8" data-index-in-node="29">Ignition</strong>. Tugasnya mengubah AST tadi menjadi <strong data-path-to-node="8" data-index-in-node="74">Bytecode</strong>.</p>
+                <ul data-path-to-node="9">
+                <li>
+                <p data-path-to-node="9,0,0"><strong data-path-to-node="9,0,0" data-index-in-node="0">Kelebihan:</strong> Cepat dijalankan tanpa perlu menunggu waktu lama.</p>
+                </li>
+                <li>
+                <p data-path-to-node="9,1,0"><strong data-path-to-node="9,1,0" data-index-in-node="0">Kekurangan:</strong> Kode yang dihasilkan tidak terlalu optimal untuk dijalankan berulang-ulang dalam waktu lama.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="10">C. JIT Compiler (Si Pengoptimal)</h3>
+                <p data-path-to-node="11">Ini bagian paling keren. V8 punya compiler bernama <strong data-path-to-node="11" data-index-in-node="51">TurboFan</strong>. Sambil aplikasi jalan, ada bagian yang namanya <strong data-path-to-node="11" data-index-in-node="108">Profiler</strong> yang memantau: <em data-path-to-node="11" data-index-in-node="132">"Eh, fungsi 'hitungTotal' ini dipanggil 1.000 kali nih!"</em>. Kode yang sering dipanggil ini disebut <strong data-path-to-node="11" data-index-in-node="229">Hot Code</strong>. TurboFan akan mengambil <em data-path-to-node="11" data-index-in-node="263">Hot Code</em> tersebut dan mengubahnya langsung menjadi <strong data-path-to-node="11" data-index-in-node="314">Machine Code</strong> (sangat ngebut) sehingga CPU bisa langsung mengeksekusinya tanpa lewat interpreter lagi.</p>
+                <h2 data-path-to-node="13">2. Kenapa JS Engine Itu Sangat Pintar?</h2>
+                <p data-path-to-node="14">Ada dua konsep "pembahasan baru" yang wajib kamu tahu sebagai developer:</p>
+                <h3 data-path-to-node="15">A. Garbage Collection (Tukang Sampah Otomatis)</h3>
+                <p data-path-to-node="16">Dalam bahasa seperti C, kamu harus hapus data dari memori secara manual. Di JS, Engine punya <strong data-path-to-node="16" data-index-in-node="93">Garbage Collector</strong>.</p>
+                <ul data-path-to-node="17">
+                <li>
+                <p data-path-to-node="17,0,0">Jika ada variabel atau object yang sudah tidak terpakai (tidak ada yang memanggil lagi), Engine akan otomatis menghapusnya dari RAM.</p>
+                </li>
+                <li>
+                <p data-path-to-node="17,1,0">Ini alasan kenapa kamu jarang mengalami <em data-path-to-node="17,1,0" data-index-in-node="40">memory leak</em> di JS sederhana, tapi tetap harus hati-hati saat mengelola data besar.</p>
+                </li>
+                </ul>
+                <h3 data-path-to-node="18">B. Call Stack &amp; Memory Heap</h3>
+                <ul data-path-to-node="19">
+                <li>
+                <p data-path-to-node="19,0,0"><strong data-path-to-node="19,0,0" data-index-in-node="0">Memory Heap:</strong> Tempat menyimpan data (variabel, object, function). Bayangkan ini seperti gudang.</p>
+                </li>
+                <li>
+                <p data-path-to-node="19,1,0"><strong data-path-to-node="19,1,0" data-index-in-node="0">Call Stack:</strong> Tempat melacak di mana posisi eksekusi kode kita sekarang. Kalau kamu memanggil fungsi di dalam fungsi, mereka akan menumpuk di sini.</p>
+                </li>
+                </ul>
+                <h2 data-path-to-node="21">3. Hubungan Engine dengan Runtime (Penting!)</h2>
+                <p data-path-to-node="22">Banyak orang salah kaprah menganggap <strong data-path-to-node="22" data-index-in-node="37">JS Engine</strong> dan <strong data-path-to-node="22" data-index-in-node="51">JS Runtime</strong> itu sama.</p>
+                <ul data-path-to-node="23">
+                <li>
+                <p data-path-to-node="23,0,0"><strong data-path-to-node="23,0,0" data-index-in-node="0">Engine (V8):</strong> Mesinnya (penerjemah kode).</p>
+                </li>
+                <li>
+                <p data-path-to-node="23,1,0"><strong data-path-to-node="23,1,0" data-index-in-node="0">Runtime (Browser/Node.js):</strong> Lingkungan tempat mesin itu berada.</p>
+                <ul data-path-to-node="23,1,1">
+                <li>
+                <p data-path-to-node="23,1,1,0,0">Di <strong data-path-to-node="23,1,1,0,0" data-index-in-node="3">Browser</strong>, Engine dibekali "senjata" tambahan seperti <strong data-path-to-node="23,1,1,0,0" data-index-in-node="55">Web APIs</strong> (untuk manipulasi DOM, AJAX, Timeout).</p>
+                </li>
+                <li>
+                <p data-path-to-node="23,1,1,1,0">Di <strong data-path-to-node="23,1,1,1,0" data-index-in-node="3">Node.js</strong>, Engine dibekali "senjata" seperti akses ke sistem file (File System) dan Network.</p>
+                </li>
+                </ul>
+                </li>
+                </ul>
+                <h2 data-path-to-node="25">4. Pembahasan Modern: "Compilation Strategy"</h2>
+                <p data-path-to-node="26">Sekarang dunia JS sedang beralih ke hal yang lebih ekstrem untuk performa:</p>
+                <ol start="1" data-path-to-node="27">
+                <li>
+                <p data-path-to-node="27,0,0"><strong data-path-to-node="27,0,0" data-index-in-node="0">AOT (Ahead-of-Time):</strong> Kebalikan dari JIT. Kode dikompilasi <em data-path-to-node="27,0,0" data-index-in-node="58">sebelum</em> dikirim ke user. Ini banyak dipakai di framework seperti Angular atau tool pembangunan seperti Vite.</p>
+                </li>
+                <li>
+                <p data-path-to-node="27,1,0"><strong data-path-to-node="27,1,0" data-index-in-node="0">Snapshotting:</strong> Engine mengambil "foto" dari keadaan aplikasi saat pertama kali jalan, sehingga saat dibuka kedua kali, aplikasinya tidak perlu mengulang proses parsing dari nol.</p>
+                </li>
+                </ol>
+                <h2 data-path-to-node="29">Ringkasan untuk Kamu, Bro:</h2>
+                <p data-path-to-node="30">JS Engine itu bekerja dengan prinsip: <strong data-path-to-node="30" data-index-in-node="38">"Mulai dengan cepat (Interpreter), lalu optimalkan sambil jalan (JIT Compiler)."</strong></p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

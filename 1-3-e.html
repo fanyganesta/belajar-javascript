@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Ini pembahasan yang sangat krusial kalau kamu mau jadi pengembang JavaScript yang "bersih" dan profesional. <strong data-path-to-node="0" data-index-in-node="121">Strict Mode</strong> adalah fitur yang diperkenalkan di ES5 untuk membuat JavaScript menjadi lebih disiplin.</p>
+                <p data-path-to-node="1">Sebagai orang yang biasa pakai <strong data-path-to-node="1" data-index-in-node="31">PHP</strong>, kamu mungkin tahu kalau PHP punya cara untuk melaporkan error yang ketat. Nah, <strong data-path-to-node="1" data-index-in-node="115">Strict Mode</strong> adalah cara JavaScript untuk bilang: <em data-path-to-node="1" data-index-in-node="164">"Jangan biarkan aku melakukan kesalahan bodoh!"</em></p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Strict Mode?</h3>
+                <p data-path-to-node="4">Secara default, JavaScript itu sangat "baik hati". Kalau kamu melakukan kesalahan kecil, JS seringkali membiarkannya jalan begitu saja (meskipun hasilnya jadi aneh).</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Strict Mode</strong> mengubah perilaku ini. Dia akan mengubah kesalahan-kesalahan yang tadinya "diabaikan" menjadi <strong data-path-to-node="5" data-index-in-node="106">Error beneran</strong> (muncul warna merah di Console).</p>
+                <hr data-path-to-node="6" />
+                <h3 data-path-to-node="7">2. Cara Mengaktifkannya</h3>
+                <p data-path-to-node="8">Cukup tuliskan string ini di baris paling atas file JS-mu atau di dalam sebuah fungsi:</p>
+                <div class="code-block ng-tns-c2107590554-244 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQxAM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-244 ng-star-inserted"><span class="ng-tns-c2107590554-244">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-244 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-244">
+                <div class="animated-opacity ng-tns-c2107590554-244">
+                <pre class="ng-tns-c2107590554-244"><code class="code-container formatted ng-tns-c2107590554-244" data-test-id="code-content"><span class="hljs-meta">"use strict"</span>;
+
+                <span class="hljs-comment">// Kode di bawah ini akan berjalan dalam mode ketat</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="10" />
+                <h3 data-path-to-node="11">3. Apa Saja yang "Dilarang" di Strict Mode?</h3>
+                <p data-path-to-node="12">Ada beberapa hal yang biasanya boleh di JS biasa, tapi dilarang di Strict Mode:</p>
+                <h4 data-path-to-node="13">A. Menggunakan Variabel Tanpa Deklarasi</h4>
+                <p data-path-to-node="14">Di JS biasa (Sloppy Mode), kalau kamu lupa pakai <code data-path-to-node="14" data-index-in-node="49">let</code> atau <code data-path-to-node="14" data-index-in-node="58">const</code>, JS bakal otomatis bikin variabel itu jadi global. Di Strict Mode, ini <strong data-path-to-node="14" data-index-in-node="135">Error</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-245 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQxQM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-245 ng-star-inserted"><span class="ng-tns-c2107590554-245">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-245 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-245">
+                <div class="animated-opacity ng-tns-c2107590554-245">
+                <pre class="ng-tns-c2107590554-245"><code class="code-container formatted ng-tns-c2107590554-245" data-test-id="code-content"><span class="hljs-meta">"use strict"</span>;
+                nama = <span class="hljs-string">"Bro Developer"</span>; <span class="hljs-comment">// ReferenceError: nama is not defined</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="16"><em data-path-to-node="16" data-index-in-node="0">Kenapa ini bagus?</em> Supaya kamu nggak typo. Bayangkan kalau kamu punya variabel <code data-path-to-node="16" data-index-in-node="78">totalBuku</code> tapi kamu salah ketik jadi <code data-path-to-node="16" data-index-in-node="115">totalBku</code>. Tanpa Strict Mode, JS bakal bikin variabel baru tanpa kamu sadari!</p>
+                <h4 data-path-to-node="17">B. Menghapus Hal yang Tidak Bisa Dihapus</h4>
+                <p data-path-to-node="18">Misalnya kamu mencoba menghapus fungsi atau variabel permanen pakai kata kunci <code data-path-to-node="18" data-index-in-node="79">delete</code>.</p>
+                <div class="code-block ng-tns-c2107590554-246 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQxgM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-246 ng-star-inserted"><span class="ng-tns-c2107590554-246">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-246 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-246">
+                <div class="animated-opacity ng-tns-c2107590554-246">
+                <pre class="ng-tns-c2107590554-246"><code class="code-container formatted ng-tns-c2107590554-246" data-test-id="code-content"><span class="hljs-meta">"use strict"</span>;
+                <span class="hljs-keyword">let</span> x = <span class="hljs-number">3.14</span>;
+                <span class="hljs-keyword">delete</span> x; <span class="hljs-comment">// Error!</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <h4 data-path-to-node="20">C. Nama Parameter Fungsi yang Duplikat</h4>
+                <p data-path-to-node="21">Kamu tidak boleh punya nama parameter yang sama dalam satu fungsi.</p>
+                <div class="code-block ng-tns-c2107590554-247 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwj7rtSZ4JuTAxUAAAAAHQAAAAAQxwM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-247 ng-star-inserted"><span class="ng-tns-c2107590554-247">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-247 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-247">
+                <div class="animated-opacity ng-tns-c2107590554-247">
+                <pre class="ng-tns-c2107590554-247"><code class="code-container formatted ng-tns-c2107590554-247" data-test-id="code-content"><span class="hljs-meta">"use strict"</span>;
+                <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">hitung</span>(<span class="hljs-params">a, a, b</span>) </span>{ <span class="hljs-comment">// Error: Duplicate parameter name not allowed</span>
+                <span class="hljs-keyword">return</span> a + a + b;
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="23" />
+                <h3 data-path-to-node="24">4. Kenapa Kamu Harus Pakai Strict Mode?</h3>
+                <ol start="1" data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0"><strong data-path-to-node="25,0,0" data-index-in-node="0">Mencegah Bug:</strong> Memaksa kamu nulis kode yang lebih benar dan terstruktur.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0"><strong data-path-to-node="25,1,0" data-index-in-node="0">Performa Lebih Cepat:</strong> Karena kodenya lebih terprediksi, <strong data-path-to-node="25,1,0" data-index-in-node="56">JS Engine (V8)</strong> bisa melakukan optimasi (JIT Compilation) dengan lebih mudah.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0"><strong data-path-to-node="25,2,0" data-index-in-node="0">Persiapan Masa Depan:</strong> Beberapa fitur di <strong data-path-to-node="25,2,0" data-index-in-node="40">ES6+</strong> (seperti <em data-path-to-node="25,2,0" data-index-in-node="54">Classes</em>) secara otomatis sudah menjalankan Strict Mode di dalamnya. Jadi kalau kamu terbiasa sekarang, kamu sudah siap buat teknologi masa depan.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="26" />
+                <h3 data-path-to-node="27">5. Tips buat Workflow Kamu</h3>
+                <p data-path-to-node="28">Kalau kamu sedang membangun <strong data-path-to-node="28" data-index-in-node="28">Blog Personal</strong>, sangat disarankan untuk selalu menaruh <code data-path-to-node="28" data-index-in-node="82">"use strict";</code> di baris pertama file JavaScript-mu.</p>
+                <p data-path-to-node="29">Di <strong data-path-to-node="29" data-index-in-node="3">VS Code</strong>, kalau kamu sudah instal <strong data-path-to-node="29" data-index-in-node="36">ESLint</strong> (satpam kodingan yang kita bahas tadi), dia biasanya bakal otomatis ngingetin kalau kamu lupa pakai Strict Mode atau kalau kamu melanggar aturan Strict Mode bahkan sebelum kamu jalankan kodenya di browser.</p>
+                <hr data-path-to-node="30" />
+                <h3 data-path-to-node="31">Ringkasan Buat Kamu, Bro:</h3>
+                <ul data-path-to-node="32">
+                <li>
+                <p data-path-to-node="32,0,0"><strong data-path-to-node="32,0,0" data-index-in-node="0">Strict Mode</strong> = Mode Disiplin.</p>
+                </li>
+                <li>
+                <p data-path-to-node="32,1,0">Cara pakai: Tulis <code data-path-to-node="32,1,0" data-index-in-node="18">"use strict";</code> di paling atas.</p>
+                </li>
+                <li>
+                <p data-path-to-node="32,2,0">Manfaat: Kode lebih aman, lebih cepat, dan minim bug "gaib".</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

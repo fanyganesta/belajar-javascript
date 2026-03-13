@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Ini pembahasan yang sangat penting supaya kamu tidak bingung kenapa ada kode JavaScript yang kelihatannya beda-beda versinya di internet.</p>
+                <p data-path-to-node="1">Mari kita bahas <strong data-path-to-node="1" data-index-in-node="16">ECMAScript</strong> dengan bahasa yang paling santai.</p>
+                <h3 data-path-to-node="3">1. Apa itu ECMAScript? (Si Buku Panduan)</h3>
+                <p data-path-to-node="4">Bayangkan <strong data-path-to-node="4" data-index-in-node="10">JavaScript</strong> itu adalah sebuah <strong data-path-to-node="4" data-index-in-node="39">Bahasa Gaul</strong> yang dipakai anak muda di seluruh dunia. Karena anak muda di Jakarta, New York, dan London punya gaya beda-beda, lama-lama bahasanya bisa jadi kacau dan saling tidak nyambung.</p>
+                <p data-path-to-node="5">Nah, <strong data-path-to-node="5" data-index-in-node="5">ECMAScript (ES)</strong> adalah <strong data-path-to-node="5" data-index-in-node="28">KBBI (Kamus Besar Bahasa Indonesia)</strong> atau standar resminya.</p>
+                <ul data-path-to-node="6">
+                <li>
+                <p data-path-to-node="6,0,0"><strong data-path-to-node="6,0,0" data-index-in-node="0">ECMA International:</strong> Nama organisasinya (seperti pusat bahasa).</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,1,0"><strong data-path-to-node="6,1,0" data-index-in-node="0">ECMAScript:</strong> Nama standarnya (peraturannya).</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,2,0"><strong data-path-to-node="6,2,0" data-index-in-node="0">JavaScript:</strong> Implementasinya (bahasa yang kita pakai sehari-hari).</p>
+                </li>
+                </ul>
+                <p data-path-to-node="7"><strong data-path-to-node="7" data-index-in-node="0">Analogi Gampang:</strong> Kalau kamu main bola, <strong data-path-to-node="7" data-index-in-node="39">ECMAScript</strong> adalah <strong data-path-to-node="7" data-index-in-node="57">Buku Peraturan FIFA</strong>. Sedangkan <strong data-path-to-node="7" data-index-in-node="88">JavaScript</strong> adalah <strong data-path-to-node="7" data-index-in-node="106">Permainan Bola</strong> yang kamu mainkan di lapangan. Semua orang harus ikut aturan FIFA supaya permainannya sama di mana-mana.</p>
+                <h3 data-path-to-node="9">2. Kenapa Harus Ada Standar?</h3>
+                <p data-path-to-node="10">Dulu, browser (seperti Internet Explorer dan Netscape) rebutan bikin fitur sendiri-sendiri. Hasilnya? Kodingan yang jalan di satu browser, rusak di browser lain.</p>
+                <p data-path-to-node="11">Akhirnya disepakati: <em data-path-to-node="11" data-index-in-node="21">"Oke, kita pakai satu standar ya, namanya ECMAScript. Apapun fitur baru yang mau dimasukkan ke JavaScript, harus lewat persetujuan standar ini dulu."</em></p>
+                <h3 data-path-to-node="13">3. Evolusi "Bahasa Baru" (ES5, ES6, dst.)</h3>
+                <p data-path-to-node="14">Kamu akan sering melihat istilah <strong data-path-to-node="14" data-index-in-node="33">ES6</strong> (atau ES2015). Ini adalah titik balik paling besar dalam sejarah JavaScript.</p>
+                <ul data-path-to-node="15">
+                <li>
+                <p data-path-to-node="15,0,0"><strong data-path-to-node="15,0,0" data-index-in-node="0">ES5 (2009):</strong> Versi lama yang kaku. Menulis fungsi harus pakai kata <code data-path-to-node="15,0,0" data-index-in-node="66">function</code>, variabel cuma ada <code data-path-to-node="15,0,0" data-index-in-node="94">var</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,0"><strong data-path-to-node="15,1,0" data-index-in-node="0">ES6 / ES2015 (Si Legenda):</strong> Versi modern yang merombak total JS jadi lebih keren. Di sinilah muncul fitur-fitur yang sekarang wajib kamu tahu, seperti:</p>
+                <ul data-path-to-node="15,1,1">
+                <li>
+                <p data-path-to-node="15,1,1,0,0"><code data-path-to-node="15,1,1,0,0" data-index-in-node="0">let</code> &amp; <code data-path-to-node="15,1,1,0,0" data-index-in-node="6">const</code> (menggantikan <code data-path-to-node="15,1,1,0,0" data-index-in-node="26">var</code>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,1,1,0"><em data-path-to-node="15,1,1,1,0" data-index-in-node="0">Arrow Functions</em> <code data-path-to-node="15,1,1,1,0" data-index-in-node="16">() =&gt; {}</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,1,2,0"><em data-path-to-node="15,1,1,2,0" data-index-in-node="0">Template Literals</em> (ngetik string pakai tanda backtick <code data-path-to-node="15,1,1,2,0" data-index-in-node="54">`</code>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,1,3,0"><em data-path-to-node="15,1,1,3,0" data-index-in-node="0">Classes</em> (biar JS makin mirip bahasa OOP seperti PHP modern).</p>
+                </li>
+                </ul>
+                </li>
+                </ul>
+                <p><strong data-path-to-node="16" data-index-in-node="0">Sekarang (ES2016 - ES2024):</strong> Setelah ES6, mereka sepakat untuk update <strong data-path-to-node="16" data-index-in-node="69">setiap tahun</strong>. Jadi sekarang ada ES2023, ES2024, dan seterusnya. Bedanya cuma penambahan fitur-fitur kecil supaya koding makin ringkas.</p>
+                <h3 data-path-to-node="18">4. Masalah: "Browser Jadul vs Kode Modern"</h3>
+                <p data-path-to-node="19">Ini tantangan buat kamu, Bro. Kadang kita sudah pakai fitur terbaru (ES2024), tapi user kita masih pakai browser lama yang cuma paham ES5.</p>
+                <p data-path-to-node="20">Itulah kenapa di dunia JS ada alat bantu:</p>
+                <ol start="1" data-path-to-node="21">
+                <li>
+                <p data-path-to-node="21,0,0"><strong data-path-to-node="21,0,0" data-index-in-node="0">Babel:</strong> Alat untuk <strong data-path-to-node="21,0,0" data-index-in-node="18">menurunkan versi</strong> kodemu. Kamu tulis pakai gaya modern (ES6+), tapi Babel akan mengubahnya jadi gaya lama (ES5) supaya bisa jalan di semua browser.</p>
+                </li>
+                <li>
+                <p data-path-to-node="21,1,0"><strong data-path-to-node="21,1,0" data-index-in-node="0">Polyfill:</strong> Potongan kode untuk "menambal" browser yang tidak punya fitur tertentu.</p>
+                </li>
+                </ol>
+                <h3 data-path-to-node="23">5. Hubungannya dengan PHP Kamu</h3>
+                <p data-path-to-node="24">Di dunia PHP, kamu mungkin tahu ada versi PHP 5.6, 7.4, hingga 8.2. Setiap versi baru membawa fitur yang lebih cepat dan ringkas. <strong data-path-to-node="24" data-index-in-node="130">ECMAScript</strong> persis seperti itu.</p>
+                <p data-path-to-node="25">Kalau kamu belajar dari nol sekarang, <strong data-path-to-node="25" data-index-in-node="38">SANGAT DISARANKAN</strong> langsung belajar gaya <strong data-path-to-node="25" data-index-in-node="78">ES6 ke atas</strong>. Jangan terlalu pusing dengan gaya penulisan lama, karena standar industri sekarang sudah di sana.</p>
+                <p data-path-to-node="26"><strong data-path-to-node="26" data-index-in-node="0">Ringkasan buat orang awam:</strong> ECMAScript itu adalah "Rapat Pleno" tahunan untuk menentukan kata-kata baru apa yang boleh masuk ke bahasa JavaScript supaya semua browser tetap kompak.</p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
