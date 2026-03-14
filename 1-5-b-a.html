@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita naik level. Kalau tujuh tipe data <em data-path-to-node="0" data-index-in-node="50">primitive</em> kemarin ibaratnya adalah butiran material (pasir, semen, bata), maka <strong data-path-to-node="0" data-index-in-node="129">Object</strong> adalah "Bangunan"-nya.</p>
+                <p data-path-to-node="1"><strong data-path-to-node="1" data-index-in-node="0">Object</strong> adalah tipe data <em data-path-to-node="1" data-index-in-node="24">reference</em> (non-primitive) yang memungkinkan kamu menyimpan koleksi data yang kompleks dalam satu variabel. Ini adalah jantungnya JavaScript. Di proyek <strong data-path-to-node="1" data-index-in-node="175">Dashboard Transaksi</strong>-mu, sebuah "Transaksi" atau seorang "User" pasti disimpan dalam bentuk Object.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Object? (Si Wadah Serbaguna)</h3>
+                <p data-path-to-node="4">Object menyimpan data dalam bentuk <strong data-path-to-node="4" data-index-in-node="35">Key-Value Pairs</strong> (Pasangan Kunci dan Nilai).</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Analogi:</strong> Bayangkan sebuah <strong data-path-to-node="5" data-index-in-node="26">Loker</strong>.</p>
+                <ul data-path-to-node="6">
+                <li>
+                <p data-path-to-node="6,0,0"><strong data-path-to-node="6,0,0" data-index-in-node="0">Object</strong> adalah unit lokernya.</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,1,0"><strong data-path-to-node="6,1,0" data-index-in-node="0">Key</strong> (Properti) adalah label di pintu loker (misal: "Nama", "Harga").</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,2,0"><strong data-path-to-node="6,2,0" data-index-in-node="0">Value</strong> adalah barang yang ada di dalam loker tersebut.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-310 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmgM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-310 ng-star-inserted"><span class="ng-tns-c2107590554-310">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-310 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-310">
+                <div class="animated-opacity ng-tns-c2107590554-310">
+                <pre class="ng-tns-c2107590554-310"><code class="code-container formatted ng-tns-c2107590554-310" data-test-id="code-content"><span class="hljs-keyword">const</span> transaksi = {
+                    <span class="hljs-attr">id</span>: <span class="hljs-string">"TX-001"</span>,           <span class="hljs-comment">// Key: id, Value: "TX-001"</span>
+                    <span class="hljs-attr">item</span>: <span class="hljs-string">"MacBook Pro"</span>,    <span class="hljs-comment">// Key: item, Value: "MacBook Pro"</span>
+                    <span class="hljs-attr">harga</span>: <span class="hljs-number">25000000</span>,        <span class="hljs-comment">// Key: harga, Value: 25000000</span>
+                    <span class="hljs-attr">isLunas</span>: <span class="hljs-literal">true</span>           <span class="hljs-comment">// Key: isLunas, Value: true</span>
+                };
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="8" />
+                <h3 data-path-to-node="9">2. Cara Mengakses Data di Object</h3>
+                <p data-path-to-node="10">Ada dua cara utama, dan kamu wajib tahu bedanya:</p>
+                <h4 data-path-to-node="11">A. Dot Notation (Titik)</h4>
+                <p data-path-to-node="12">Paling sering dipakai karena simpel dan bersih.</p>
+                <div class="code-block ng-tns-c2107590554-311 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmwM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-311 ng-star-inserted"><span class="ng-tns-c2107590554-311">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-311 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-311">
+                <div class="animated-opacity ng-tns-c2107590554-311">
+                <pre class="ng-tns-c2107590554-311"><code class="code-container formatted ng-tns-c2107590554-311" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(transaksi.item); <span class="hljs-comment">// Output: MacBook Pro</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <h4 data-path-to-node="14">B. Bracket Notation (Kurung Siku)</h4>
+                <p data-path-to-node="15">Sangat sakti kalau kamu ingin mengakses data menggunakan variabel atau jika nama <em data-path-to-node="15" data-index-in-node="81">key</em>-nya aneh (pakai spasi atau karakter khusus).</p>
+                <div class="code-block ng-tns-c2107590554-312 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQnAM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-312 ng-star-inserted"><span class="ng-tns-c2107590554-312">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-312 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-312">
+                <div class="animated-opacity ng-tns-c2107590554-312">
+                <pre class="ng-tns-c2107590554-312"><code class="code-container formatted ng-tns-c2107590554-312" data-test-id="code-content"><span class="hljs-keyword">const</span> cari = <span class="hljs-string">"harga"</span>;
+                <span class="hljs-built_in">console</span>.log(transaksi[cari]); <span class="hljs-comment">// Output: 25000000</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="17" />
+                <h3 data-path-to-node="18">3. Kenapa Disebut Tipe Data "Reference"?</h3>
+                <p data-path-to-node="19">Ini perbedaan paling krusial dibanding <em data-path-to-node="19" data-index-in-node="39">primitive</em>.</p>
+                <ul data-path-to-node="20">
+                <li>
+                <p data-path-to-node="20,0,0"><strong data-path-to-node="20,0,0" data-index-in-node="0">Primitive:</strong> Menyimpan nilai aslinya di dalam variabel.</p>
+                </li>
+                <li>
+                <p data-path-to-node="20,1,0"><strong data-path-to-node="20,1,0" data-index-in-node="0">Reference:</strong> Variabelnya tidak menyimpan datanya langsung, tapi menyimpan <strong data-path-to-node="20,1,0" data-index-in-node="72">alamat (link)</strong> ke tempat data itu berada di memori.</p>
+                </li>
+                </ul>
+                <p data-path-to-node="21"><strong data-path-to-node="21" data-index-in-node="0">Eksperimen Bahaya:</strong></p>
+                <div class="code-block ng-tns-c2107590554-313 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQnQM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-313 ng-star-inserted"><span class="ng-tns-c2107590554-313">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-313 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-313">
+                <div class="animated-opacity ng-tns-c2107590554-313">
+                <pre class="ng-tns-c2107590554-313"><code class="code-container formatted ng-tns-c2107590554-313" data-test-id="code-content"><span class="hljs-keyword">let</span> user1 = { <span class="hljs-attr">nama</span>: <span class="hljs-string">"Fany"</span> };
+                <span class="hljs-keyword">let</span> user2 = user1; <span class="hljs-comment">// user2 sekarang menunjuk ke ALAMAT yang sama dengan user1</span>
+
+                user2.nama = <span class="hljs-string">"Ganesta"</span>;
+
+                <span class="hljs-built_in">console</span>.log(user1.nama); <span class="hljs-comment">// Output: "Ganesta" (Lho, kok user1 ikut berubah?)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="23">Hal ini terjadi karena <code data-path-to-node="23" data-index-in-node="23">user2</code> bukan meng-copy isinya, tapi cuma meng-copy "kunci loker"-nya. Jadi kalau <code data-path-to-node="23" data-index-in-node="103">user2</code> mengubah isi loker, <code data-path-to-node="23" data-index-in-node="129">user1</code> juga kena dampaknya.</p>
+                <hr data-path-to-node="24" />
+                <h3 data-path-to-node="25">4. Menambah, Mengubah, dan Menghapus</h3>
+                <p data-path-to-node="26">Object itu dinamis. Kamu bisa modifikasi isinya kapan saja (meskipun variabelnya pakai <code data-path-to-node="26" data-index-in-node="87">const</code>).</p>
+                <div class="code-block ng-tns-c2107590554-314 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQngM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-314 ng-star-inserted"><span class="ng-tns-c2107590554-314">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-314 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-314">
+                <div class="animated-opacity ng-tns-c2107590554-314">
+                <pre class="ng-tns-c2107590554-314"><code class="code-container formatted ng-tns-c2107590554-314" data-test-id="code-content"><span class="hljs-keyword">const</span> blog = { <span class="hljs-attr">judul</span>: <span class="hljs-string">"Belajar JS"</span> };
+
+                <span class="hljs-comment">// Tambah properti baru</span>
+                blog.author = <span class="hljs-string">"fanyganesta"</span>;
+
+                <span class="hljs-comment">// Ubah properti lama</span>
+                blog.judul = <span class="hljs-string">"Belajar JS di Node.js"</span>;
+
+                <span class="hljs-comment">// Hapus properti</span>
+                <span class="hljs-keyword">delete</span> blog.author;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="28" />
+                <h3 data-path-to-node="29">5. Hubungannya dengan Workflow Dashboard-mu</h3>
+                <p data-path-to-node="30">Saat kamu nanti mengambil data dari database PHP menggunakan <code data-path-to-node="30" data-index-in-node="61">fetch</code> API, data tersebut biasanya datang dalam format <strong data-path-to-node="30" data-index-in-node="115">JSON</strong>. JavaScript akan mengubah JSON itu menjadi <strong data-path-to-node="30" data-index-in-node="163">Object</strong> agar kamu bisa menampilkan datanya di tabel dashboard.</p>
+                <div class="code-block ng-tns-c2107590554-315 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQnwM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-315 ng-star-inserted"><span class="ng-tns-c2107590554-315">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-315 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-315">
+                <div class="animated-opacity ng-tns-c2107590554-315">
+                <pre class="ng-tns-c2107590554-315"><code class="code-container formatted ng-tns-c2107590554-315" data-test-id="code-content"><span class="hljs-comment">// Contoh data dari database PHP</span>
+                <span class="hljs-keyword">const</span> dataDariPHP = {
+                    <span class="hljs-attr">customer_name</span>: <span class="hljs-string">"Andi"</span>,
+                    <span class="hljs-attr">total_bayar</span>: <span class="hljs-number">150000</span>,
+                    <span class="hljs-attr">status</span>: <span class="hljs-string">"pending"</span>
+                };
+
+                <span class="hljs-comment">// Kamu bisa langsung pakai di UI</span>
+                <span class="hljs-keyword">if</span> (dataDariPHP.status === <span class="hljs-string">"pending"</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`Tolong hubungi <span class="hljs-subst">${dataDariPHP.customer_name}</span> untuk pembayaran.`</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="32" />
+                <h3 data-path-to-node="33">Ringkasan Buat Kamu:</h3>
+                <ul data-path-to-node="34">
+                <li>
+                <p data-path-to-node="34,0,0"><strong data-path-to-node="34,0,0" data-index-in-node="0">Object</strong> = Koleksi data (Key-Value).</p>
+                </li>
+                <li>
+                <p data-path-to-node="34,1,0"><strong data-path-to-node="34,1,0" data-index-in-node="0">Dinamis</strong> = Bisa ditambah/hapus isinya.</p>
+                </li>
+                <li>
+                <p data-path-to-node="34,2,0"><strong data-path-to-node="34,2,0" data-index-in-node="0">Reference</strong> = Jika di-copy ke variabel lain, mereka akan saling terhubung (hati-hati!).</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

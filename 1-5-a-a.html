@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke pembahasan <strong data-path-to-node="0" data-index-in-node="36">Tipe Data</strong>, dan <strong data-path-to-node="0" data-index-in-node="51">String</strong> adalah salah satu yang paling sering kamu pakai. Apalagi di proyek <strong data-path-to-node="0" data-index-in-node="125">Blog Personal</strong>-mu, konten artikel, judul, dan nama user semuanya disimpan dalam bentuk String.</p>
+                <p data-path-to-node="1">Dalam JavaScript, <strong data-path-to-node="1" data-index-in-node="18">String</strong> adalah tipe data <em data-path-to-node="1" data-index-in-node="42">primitive</em> yang digunakan untuk merepresentasikan teks.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Cara Membuat String (3 Macam Tanda Kutip)</h3>
+                <p data-path-to-node="4">Di JavaScript, kamu punya tiga pilihan "bungkus" untuk teks. Ini lebih fleksibel dibanding PHP.</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><strong data-path-to-node="5,0,0" data-index-in-node="0">Single Quotes (<code data-path-to-node="5,0,0" data-index-in-node="15">'...'</code>):</strong> Standar dan ringan.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><strong data-path-to-node="5,1,0" data-index-in-node="0">Double Quotes (<code data-path-to-node="5,1,0" data-index-in-node="15">"..."</code>):</strong> Sama fungsinya dengan single quotes.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,2,0"><strong data-path-to-node="5,2,0" data-index-in-node="0">Backticks (<code data-path-to-node="5,2,0" data-index-in-node="11">`...`</code>):</strong> Ini adalah fitur <strong data-path-to-node="5,2,0" data-index-in-node="36">ES6+</strong> (Template Literals) yang paling sakti.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-176 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ2QE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-176 ng-star-inserted"><span class="ng-tns-c2107590554-176">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-176 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-176">
+                <div class="animated-opacity ng-tns-c2107590554-176">
+                <pre class="ng-tns-c2107590554-176"><code class="code-container formatted ng-tns-c2107590554-176" data-test-id="code-content"><span class="hljs-keyword">let</span> nama = <span class="hljs-string">'Fany'</span>;
+                <span class="hljs-keyword">let</span> hobi = <span class="hljs-string">"Coding"</span>;
+                <span class="hljs-keyword">let</span> pesan = <span class="hljs-string">`Halo, nama saya <span class="hljs-subst">${nama}</span>`</span>; <span class="hljs-comment">// Pakai backticks</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Keunggulan Backticks (Template Literals)</h3>
+                <p data-path-to-node="9">Sebagai pengembang modern, kamu bakal jatuh cinta sama <em data-path-to-node="9" data-index-in-node="55">backticks</em> karena dua alasan utama:</p>
+                <h4 data-path-to-node="10">A. Interpolasi Variabel</h4>
+                <p data-path-to-node="11">Kamu tidak perlu lagi memutus string dengan tanda tambah (<code data-path-to-node="11" data-index-in-node="58">+</code>) untuk memasukkan variabel. Cukup pakai <code data-path-to-node="11" data-index-in-node="100">${}</code>.</p>
+                <ul data-path-to-node="12">
+                <li>
+                <p data-path-to-node="12,0,0"><strong data-path-to-node="12,0,0" data-index-in-node="0">Cara Lama:</strong> <code data-path-to-node="12,0,0" data-index-in-node="11">"Halo " + nama + ", selamat datang!"</code></p>
+                </li>
+                <li>
+                <p data-path-to-node="12,1,0"><strong data-path-to-node="12,1,0" data-index-in-node="0">Cara ES6:</strong> <code data-path-to-node="12,1,0" data-index-in-node="10">`Halo ${nama}, selamat datang!`</code></p>
+                </li>
+                </ul>
+                <h4 data-path-to-node="13">B. Multi-line String</h4>
+                <p data-path-to-node="14">Dulu kalau mau bikin teks ganti baris, kita harus pakai <code data-path-to-node="14" data-index-in-node="56">\n</code>. Pakai backticks, kamu tinggal tekan <em data-path-to-node="14" data-index-in-node="96">Enter</em> saja.</p>
+                <div class="code-block ng-tns-c2107590554-177 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ2gE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-177 ng-star-inserted"><span class="ng-tns-c2107590554-177">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-177 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-177">
+                <div class="animated-opacity ng-tns-c2107590554-177">
+                <pre class="ng-tns-c2107590554-177"><code class="code-container formatted ng-tns-c2107590554-177" data-test-id="code-content"><span class="hljs-keyword">let</span> templateEmail = <span class="hljs-string">`
+                Halo Admin,
+                Ada transaksi baru di dashboard.
+                Silakan cek segera!
+                `</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="16" />
+                <h3 data-path-to-node="17">3. String Properties &amp; Methods (Senjata String)</h3>
+                <p data-path-to-node="18">String di JS itu "pintar". Dia punya banyak alat bawaan untuk memanipulasi teks:</p>
+                <ul data-path-to-node="19">
+                <li>
+                <p data-path-to-node="19,0,0"><strong data-path-to-node="19,0,0" data-index-in-node="0"><code data-path-to-node="19,0,0" data-index-in-node="0">.length</code></strong>: Mengetahui panjang karakter (sangat berguna untuk validasi panjang judul blog).</p>
+                <div class="code-block ng-tns-c2107590554-178 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ2wE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-178 ng-star-inserted"><span class="ng-tns-c2107590554-178">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-178 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-178">
+                <div class="animated-opacity ng-tns-c2107590554-178">
+                <pre class="ng-tns-c2107590554-178"><code class="code-container formatted ng-tns-c2107590554-178" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Javascript"</span>.length); <span class="hljs-comment">// 10</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="19,1,0"><strong data-path-to-node="19,1,0" data-index-in-node="0"><code data-path-to-node="19,1,0" data-index-in-node="0">.toUpperCase()</code> / <code data-path-to-node="19,1,0" data-index-in-node="17">.toLowerCase()</code></strong>: Mengubah huruf besar/kecil.</p>
+                </li>
+                <li>
+                <p data-path-to-node="19,2,0"><strong data-path-to-node="19,2,0" data-index-in-node="0"><code data-path-to-node="19,2,0" data-index-in-node="0">.includes()</code></strong>: Mengecek apakah ada kata tertentu di dalam string (Cocok buat fitur pencarian sederhana).</p>
+                <div class="code-block ng-tns-c2107590554-179 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ3AE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-179 ng-star-inserted"><span class="ng-tns-c2107590554-179">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-179 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-179">
+                <div class="animated-opacity ng-tns-c2107590554-179">
+                <pre class="ng-tns-c2107590554-179"><code class="code-container formatted ng-tns-c2107590554-179" data-test-id="code-content"><span class="hljs-keyword">let</span> judul = <span class="hljs-string">"Belajar Nodejs itu seru"</span>;
+                <span class="hljs-built_in">console</span>.log(judul.includes(<span class="hljs-string">"Nodejs"</span>)); <span class="hljs-comment">// true</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="19,3,0"><strong data-path-to-node="19,3,0" data-index-in-node="0"><code data-path-to-node="19,3,0" data-index-in-node="0">.slice(start, end)</code></strong>: Mengambil sebagian teks (Misal: buat potong ringkasan/excerpt artikel blog).</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="20" />
+                <h3 data-path-to-node="21">4. Karakter Spesial (Escaping)</h3>
+                <p data-path-to-node="22">Kadang kita butuh memasukkan tanda kutip di dalam string. Kalau bungkusnya sama, JS bakal bingung. Gunakan <em data-path-to-node="22" data-index-in-node="107">backslash</em> (<code data-path-to-node="22" data-index-in-node="118">\</code>) untuk "meloloskan" karakter tersebut.</p>
+                <div class="code-block ng-tns-c2107590554-180 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ3QE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-180 ng-star-inserted"><span class="ng-tns-c2107590554-180">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-180 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-180">
+                <div class="animated-opacity ng-tns-c2107590554-180">
+                <pre class="ng-tns-c2107590554-180"><code class="code-container formatted ng-tns-c2107590554-180" data-test-id="code-content"><span class="hljs-keyword">let</span> kalimat = <span class="hljs-string">'Hari ini hari \'Jumat\''</span>; 
+                <span class="hljs-comment">// Atau cara cerdasnya, gunakan pembungkus yang beda:</span>
+                <span class="hljs-keyword">let</span> kalimatCerdas = <span class="hljs-string">"Hari ini hari 'Jumat'"</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="24" />
+                <h3 data-path-to-node="25">5. String itu Immutable</h3>
+                <p data-path-to-node="26">Ini poin penting, Bro. <strong data-path-to-node="26" data-index-in-node="23">String tidak bisa diubah sebagian</strong>. Kalau kamu mau mengubah satu huruf di tengah string, kamu harus membuat string baru atau menimpanya secara utuh.</p>
+                <div class="code-block ng-tns-c2107590554-181 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ3gE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-181 ng-star-inserted"><span class="ng-tns-c2107590554-181">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-181 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-181">
+                <div class="animated-opacity ng-tns-c2107590554-181">
+                <pre class="ng-tns-c2107590554-181"><code class="code-container formatted ng-tns-c2107590554-181" data-test-id="code-content"><span class="hljs-keyword">let</span> kata = <span class="hljs-string">"Hello"</span>;
+                kata[<span class="hljs-number">0</span>] = <span class="hljs-string">"J"</span>; <span class="hljs-comment">// Tidak akan ngefek!</span>
+                kata = <span class="hljs-string">"Jello"</span>; <span class="hljs-comment">// Ini baru benar (menimpa variabel)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="28" />
+                <h3 data-path-to-node="29">Hubungannya dengan Proyek Kamu</h3>
+                <p data-path-to-node="30">Saat kamu nanti menarik data dari database MySQL lewat PHP dan mengirimnya ke JavaScript dalam bentuk JSON, data tersebut biasanya akan dibaca sebagai <strong data-path-to-node="30" data-index-in-node="151">String</strong>. Memahami cara memotong string (<code data-path-to-node="30" data-index-in-node="190">slice</code>) atau mengecek konten (<code data-path-to-node="30" data-index-in-node="219">includes</code>) akan sangat membantu saat kamu membuat fitur <em data-path-to-node="30" data-index-in-node="274">filter</em> di dashboard transaksimu.</p>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

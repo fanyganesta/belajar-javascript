@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke bagian hitung-hitungan: <strong data-path-to-node="0" data-index-in-node="49">Operator Aritmatika</strong>. Ini pasti sudah sangat familiar buat kamu karena di PHP simbol-simbolnya hampir semuanya sama.</p>
+                <p data-path-to-node="1">Di proyek <strong data-path-to-node="1" data-index-in-node="10">Dashboard Transaksi</strong>-mu, operator-operator ini bakal jadi tulang punggung buat menghitung subtotal, diskon, pajak, sampai urusan <em data-path-to-node="1" data-index-in-node="138">pagination</em> blog.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Operator Dasar (The Big Four)</h3>
+                <p data-path-to-node="4">Ini adalah operasi standar yang kita pakai sehari-hari:</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><strong data-path-to-node="5,0,0" data-index-in-node="0"><code data-path-to-node="5,0,0" data-index-in-node="0">+</code> (Penjumlahan):</strong> Hati-hati, kalau ketemu String dia jadi penggabung (konkatenasi).</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><strong data-path-to-node="5,1,0" data-index-in-node="0"><code data-path-to-node="5,1,0" data-index-in-node="0">-</code> (Pengurangan):</strong> Mengurangi angka.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,2,0"><strong data-path-to-node="5,2,0" data-index-in-node="0"><code data-path-to-node="5,2,0" data-index-in-node="0">*</code> (Perkalian):</strong> Mengalikan angka.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,3,0"><strong data-path-to-node="5,3,0" data-index-in-node="0"><code data-path-to-node="5,3,0" data-index-in-node="0">/</code> (Pembagian):</strong> Membagi angka (hasilnya otomatis bisa desimal/float).</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-476 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ2gQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-476 ng-star-inserted"><span class="ng-tns-c2107590554-476">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-476 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-476">
+                <div class="animated-opacity ng-tns-c2107590554-476">
+                <pre class="ng-tns-c2107590554-476"><code class="code-container formatted ng-tns-c2107590554-476" data-test-id="code-content"><span class="hljs-keyword">let</span> harga = <span class="hljs-number">10000</span>;
+                <span class="hljs-keyword">let</span> jumlah = <span class="hljs-number">2</span>;
+                <span class="hljs-keyword">let</span> ongkir = <span class="hljs-number">5000</span>;
+
+                <span class="hljs-keyword">let</span> total = (harga * jumlah) + ongkir; <span class="hljs-comment">// 25000</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Sisa Bagi &amp; Pangkat (Modern JS)</h3>
+                <p data-path-to-node="9">Dua operator ini sering banget kepakai buat logika yang lebih spesifik:</p>
+                <ul data-path-to-node="10">
+                <li>
+                <p data-path-to-node="10,0,0"><strong data-path-to-node="10,0,0" data-index-in-node="0"><code data-path-to-node="10,0,0" data-index-in-node="0">%</code> (Modulo):</strong> Mengambil <strong data-path-to-node="10,0,0" data-index-in-node="22">sisa</strong> dari pembagian. Sangat berguna buat cek angka ganjil/genap atau bikin baris tabel berwarna belang (zebra cross) di dashboard.</p>
+                <div class="code-block ng-tns-c2107590554-477 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ2wQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-477 ng-star-inserted"><span class="ng-tns-c2107590554-477">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-477 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-477">
+                <div class="animated-opacity ng-tns-c2107590554-477">
+                <pre class="ng-tns-c2107590554-477"><code class="code-container formatted ng-tns-c2107590554-477" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">10</span> % <span class="hljs-number">3</span>); <span class="hljs-comment">// 1 (karena 10 dibagi 3 dapet 3, sisanya 1)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="10,1,0"><strong data-path-to-node="10,1,0" data-index-in-node="0"><code data-path-to-node="10,1,0" data-index-in-node="0">**</code> (Eksponensial):</strong> Pangkat. Ini fitur ES6, lebih simpel daripada pakai <code data-path-to-node="10,1,0" data-index-in-node="71">Math.pow()</code>.</p>
+                <div class="code-block ng-tns-c2107590554-478 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ3AQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-478 ng-star-inserted"><span class="ng-tns-c2107590554-478">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-478 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-478">
+                <div class="animated-opacity ng-tns-c2107590554-478">
+                <pre class="ng-tns-c2107590554-478"><code class="code-container formatted ng-tns-c2107590554-478" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">2</span> ** <span class="hljs-number">3</span>); <span class="hljs-comment">// 8 (sama dengan 2 pangkat 3)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                </ul>
+                <hr data-path-to-node="11" />
+                <h3 data-path-to-node="12">3. Increment &amp; Decrement (Si Penambah/Pengurang Satu)</h3>
+                <p data-path-to-node="13">Ini sering kamu pakai di dalam perulangan (<em data-path-to-node="13" data-index-in-node="43">looping</em>) seperti <code data-path-to-node="13" data-index-in-node="60">for</code> atau <code data-path-to-node="13" data-index-in-node="69">while</code>.</p>
+                <ul data-path-to-node="14">
+                <li>
+                <p data-path-to-node="14,0,0"><strong data-path-to-node="14,0,0" data-index-in-node="0"><code data-path-to-node="14,0,0" data-index-in-node="0">++</code> (Increment):</strong> Menambah 1 ke variabel.</p>
+                </li>
+                <li>
+                <p data-path-to-node="14,1,0"><strong data-path-to-node="14,1,0" data-index-in-node="0"><code data-path-to-node="14,1,0" data-index-in-node="0">--</code> (Decrement):</strong> Mengurangi 1 dari variabel.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-479 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ3QQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-479 ng-star-inserted"><span class="ng-tns-c2107590554-479">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-479 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-479">
+                <div class="animated-opacity ng-tns-c2107590554-479">
+                <pre class="ng-tns-c2107590554-479"><code class="code-container formatted ng-tns-c2107590554-479" data-test-id="code-content"><span class="hljs-keyword">let</span> stok = <span class="hljs-number">10</span>;
+                stok++; <span class="hljs-comment">// Sekarang stok jadi 11</span>
+                stok--; <span class="hljs-comment">// Sekarang stok balik jadi 10 lagi</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="16" />
+                <h3 data-path-to-node="17">4. Assignment Operator (Singkatan Cerdas)</h3>
+                <p data-path-to-node="18">Daripada nulis variabelnya dua kali, JavaScript punya cara singkat buat melakukan operasi aritmatika sekaligus menyimpan nilainya kembali ke variabel tersebut.</p>
+                <table data-path-to-node="19">
+                <thead>
+                <tr>
+                <td><strong>Operator</strong></td>
+                <td><strong>Contoh</strong></td>
+                <td><strong>Sama dengan...</strong></td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><span data-path-to-node="19,1,0,0"><strong data-path-to-node="19,1,0,0" data-index-in-node="0"><code data-path-to-node="19,1,0,0" data-index-in-node="0">+=</code></strong></span></td>
+                <td><span data-path-to-node="19,1,1,0"><code data-path-to-node="19,1,1,0" data-index-in-node="0">a += 5</code></span></td>
+                <td><span data-path-to-node="19,1,2,0"><code data-path-to-node="19,1,2,0" data-index-in-node="0">a = a + 5</code></span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="19,2,0,0"><strong data-path-to-node="19,2,0,0" data-index-in-node="0"><code data-path-to-node="19,2,0,0" data-index-in-node="0">-=</code></strong></span></td>
+                <td><span data-path-to-node="19,2,1,0"><code data-path-to-node="19,2,1,0" data-index-in-node="0">a -= 2</code></span></td>
+                <td><span data-path-to-node="19,2,2,0"><code data-path-to-node="19,2,2,0" data-index-in-node="0">a = a - 2</code></span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="19,3,0,0"><strong data-path-to-node="19,3,0,0" data-index-in-node="0"><code data-path-to-node="19,3,0,0" data-index-in-node="0">*=</code></strong></span></td>
+                <td><span data-path-to-node="19,3,1,0"><code data-path-to-node="19,3,1,0" data-index-in-node="0">a *= 3</code></span></td>
+                <td><span data-path-to-node="19,3,2,0"><code data-path-to-node="19,3,2,0" data-index-in-node="0">a = a * 3</code></span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="19,4,0,0"><strong data-path-to-node="19,4,0,0" data-index-in-node="0"><code data-path-to-node="19,4,0,0" data-index-in-node="0">/=</code></strong></span></td>
+                <td><span data-path-to-node="19,4,1,0"><code data-path-to-node="19,4,1,0" data-index-in-node="0">a /= 2</code></span></td>
+                <td><span data-path-to-node="19,4,2,0"><code data-path-to-node="19,4,2,0" data-index-in-node="0">a = a / 2</code></span></td>
+                </tr>
+                </tbody>
+                </table>
+                <div class="code-block ng-tns-c2107590554-480 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ4QQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-480 ng-star-inserted"><span class="ng-tns-c2107590554-480">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-480 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-480">
+                <div class="animated-opacity ng-tns-c2107590554-480">
+                <pre class="ng-tns-c2107590554-480"><code class="code-container formatted ng-tns-c2107590554-480" data-test-id="code-content"><span class="hljs-keyword">let</span> saldo = <span class="hljs-number">100000</span>;
+                saldo -= <span class="hljs-number">25000</span>; <span class="hljs-comment">// Saldo sekarang 75000 (Potongan belanja)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="21" />
+                <h3 data-path-to-node="22">5. Aturan Urutan (Operator Precedence)</h3>
+                <p data-path-to-node="23">JavaScript nggak asal hitung dari kiri ke kanan. Dia punya urutan prioritas (mirip matematika di sekolah):</p>
+                <ol start="1" data-path-to-node="24">
+                <li>
+                <p data-path-to-node="24,0,0"><strong data-path-to-node="24,0,0" data-index-in-node="0">Kurung <code data-path-to-node="24,0,0" data-index-in-node="7">()</code></strong> (Selalu menang, dikerjakan paling duluan).</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,1,0"><strong data-path-to-node="24,1,0" data-index-in-node="0">Pangkat <code data-path-to-node="24,1,0" data-index-in-node="8">**</code></strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,2,0"><strong data-path-to-node="24,2,0" data-index-in-node="0">Perkalian <code data-path-to-node="24,2,0" data-index-in-node="10">*</code>, Pembagian <code data-path-to-node="24,2,0" data-index-in-node="23">/</code>, Modulo <code data-path-to-node="24,2,0" data-index-in-node="33">%</code></strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,3,0"><strong data-path-to-node="24,3,0" data-index-in-node="0">Penjumlahan <code data-path-to-node="24,3,0" data-index-in-node="12">+</code>, Pengurangan <code data-path-to-node="24,3,0" data-index-in-node="27">-</code></strong>.</p>
+                </li>
+                </ol>
+                <div class="code-block ng-tns-c2107590554-481 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ4gQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-481 ng-star-inserted"><span class="ng-tns-c2107590554-481">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-481 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-481">
+                <div class="animated-opacity ng-tns-c2107590554-481">
+                <pre class="ng-tns-c2107590554-481"><code class="code-container formatted ng-tns-c2107590554-481" data-test-id="code-content"><span class="hljs-keyword">let</span> hasil = <span class="hljs-number">10</span> + <span class="hljs-number">2</span> * <span class="hljs-number">5</span>;   <span class="hljs-comment">// 20 (Perkalian dulu baru tambah)</span>
+                <span class="hljs-keyword">let</span> hasil2 = (<span class="hljs-number">10</span> + <span class="hljs-number">2</span>) * <span class="hljs-number">5</span>; <span class="hljs-comment">// 60 (Kurung dulu baru kali)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="26" />
+                <h3 data-path-to-node="27">Tips buat Proyek Kamu:</h3>
+                <p data-path-to-node="28">Saat nanti kamu menghitung total belanja di <strong data-path-to-node="28" data-index-in-node="44">Dashboard</strong>:</p>
+                <ol start="1" data-path-to-node="29">
+                <li>
+                <p data-path-to-node="29,0,0">Gunakan kurung <code data-path-to-node="29,0,0" data-index-in-node="15">()</code> agar rumusnya jelas dan nggak salah hitung prioritas.</p>
+                </li>
+                <li>
+                <p data-path-to-node="29,1,0">Hati-hati kalau angka yang mau dihitung masih berupa <strong data-path-to-node="29,1,0" data-index-in-node="53">String</strong> (hasil input user). Pakai <code data-path-to-node="29,1,0" data-index-in-node="86">Number()</code> dulu supaya tanda <code data-path-to-node="29,1,0" data-index-in-node="113">+</code> nggak jadi menggabungkan teks.</p>
+                </li>
+                <li>
+                <p data-path-to-node="29,2,0">Gunakan <code data-path-to-node="29,2,0" data-index-in-node="8">% 2 === 0</code> kalau kamu mau bikin daftar transaksi yang baris genapnya punya warna background berbeda di Bootstrap.</p>
+                </li>
+                </ol>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

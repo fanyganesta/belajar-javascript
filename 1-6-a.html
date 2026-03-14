@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke pembahasan yang sering bikin garuk-garuk kepala kalau nggak teliti: <strong data-path-to-node="0" data-index-in-node="93">Implicit Conversion</strong> (sering disebut juga sebagai <strong data-path-to-node="0" data-index-in-node="142">Type Coercion</strong>).</p>
+                <p data-path-to-node="1">Kalau <strong data-path-to-node="1" data-index-in-node="6">Explicit Conversion</strong> itu kita yang maksa (misal pakai fungsi <code data-path-to-node="1" data-index-in-node="66">Number()</code> atau <code data-path-to-node="1" data-index-in-node="80">String()</code>), kalau <strong data-path-to-node="1" data-index-in-node="97">Implicit</strong> ini adalah perilaku JavaScript yang "sok tahu" atau berinisiatif mengubah tipe data secara otomatis di belakang layar agar operasinya tetap jalan.</p>
+                <p data-path-to-node="2">Ini sering banget kejadian di proyek <strong data-path-to-node="2" data-index-in-node="37">Dashboard</strong> kamu, terutama saat kamu ambil data dari form (String) terus langsung kamu jumlahkan (Number).</p>
+                <hr data-path-to-node="3" />
+                <h3 data-path-to-node="4">1. Kenapa JS Melakukan Ini?</h3>
+                <p data-path-to-node="5">JavaScript itu bahasa yang <em data-path-to-node="5" data-index-in-node="27">weakly typed</em>. Dia nggak mau programmu langsung mati (<em data-path-to-node="5" data-index-in-node="80">crash</em>) cuma karena beda tipe data. Jadi, dia mencoba menebak-nebak: <em data-path-to-node="5" data-index-in-node="148">"Oh, kamu mau nambahin angka sama teks? Oke, aku ubah angkanya jadi teks aja ya!"</em></p>
+                <hr data-path-to-node="6" />
+                <h3 data-path-to-node="7">2. Skenario Paling Umum (Wajib Dihafal!)</h3>
+                <p data-path-to-node="8">Ada beberapa aturan main yang sering muncul:</p>
+                <h4 data-path-to-node="9">A. String + Apapun = String (Concatenation)</h4>
+                <p data-path-to-node="10">Kalau ada operator <code data-path-to-node="10" data-index-in-node="19">+</code> dan salah satu operand-nya adalah <strong data-path-to-node="10" data-index-in-node="55">String</strong>, maka JS akan mengubah semuanya menjadi String.</p>
+                <div class="code-block ng-tns-c2107590554-377 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ7wM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-377 ng-star-inserted"><span class="ng-tns-c2107590554-377">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-377 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-377">
+                <div class="animated-opacity ng-tns-c2107590554-377">
+                <pre class="ng-tns-c2107590554-377"><code class="code-container formatted ng-tns-c2107590554-377" data-test-id="code-content"><span class="hljs-keyword">let</span> hasil = <span class="hljs-string">"5"</span> + <span class="hljs-number">2</span>;
+                <span class="hljs-built_in">console</span>.log(hasil); <span class="hljs-comment">// Output: "52" (Bukan 7!)</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-keyword">typeof</span> hasil); <span class="hljs-comment">// string</span>
+
+                <span class="hljs-keyword">let</span> web = <span class="hljs-string">"fanyganesta"</span> + <span class="hljs-string">".github.io"</span>; <span class="hljs-comment">// Ini juga implicit conversion</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <h4 data-path-to-node="12">B. Operasi Matematika Lain (-, *, /, %) = Number</h4>
+                <p data-path-to-node="13">Berbeda dengan tanda <code data-path-to-node="13" data-index-in-node="21">+</code>, operator matematika lainnya justru akan mencoba mengubah semuanya menjadi <strong data-path-to-node="13" data-index-in-node="98">Number</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-378 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ8AM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-378 ng-star-inserted"><span class="ng-tns-c2107590554-378">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-378 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-378">
+                <div class="animated-opacity ng-tns-c2107590554-378">
+                <pre class="ng-tns-c2107590554-378"><code class="code-container formatted ng-tns-c2107590554-378" data-test-id="code-content"><span class="hljs-keyword">let</span> hasil = <span class="hljs-string">"10"</span> - <span class="hljs-number">2</span>; 
+                <span class="hljs-built_in">console</span>.log(hasil); <span class="hljs-comment">// Output: 8 (Bukan error!)</span>
+
+                <span class="hljs-keyword">let</span> kali = <span class="hljs-string">"5"</span> * <span class="hljs-string">"2"</span>;
+                <span class="hljs-built_in">console</span>.log(kali); <span class="hljs-comment">// Output: 10</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <h4 data-path-to-node="15">C. Boolean ke Number</h4>
+                <p data-path-to-node="16">Dalam operasi matematika, <code data-path-to-node="16" data-index-in-node="26">true</code> akan diubah jadi <strong data-path-to-node="16" data-index-in-node="48">1</strong> dan <code data-path-to-node="16" data-index-in-node="54">false</code> jadi <strong data-path-to-node="16" data-index-in-node="65">0</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-379 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ8QM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-379 ng-star-inserted"><span class="ng-tns-c2107590554-379">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-379 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-379">
+                <div class="animated-opacity ng-tns-c2107590554-379">
+                <pre class="ng-tns-c2107590554-379"><code class="code-container formatted ng-tns-c2107590554-379" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">5</span> + <span class="hljs-literal">true</span>);  <span class="hljs-comment">// Output: 6</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-number">5</span> + <span class="hljs-literal">false</span>); <span class="hljs-comment">// Output: 5</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="18" />
+                <h3 data-path-to-node="19">3. Masalah yang Sering Muncul (The "NaN" Trap)</h3>
+                <p data-path-to-node="20">Kalau JS mencoba mengubah String ke Number tapi isinya bukan angka yang valid, hasilnya adalah <strong data-path-to-node="20" data-index-in-node="95">NaN</strong> (<em data-path-to-node="20" data-index-in-node="100">Not a Number</em>).</p>
+                <div class="code-block ng-tns-c2107590554-380 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ8gM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-380 ng-star-inserted"><span class="ng-tns-c2107590554-380">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-380 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-380">
+                <div class="animated-opacity ng-tns-c2107590554-380">
+                <pre class="ng-tns-c2107590554-380"><code class="code-container formatted ng-tns-c2107590554-380" data-test-id="code-content"><span class="hljs-keyword">let</span> errorHapus = <span class="hljs-string">"Sepuluh"</span> - <span class="hljs-number">2</span>; 
+                <span class="hljs-built_in">console</span>.log(errorHapus); <span class="hljs-comment">// Output: NaN</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="22" />
+                <h3 data-path-to-node="23">4. Coercion dalam Logika (Truthy/Falsy)</h3>
+                <p data-path-to-node="24">Implicit conversion juga terjadi di dalam <code data-path-to-node="24" data-index-in-node="42">if</code>. JavaScript akan memaksa apapun di dalam kurung <code data-path-to-node="24" data-index-in-node="93">if()</code> menjadi <strong data-path-to-node="24" data-index-in-node="106">Boolean</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-381 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ8wM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-381 ng-star-inserted"><span class="ng-tns-c2107590554-381">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-381 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-381">
+                <div class="animated-opacity ng-tns-c2107590554-381">
+                <pre class="ng-tns-c2107590554-381"><code class="code-container formatted ng-tns-c2107590554-381" data-test-id="code-content"><span class="hljs-keyword">let</span> stok = <span class="hljs-number">0</span>;
+
+                <span class="hljs-keyword">if</span> (stok) {
+                    <span class="hljs-comment">// Baris ini tidak akan jalan karena 0 diubah (coerced) jadi false</span>
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Stok masih ada"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="26" />
+                <h3 data-path-to-node="27">5. Tips buat Workflow Kamu</h3>
+                <p data-path-to-node="28">Sebagai developer yang sedang membangun <strong data-path-to-node="28" data-index-in-node="40">Dashboard Transaksi</strong>, implicit conversion ini bisa jadi pedang bermata dua:</p>
+                <ol start="1" data-path-to-node="29">
+                <li>
+                <p data-path-to-node="29,0,0"><strong data-path-to-node="29,0,0" data-index-in-node="0">Gunakan untuk Kecepatan:</strong> Kadang kita sengaja pakai <code data-path-to-node="29,0,0" data-index-in-node="51">+</code> untuk ubah angka jadi string dengan cepat: <code data-path-to-node="29,0,0" data-index-in-node="96">let str = 10 + "";</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="29,1,0"><strong data-path-to-node="29,1,0" data-index-in-node="0">Hati-hati di Form:</strong> Input dari HTML selalu bertipe <strong data-path-to-node="29,1,0" data-index-in-node="50">String</strong>. Kalau kamu punya input harga <code data-path-to-node="29,1,0" data-index-in-node="87">1000</code> dan mau ditambah pajak <code data-path-to-node="29,1,0" data-index-in-node="115">500</code>, hasilnya bisa jadi <code data-path-to-node="29,1,0" data-index-in-node="139">1000500</code> kalau kamu nggak hati-hati sama implicit conversion.</p>
+                </li>
+                <li>
+                <p data-path-to-node="29,2,0"><strong data-path-to-node="29,2,0" data-index-in-node="0">Gunakan Strict Equality (<code data-path-to-node="29,2,0" data-index-in-node="25">===</code>):</strong> Inilah alasan kenapa kita harus pakai <code data-path-to-node="29,2,0" data-index-in-node="69">===</code>. Operator <code data-path-to-node="29,2,0" data-index-in-node="83">==</code> melakukan implicit conversion sebelum membandingkan, sedangkan <code data-path-to-node="29,2,0" data-index-in-node="149">===</code> tidak.</p>
+                <div class="code-block ng-tns-c2107590554-382 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ9AM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-382 ng-star-inserted"><span class="ng-tns-c2107590554-382">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-382 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-382">
+                <div class="animated-opacity ng-tns-c2107590554-382">
+                <pre class="ng-tns-c2107590554-382"><code class="code-container formatted ng-tns-c2107590554-382" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">1</span> == <span class="hljs-string">"1"</span>);  <span class="hljs-comment">// true (karena diconvert dulu)</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-number">1</span> === <span class="hljs-string">"1"</span>); <span class="hljs-comment">// false (karena beda tipe data)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                </ol>
+                <hr data-path-to-node="30" />
+                <h3 data-path-to-node="31">Ringkasan Buat Kamu, Bro:</h3>
+                <ul data-path-to-node="32">
+                <li>
+                <p data-path-to-node="32,0,0"><strong data-path-to-node="32,0,0" data-index-in-node="0">Tanda <code data-path-to-node="32,0,0" data-index-in-node="6">+</code></strong> cenderung narik ke arah <strong data-path-to-node="32,0,0" data-index-in-node="32">String</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="32,1,0"><strong data-path-to-node="32,1,0" data-index-in-node="0">Tanda <code data-path-to-node="32,1,0" data-index-in-node="6">-</code>, <code data-path-to-node="32,1,0" data-index-in-node="9">*</code>, <code data-path-to-node="32,1,0" data-index-in-node="12">/</code></strong> cenderung narik ke arah <strong data-path-to-node="32,1,0" data-index-in-node="38">Number</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="32,2,0"><strong data-path-to-node="32,2,0" data-index-in-node="0"><code data-path-to-node="32,2,0" data-index-in-node="0">==</code></strong> diam-diam mengubah tipe data sebelum membandingkan (mending dihindari).</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

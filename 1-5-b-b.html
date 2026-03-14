@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke <strong data-path-to-node="0" data-index-in-node="25">Array</strong>. Kalau Object tadi kita ibaratkan sebagai "Loker" dengan label nama, maka <strong data-path-to-node="0" data-index-in-node="105">Array</strong> adalah "Rak Buku" atau "Antrean".</p>
+                <p data-path-to-node="1">Di proyek <strong data-path-to-node="1" data-index-in-node="10">Blog Personal</strong> atau <strong data-path-to-node="1" data-index-in-node="29">Dashboard</strong> kamu, Array ini sangat krusial. Kenapa? Karena data dari database (seperti daftar postingan, daftar transaksi, atau daftar user) biasanya dikirim dalam bentuk <strong data-path-to-node="1" data-index-in-node="198">kumpulan data</strong> yang berurutan, alias Array.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Array? (Koleksi Berurutan)</h3>
+                <p data-path-to-node="4">Array adalah tipe data <em data-path-to-node="4" data-index-in-node="23">reference</em> yang digunakan untuk menyimpan daftar nilai dalam satu variabel. Berbeda dengan Object yang pakai nama (key), Array menggunakan <strong data-path-to-node="4" data-index-in-node="161">Indeks</strong> (nomor urut).</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Penting:</strong> Di JavaScript (dan banyak bahasa lain), nomor urut atau <strong data-path-to-node="5" data-index-in-node="65">indeks selalu dimulai dari 0</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-331 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQvQM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-331 ng-star-inserted"><span class="ng-tns-c2107590554-331">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-331 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-331">
+                <div class="animated-opacity ng-tns-c2107590554-331">
+                <pre class="ng-tns-c2107590554-331"><code class="code-container formatted ng-tns-c2107590554-331" data-test-id="code-content"><span class="hljs-keyword">const</span> daftarLaptop = [<span class="hljs-string">"Asus"</span>, <span class="hljs-string">"MacBook"</span>, <span class="hljs-string">"Dell"</span>];
+
+                <span class="hljs-built_in">console</span>.log(daftarLaptop[<span class="hljs-number">0</span>]); <span class="hljs-comment">// Output: Asus</span>
+                <span class="hljs-built_in">console</span>.log(daftarLaptop[<span class="hljs-number">1</span>]); <span class="hljs-comment">// Output: MacBook</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Sifat-Sifat Array di JavaScript</h3>
+                <p data-path-to-node="9">Sebagai orang yang biasa pakai PHP, kamu bakal merasa Array di JS itu sangat fleksibel:</p>
+                <ul data-path-to-node="10">
+                <li>
+                <p data-path-to-node="10,0,0"><strong data-path-to-node="10,0,0" data-index-in-node="0">Bisa Campur Tipe Data:</strong> Satu Array bisa berisi String, Number, bahkan Object sekaligus (meskipun lebih baik satu tipe saja agar rapi).</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,1,0"><strong data-path-to-node="10,1,0" data-index-in-node="0">Dinamis:</strong> Ukurannya bisa bertambah atau berkurang kapan saja.</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,2,0"><strong data-path-to-node="10,2,0" data-index-in-node="0">Tipe Data Reference:</strong> Sama seperti Object, kalau kamu copy Array pakai <code data-path-to-node="10,2,0" data-index-in-node="70">=</code>, mereka bakal saling "narik".</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="11" />
+                <h3 data-path-to-node="12">3. "Senjata" Wajib: Array Methods</h3>
+                <p data-path-to-node="13">Inilah kekuatan utama Array di JS. Ada banyak fungsi bawaan yang bikin kerjaanmu di Dashboard jadi gampang:</p>
+                <h4 data-path-to-node="14">A. Menambah &amp; Menghapus Data</h4>
+                <ul data-path-to-node="15">
+                <li>
+                <p data-path-to-node="15,0,0"><strong data-path-to-node="15,0,0" data-index-in-node="0"><code data-path-to-node="15,0,0" data-index-in-node="0">.push()</code></strong>: Tambah data di <strong data-path-to-node="15,0,0" data-index-in-node="24">akhir</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,0"><strong data-path-to-node="15,1,0" data-index-in-node="0"><code data-path-to-node="15,1,0" data-index-in-node="0">.pop()</code></strong>: Hapus data di <strong data-path-to-node="15,1,0" data-index-in-node="22">akhir</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,2,0"><strong data-path-to-node="15,2,0" data-index-in-node="0"><code data-path-to-node="15,2,0" data-index-in-node="0">.unshift()</code></strong>: Tambah data di <strong data-path-to-node="15,2,0" data-index-in-node="27">awal</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,3,0"><strong data-path-to-node="15,3,0" data-index-in-node="0"><code data-path-to-node="15,3,0" data-index-in-node="0">.shift()</code></strong>: Hapus data di <strong data-path-to-node="15,3,0" data-index-in-node="24">awal</strong>.</p>
+                </li>
+                </ul>
+                <h4 data-path-to-node="16">B. Transformasi &amp; Pencarian</h4>
+                <ul data-path-to-node="17">
+                <li>
+                <p data-path-to-node="17,0,0"><strong data-path-to-node="17,0,0" data-index-in-node="0"><code data-path-to-node="17,0,0" data-index-in-node="0">.length</code></strong>: Cek jumlah item (Sangat berguna buat validasi, misal: "Anda punya 5 transaksi").</p>
+                </li>
+                <li>
+                <p data-path-to-node="17,1,0"><strong data-path-to-node="17,1,0" data-index-in-node="0"><code data-path-to-node="17,1,0" data-index-in-node="0">.indexOf()</code></strong>: Mencari posisi indeks suatu nilai.</p>
+                </li>
+                <li>
+                <p data-path-to-node="17,2,0"><strong data-path-to-node="17,2,0" data-index-in-node="0"><code data-path-to-node="17,2,0" data-index-in-node="0">.includes()</code></strong>: Cek apakah suatu nilai ada di dalam Array (Hasilnya Boolean).</p>
+                </li>
+                <li>
+                <p data-path-to-node="17,3,0"><strong data-path-to-node="17,3,0" data-index-in-node="0"><code data-path-to-node="17,3,0" data-index-in-node="0">.join()</code></strong>: Menggabungkan isi array jadi satu String (Misal: gabungin tag blog).</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="18" />
+                <h3 data-path-to-node="19">4. Array of Objects (Pola Paling Populer)</h3>
+                <p data-path-to-node="20">Dalam proyek nyata, kamu jarang punya Array yang isinya cuma String simpel. Biasanya isinya adalah sekumpulan Object. Inilah yang bakal kamu terima dari PHP/MySQL:</p>
+                <div class="code-block ng-tns-c2107590554-332 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQvgM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-332 ng-star-inserted"><span class="ng-tns-c2107590554-332">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-332 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-332">
+                <div class="animated-opacity ng-tns-c2107590554-332">
+                <pre class="ng-tns-c2107590554-332"><code class="code-container formatted ng-tns-c2107590554-332" data-test-id="code-content"><span class="hljs-keyword">const</span> posts = [
+                    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">judul</span>: <span class="hljs-string">"Belajar JavaScript"</span>, <span class="hljs-attr">author</span>: <span class="hljs-string">"fanyganesta"</span> },
+                    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">judul</span>: <span class="hljs-string">"Tutorial Node.js"</span>, <span class="hljs-attr">author</span>: <span class="hljs-string">"fanyganesta"</span> },
+                    { <span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">judul</span>: <span class="hljs-string">"Optimasi SEO"</span>, <span class="hljs-attr">author</span>: <span class="hljs-string">"admin"</span> }
+                ];
+
+                <span class="hljs-built_in">console</span>.log(posts[<span class="hljs-number">0</span>].judul); <span class="hljs-comment">// Output: Belajar JavaScript</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="22" />
+                <h3 data-path-to-node="23">5. Hubungannya dengan Workflow Kamu</h3>
+                <p data-path-to-node="24">Saat kamu memindahkan data antar laptop lewat GitHub, atau saat kamu ingin menampilkan data transaksi di tabel:</p>
+                <ol start="1" data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0">PHP mengambil data dari MySQL.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0">PHP mengubahnya jadi JSON (Array of Objects).</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0">JavaScript menerima JSON itu, lalu kamu bisa melakukan looping (perulangan) untuk membuat baris-baris tabel di dashboard secara otomatis.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="26" />
+                <h3 data-path-to-node="27">Ringkasan Singkat:</h3>
+                <ul data-path-to-node="28">
+                <li>
+                <p data-path-to-node="28,0,0"><strong data-path-to-node="28,0,0" data-index-in-node="0">Array</strong> = Daftar berurutan pakai nomor indeks (Mulai dari 0).</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,1,0"><strong data-path-to-node="28,1,0" data-index-in-node="0">Methods</strong> = Gunakan <code data-path-to-node="28,1,0" data-index-in-node="18">.push()</code>, <code data-path-to-node="28,1,0" data-index-in-node="27">.pop()</code>, dsb untuk olah data.</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,2,0"><strong data-path-to-node="28,2,0" data-index-in-node="0">Array of Objects</strong> = Format standar buat data dari database.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

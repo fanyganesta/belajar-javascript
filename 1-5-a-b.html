@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Sekarang kita bahas tipe data <strong data-path-to-node="0" data-index-in-node="41">Number</strong>. Karena kamu sedang membangun <strong data-path-to-node="0" data-index-in-node="78">Dashboard Transaksi</strong>, tipe data ini bakal jadi "makanan sehari-hari" kamu buat menghitung total harga, diskon, dan jumlah stok.</p>
+                <p data-path-to-node="1">Berbeda dengan beberapa bahasa lain yang membedakan angka bulat (<em data-path-to-node="1" data-index-in-node="65">integer</em>) dan angka desimal (<em data-path-to-node="1" data-index-in-node="93">float</em>), JavaScript jauh lebih simpel.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Satu untuk Semua (Double Precision)</h3>
+                <p data-path-to-node="4">Di JavaScript, tidak ada tipe data khusus untuk <code data-path-to-node="4" data-index-in-node="48">int</code>, <code data-path-to-node="4" data-index-in-node="53">float</code>, atau <code data-path-to-node="4" data-index-in-node="65">double</code>. Semuanya dianggap sebagai <strong data-path-to-node="4" data-index-in-node="99">Number</strong>.</p>
+                <p data-path-to-node="5">JavaScript menggunakan standar <strong data-path-to-node="5" data-index-in-node="31">64-bit floating point</strong>, yang artinya dia bisa menangani angka bulat maupun desimal dalam satu wadah yang sama.</p>
+                <div class="code-block ng-tns-c2107590554-203 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ_gE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-203 ng-star-inserted"><span class="ng-tns-c2107590554-203">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-203 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-203">
+                <div class="animated-opacity ng-tns-c2107590554-203">
+                <pre class="ng-tns-c2107590554-203"><code class="code-container formatted ng-tns-c2107590554-203" data-test-id="code-content"><span class="hljs-keyword">const</span> harga = <span class="hljs-number">50000</span>;    <span class="hljs-comment">// Angka bulat</span>
+                <span class="hljs-keyword">const</span> diskon = <span class="hljs-number">0.15</span>;    <span class="hljs-comment">// Angka desimal (float)</span>
+                <span class="hljs-keyword">const</span> total = harga * diskon; 
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Operator Aritmatika</h3>
+                <p data-path-to-node="9">Kamu pasti sudah familiar dengan ini dari PHP, tapi mari kita segarkan ingatan:</p>
+                <ul data-path-to-node="10">
+                <li>
+                <p data-path-to-node="10,0,0"><code data-path-to-node="10,0,0" data-index-in-node="0">+</code> : Penjumlahan</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,1,0"><code data-path-to-node="10,1,0" data-index-in-node="0">-</code> : Pengurangan</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,2,0"><code data-path-to-node="10,2,0" data-index-in-node="0">*</code> : Perkalian</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,3,0"><code data-path-to-node="10,3,0" data-index-in-node="0">/</code> : Pembagian</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,4,0"><code data-path-to-node="10,4,0" data-index-in-node="0">%</code> : Modulo (Sisa bagi)</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,5,0"><code data-path-to-node="10,5,0" data-index-in-node="0">**</code> : Eksponen/Pangkat (Fitur ES6+)</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-204 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ_wE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-204 ng-star-inserted"><span class="ng-tns-c2107590554-204">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-204 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-204">
+                <div class="animated-opacity ng-tns-c2107590554-204">
+                <pre class="ng-tns-c2107590554-204"><code class="code-container formatted ng-tns-c2107590554-204" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">10</span> ** <span class="hljs-number">2</span>); <span class="hljs-comment">// 100</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-number">10</span> % <span class="hljs-number">3</span>);  <span class="hljs-comment">// 1</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="12" />
+                <h3 data-path-to-node="13">3. Nilai Spesial pada Number</h3>
+                <p data-path-to-node="14">Ada tiga nilai "aneh" dalam tipe data Number yang wajib kamu tahu supaya nggak bingung pas debug:</p>
+                <ol start="1" data-path-to-node="15">
+                <li>
+                <p data-path-to-node="15,0,0"><strong data-path-to-node="15,0,0" data-index-in-node="0"><code data-path-to-node="15,0,0" data-index-in-node="0">Infinity</code></strong>: Terjadi kalau kamu membagi angka dengan nol.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,0"><strong data-path-to-node="15,1,0" data-index-in-node="0"><code data-path-to-node="15,1,0" data-index-in-node="0">-Infinity</code></strong>: Kebalikan dari Infinity.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,2,0"><strong data-path-to-node="15,2,0" data-index-in-node="0"><code data-path-to-node="15,2,0" data-index-in-node="0">NaN</code> (Not a Number)</strong>: Ini sering muncul kalau kamu melakukan operasi matematika pada data yang bukan angka.</p>
+                <div class="code-block ng-tns-c2107590554-205 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQgAI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-205 ng-star-inserted"><span class="ng-tns-c2107590554-205">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-205 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-205">
+                <div class="animated-opacity ng-tns-c2107590554-205">
+                <pre class="ng-tns-c2107590554-205"><code class="code-container formatted ng-tns-c2107590554-205" data-test-id="code-content"><span class="hljs-keyword">const</span> hasil = <span class="hljs-string">"Halo"</span> / <span class="hljs-number">2</span>;
+                <span class="hljs-built_in">console</span>.log(hasil); <span class="hljs-comment">// NaN</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="15,2,2"><em data-path-to-node="15,2,2" data-index-in-node="0">Tips:</em> Gunakan fungsi <code data-path-to-node="15,2,2" data-index-in-node="21">isNaN()</code> untuk mengecek apakah sebuah proses menghasilkan angka yang valid atau tidak.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="16" />
+                <h3 data-path-to-node="17">4. Hati-hati: Masalah Presisi Desimal</h3>
+                <p data-path-to-node="18">Ini adalah "rahasia umum" di JavaScript. Karena cara komputer memproses angka biner, terkadang perhitungan desimal bisa sedikit meleset.</p>
+                <div class="code-block ng-tns-c2107590554-206 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQgQI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-206 ng-star-inserted"><span class="ng-tns-c2107590554-206">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-206 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-206">
+                <div class="animated-opacity ng-tns-c2107590554-206">
+                <pre class="ng-tns-c2107590554-206"><code class="code-container formatted ng-tns-c2107590554-206" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">0.1</span> + <span class="hljs-number">0.2</span>); <span class="hljs-comment">// Hasilnya: 0.30000000000000004 (Bukan 0.3!)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="20"><strong data-path-to-node="20" data-index-in-node="0">Solusi untuk Dashboard-mu:</strong> Jika kamu berurusan dengan uang, selalu gunakan <code data-path-to-node="20" data-index-in-node="75">.toFixed(2)</code> untuk membatasi jumlah angka di belakang koma, atau hitung dalam satuan terkecil (misal: hitung dalam Rupiah bulat tanpa desimal jika memungkinkan).</p>
+                <hr data-path-to-node="21" />
+                <h3 data-path-to-node="22">5. Objek <code data-path-to-node="22" data-index-in-node="9">Math</code> (Asisten Matematika)</h3>
+                <p data-path-to-node="23">JavaScript menyediakan objek bawaan bernama <code data-path-to-node="23" data-index-in-node="44">Math</code> untuk perhitungan yang lebih kompleks:</p>
+                <ul data-path-to-node="24">
+                <li>
+                <p data-path-to-node="24,0,0"><strong data-path-to-node="24,0,0" data-index-in-node="0"><code data-path-to-node="24,0,0" data-index-in-node="0">Math.round()</code></strong>: Membulatkan ke angka terdekat.</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,1,0"><strong data-path-to-node="24,1,0" data-index-in-node="0"><code data-path-to-node="24,1,0" data-index-in-node="0">Math.floor()</code></strong>: Membulatkan ke bawah (berguna untuk pagination blog).</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,2,0"><strong data-path-to-node="24,2,0" data-index-in-node="0"><code data-path-to-node="24,2,0" data-index-in-node="0">Math.ceil()</code></strong>: Membulatkan ke atas.</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,3,0"><strong data-path-to-node="24,3,0" data-index-in-node="0"><code data-path-to-node="24,3,0" data-index-in-node="0">Math.random()</code></strong>: Menghasilkan angka acak antara 0 sampai 1 (Bisa kamu pakai buat generate ID unik sederhana).</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="25" />
+                <h3 data-path-to-node="26">Hubungannya dengan Workflow Kamu</h3>
+                <p data-path-to-node="27">Saat kamu menarik data transaksi dari database lewat PHP, biasanya angka akan dikirim dalam format <strong data-path-to-node="27" data-index-in-node="99">String</strong> lewat JSON. Ingat untuk selalu mengubahnya menjadi angka sebelum dihitung di JS:</p>
+                <div class="code-block ng-tns-c2107590554-207 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQggI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-207 ng-star-inserted"><span class="ng-tns-c2107590554-207">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-207 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-207">
+                <div class="animated-opacity ng-tns-c2107590554-207">
+                <pre class="ng-tns-c2107590554-207"><code class="code-container formatted ng-tns-c2107590554-207" data-test-id="code-content"><span class="hljs-keyword">let</span> hargaDariDB = <span class="hljs-string">"75000"</span>;
+                <span class="hljs-keyword">let</span> total = <span class="hljs-built_in">Number</span>(hargaDariDB) + <span class="hljs-number">5000</span>; <span class="hljs-comment">// Pastikan jadi Number dulu!</span></code></pre>
+                </div>
+                </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

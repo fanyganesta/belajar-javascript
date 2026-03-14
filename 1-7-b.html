@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke <strong data-path-to-node="0" data-index-in-node="25">Comparison Operators</strong> (Operator Perbandingan). Ini adalah bagian di mana JavaScript mulai "berpikir" dan membandingkan dua nilai untuk menentukan langkah selanjutnya.</p>
+                <p data-path-to-node="1">Hasil dari perbandingan ini selalu cuma satu tipe data, yaitu <strong data-path-to-node="1" data-index-in-node="62">Boolean</strong> (<code data-path-to-node="1" data-index-in-node="71">true</code> atau <code data-path-to-node="1" data-index-in-node="81">false</code>). Di proyek <strong data-path-to-node="1" data-index-in-node="99">Dashboard Transaksi</strong> kamu, ini bakal kepakai banget buat ngecek: <em data-path-to-node="1" data-index-in-node="163">"Apakah stok &lt; 5?"</em> atau <em data-path-to-node="1" data-index-in-node="187">"Apakah status === 'Lunas'?"</em>.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Equality (Persamaan)</h3>
+                <p data-path-to-node="4">Di JavaScript, ada dua jenis "sama dengan". Ini adalah bagian paling krusial yang membedakan JS dengan bahasa lain.</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><strong data-path-to-node="5,0,0" data-index-in-node="0"><code data-path-to-node="5,0,0" data-index-in-node="0">==</code> (Loose Equality):</strong> Hanya cek <strong data-path-to-node="5,0,0" data-index-in-node="31">Nilainya</strong>. Jika tipe datanya beda, JS bakal melakukan <em data-path-to-node="5,0,0" data-index-in-node="84">Type Coercion</em> (diubah paksa) supaya sama.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><strong data-path-to-node="5,1,0" data-index-in-node="0"><code data-path-to-node="5,1,0" data-index-in-node="0">===</code> (Strict Equality):</strong> Cek <strong data-path-to-node="5,1,0" data-index-in-node="27">Nilai DAN Tipe Datanya</strong>. Ini jauh lebih aman.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-499 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ-wQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-499 ng-star-inserted"><span class="ng-tns-c2107590554-499">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-499 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-499">
+                <div class="animated-opacity ng-tns-c2107590554-499">
+                <pre class="ng-tns-c2107590554-499"><code class="code-container formatted ng-tns-c2107590554-499" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">10</span> == <span class="hljs-string">"10"</span>);  <span class="hljs-comment">// true (karena nilainya sama-sama sepuluh)</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-number">10</span> === <span class="hljs-string">"10"</span>); <span class="hljs-comment">// false (karena yang satu Number, yang satu String)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <blockquote data-path-to-node="7">
+                <p data-path-to-node="7,0"><strong data-path-to-node="7,0" data-index-in-node="0">Saran Pro:</strong> Selalu pakai <code data-path-to-node="7,0" data-index-in-node="24">===</code> agar terhindar dari bug aneh di dashboard-mu nanti.</p>
+                </blockquote>
+                <hr data-path-to-node="8" />
+                <h3 data-path-to-node="9">2. Inequality (Pertidaksamaan)</h3>
+                <p data-path-to-node="10">Sama seperti persamaan, ada dua versi juga:</p>
+                <ul data-path-to-node="11">
+                <li>
+                <p data-path-to-node="11,0,0"><strong data-path-to-node="11,0,0" data-index-in-node="0"><code data-path-to-node="11,0,0" data-index-in-node="0">!=</code> (Loose Inequality):</strong> Tidak sama dengan secara nilai.</p>
+                </li>
+                <li>
+                <p data-path-to-node="11,1,0"><strong data-path-to-node="11,1,0" data-index-in-node="0"><code data-path-to-node="11,1,0" data-index-in-node="0">!==</code> (Strict Inequality):</strong> Tidak sama dengan secara nilai atau tipe data.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-500 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ_AQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-500 ng-star-inserted"><span class="ng-tns-c2107590554-500">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-500 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-500">
+                <div class="animated-opacity ng-tns-c2107590554-500">
+                <pre class="ng-tns-c2107590554-500"><code class="code-container formatted ng-tns-c2107590554-500" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">10</span> !== <span class="hljs-string">"10"</span>); <span class="hljs-comment">// true (karena tipe datanya memang beda)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="13" />
+                <h3 data-path-to-node="14">3. Relational Operators (Lebih Besar/Kecil)</h3>
+                <p data-path-to-node="15">Ini standar seperti matematika di sekolah:</p>
+                <ul data-path-to-node="16">
+                <li>
+                <p data-path-to-node="16,0,0"><strong data-path-to-node="16,0,0" data-index-in-node="0"><code data-path-to-node="16,0,0" data-index-in-node="0">&gt;</code></strong> : Lebih besar dari.</p>
+                </li>
+                <li>
+                <p data-path-to-node="16,1,0"><strong data-path-to-node="16,1,0" data-index-in-node="0"><code data-path-to-node="16,1,0" data-index-in-node="0">&lt;</code></strong> : Lebih kecil dari.</p>
+                </li>
+                <li>
+                <p data-path-to-node="16,2,0"><strong data-path-to-node="16,2,0" data-index-in-node="0"><code data-path-to-node="16,2,0" data-index-in-node="0">&gt;=</code></strong> : Lebih besar atau sama dengan.</p>
+                </li>
+                <li>
+                <p data-path-to-node="16,3,0"><strong data-path-to-node="16,3,0" data-index-in-node="0"><code data-path-to-node="16,3,0" data-index-in-node="0">&lt;=</code></strong> : Lebih kecil atau sama dengan.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-501 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ_QQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-501 ng-star-inserted"><span class="ng-tns-c2107590554-501">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-501 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-501">
+                <div class="animated-opacity ng-tns-c2107590554-501">
+                <pre class="ng-tns-c2107590554-501"><code class="code-container formatted ng-tns-c2107590554-501" data-test-id="code-content"><span class="hljs-keyword">let</span> stok = <span class="hljs-number">5</span>;
+                <span class="hljs-keyword">let</span> minimalStok = <span class="hljs-number">10</span>;
+
+                <span class="hljs-keyword">if</span> (stok &lt;= minimalStok) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Peringatan: Stok hampir habis!"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="18" />
+                <h3 data-path-to-node="19">4. Perbandingan String</h3>
+                <p data-path-to-node="20">Uniknya, JavaScript juga bisa membandingkan String. Dia membandingkannya berdasarkan urutan <strong data-path-to-node="20" data-index-in-node="92">Alfabet</strong> (sebenarnya berdasarkan nilai Unicode).</p>
+                <div class="code-block ng-tns-c2107590554-502 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ_gQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-502 ng-star-inserted"><span class="ng-tns-c2107590554-502">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-502 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-502">
+                <div class="animated-opacity ng-tns-c2107590554-502">
+                <pre class="ng-tns-c2107590554-502"><code class="code-container formatted ng-tns-c2107590554-502" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-string">"a"</span> &lt; <span class="hljs-string">"b"</span>); <span class="hljs-comment">// true</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Apple"</span> &lt; <span class="hljs-string">"Banana"</span>); <span class="hljs-comment">// true</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="22"><strong data-path-to-node="22" data-index-in-node="0">Catatan:</strong> Huruf besar biasanya dianggap "lebih kecil" daripada huruf kecil dalam sistem Unicode. Jadi <code data-path-to-node="22" data-index-in-node="101">"Z" &lt; "a"</code> hasilnya adalah <code data-path-to-node="22" data-index-in-node="127">true</code>.</p>
+                <hr data-path-to-node="23" />
+                <h3 data-path-to-node="24">5. Kasus Unik: <code data-path-to-node="24" data-index-in-node="15">null</code> dan <code data-path-to-node="24" data-index-in-node="24">undefined</code></h3>
+                <p data-path-to-node="25">Kalau kamu bandingkan <code data-path-to-node="25" data-index-in-node="22">null</code> dan <code data-path-to-node="25" data-index-in-node="31">undefined</code>:</p>
+                <div class="code-block ng-tns-c2107590554-503 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ_wQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-503 ng-star-inserted"><span class="ng-tns-c2107590554-503">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-503 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-503">
+                <div class="animated-opacity ng-tns-c2107590554-503">
+                <pre class="ng-tns-c2107590554-503"><code class="code-container formatted ng-tns-c2107590554-503" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-literal">null</span> == <span class="hljs-literal">undefined</span>);  <span class="hljs-comment">// true</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-literal">null</span> === <span class="hljs-literal">undefined</span>); <span class="hljs-comment">// false</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="27">Mereka dianggap "setara" secara nilai kosong, tapi tipe datanya beda banget.</p>
+                <hr data-path-to-node="28" />
+                <h3 data-path-to-node="29">Hubungannya dengan Workflow Kamu</h3>
+                <p data-path-to-node="30">Saat kamu bikin <strong data-path-to-node="30" data-index-in-node="16">Dashboard Transaksi</strong> di laptopmu, perbandingan ini bakal sering muncul di bagian filter:</p>
+                <div class="code-block ng-tns-c2107590554-504 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQgAU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-504 ng-star-inserted"><span class="ng-tns-c2107590554-504">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-504 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-504">
+                <div class="animated-opacity ng-tns-c2107590554-504">
+                <pre class="ng-tns-c2107590554-504"><code class="code-container formatted ng-tns-c2107590554-504" data-test-id="code-content"><span class="hljs-comment">// Contoh filter transaksi di dashboard</span>
+                <span class="hljs-keyword">const</span> dataTransaksi = [
+                    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">500000</span> },
+                    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">100000</span> }
+                ];
+
+                <span class="hljs-comment">// Menampilkan transaksi yang di atas 200rb saja</span>
+                <span class="hljs-keyword">const</span> transaksiBesar = dataTransaksi.filter(<span class="hljs-function"><span class="hljs-params">t</span> =&gt;</span> t.total &gt; <span class="hljs-number">200000</span>);</code></pre>
+                </div>
+                </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

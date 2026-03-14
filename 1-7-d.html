@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita bahas <strong data-path-to-node="0" data-index-in-node="22">Assignment Operators</strong> (Operator Penugasan). Ini adalah operator yang paling sering kita pakai, bahkan tanpa sadar. Fungsinya simpel: <strong data-path-to-node="0" data-index-in-node="154">memasukkan nilai ke dalam variabel</strong>.</p>
+                <p data-path-to-node="1">Tapi, di JavaScript (dan juga PHP yang biasa kamu pakai), ada banyak "jalan pintas" biar kodinganmu lebih ringkas dan nggak bikin pegel ngetik.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Dasar: The Simple Assignment (<code data-path-to-node="3" data-index-in-node="33">=</code>)</h3>
+                <p data-path-to-node="4">Jangan tertukar dengan perbandingan ya, Bro. Satu tanda sama dengan (<code data-path-to-node="4" data-index-in-node="69">=</code>) artinya kita menugaskan nilai di sebelah kanan ke variabel di sebelah kiri.</p>
+                <div class="code-block ng-tns-c2107590554-551 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQwwU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-551 ng-star-inserted"><span class="ng-tns-c2107590554-551">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-551 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-551">
+                <div class="animated-opacity ng-tns-c2107590554-551">
+                <pre class="ng-tns-c2107590554-551"><code class="code-container formatted ng-tns-c2107590554-551" data-test-id="code-content"><span class="hljs-keyword">let</span> namaBlog = <span class="hljs-string">"fanyganesta.github.io"</span>; <span class="hljs-comment">// Menugaskan string ke variabel</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="6" />
+                <h3 data-path-to-node="7">2. Compound Assignment (Jalan Pintas Aritmatika)</h3>
+                <p data-path-to-node="8">Ini yang paling seru. Kadang kita ingin mengubah nilai variabel berdasarkan nilainya yang sekarang. Daripada nulis panjang, kita gabungkan operator aritmatika dengan tanda <code data-path-to-node="8" data-index-in-node="172">=</code>.</p>
+                <table data-path-to-node="9">
+                <thead>
+                <tr>
+                <td><strong>Operator</strong></td>
+                <td><strong>Contoh</strong></td>
+                <td><strong>Sama dengan...</strong></td>
+                <td><strong>Kegunaan di Dashboard</strong></td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><span data-path-to-node="9,1,0,0"><strong data-path-to-node="9,1,0,0" data-index-in-node="0"><code data-path-to-node="9,1,0,0" data-index-in-node="0">+=</code></strong></span></td>
+                <td><span data-path-to-node="9,1,1,0"><code data-path-to-node="9,1,1,0" data-index-in-node="0">x += 5</code></span></td>
+                <td><span data-path-to-node="9,1,2,0"><code data-path-to-node="9,1,2,0" data-index-in-node="0">x = x + 5</code></span></td>
+                <td><span data-path-to-node="9,1,3,0">Update total harga setelah tambah barang.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="9,2,0,0"><strong data-path-to-node="9,2,0,0" data-index-in-node="0"><code data-path-to-node="9,2,0,0" data-index-in-node="0">-=</code></strong></span></td>
+                <td><span data-path-to-node="9,2,1,0"><code data-path-to-node="9,2,1,0" data-index-in-node="0">x -= 2</code></span></td>
+                <td><span data-path-to-node="9,2,2,0"><code data-path-to-node="9,2,2,0" data-index-in-node="0">x = x - 2</code></span></td>
+                <td><span data-path-to-node="9,2,3,0">Kurangi stok setelah ada transaksi.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="9,3,0,0"><strong data-path-to-node="9,3,0,0" data-index-in-node="0"><code data-path-to-node="9,3,0,0" data-index-in-node="0">*=</code></strong></span></td>
+                <td><span data-path-to-node="9,3,1,0"><code data-path-to-node="9,3,1,0" data-index-in-node="0">x *= 10</code></span></td>
+                <td><span data-path-to-node="9,3,2,0"><code data-path-to-node="9,3,2,0" data-index-in-node="0">x = x * 10</code></span></td>
+                <td><span data-path-to-node="9,3,3,0">Hitung kelipatan poin reward.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="9,4,0,0"><strong data-path-to-node="9,4,0,0" data-index-in-node="0"><code data-path-to-node="9,4,0,0" data-index-in-node="0">/=</code></strong></span></td>
+                <td><span data-path-to-node="9,4,1,0"><code data-path-to-node="9,4,1,0" data-index-in-node="0">x /= 2</code></span></td>
+                <td><span data-path-to-node="9,4,2,0"><code data-path-to-node="9,4,2,0" data-index-in-node="0">x = x / 2</code></span></td>
+                <td><span data-path-to-node="9,4,3,0">Kasih diskon 50% (bagi dua).</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="9,5,0,0"><strong data-path-to-node="9,5,0,0" data-index-in-node="0"><code data-path-to-node="9,5,0,0" data-index-in-node="0">%=</code></strong></span></td>
+                <td><span data-path-to-node="9,5,1,0"><code data-path-to-node="9,5,1,0" data-index-in-node="0">x %= 3</code></span></td>
+                <td><span data-path-to-node="9,5,2,0"><code data-path-to-node="9,5,2,0" data-index-in-node="0">x = x % 3</code></span></td>
+                <td><span data-path-to-node="9,5,3,0">Sisa bagi untuk pembagian grup.</span></td>
+                </tr>
+                </tbody>
+                </table>
+                <hr data-path-to-node="10" />
+                <h3 data-path-to-node="11">3. Logical Assignment (Fitur Modern ES2021)</h3>
+                <p data-path-to-node="12">Nah, ini fitur yang lebih baru di JavaScript yang mungkin belum ada di PHP versi lama. Ini menggabungkan logika <code data-path-to-node="12" data-index-in-node="112">&amp;&amp;</code>, <code data-path-to-node="12" data-index-in-node="116">||</code>, atau <code data-path-to-node="12" data-index-in-node="125">??</code> dengan assignment.</p>
+                <ul data-path-to-node="13">
+                <li>
+                <p data-path-to-node="13,0,0"><strong data-path-to-node="13,0,0" data-index-in-node="0"><code data-path-to-node="13,0,0" data-index-in-node="0">||=</code> (Logical OR Assignment):</strong> Isi nilai HANYA JIKA nilai aslinya <em data-path-to-node="13,0,0" data-index-in-node="64">falsy</em>.</p>
+                <div class="code-block ng-tns-c2107590554-552 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQxwU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-552 ng-star-inserted"><span class="ng-tns-c2107590554-552">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-552 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-552">
+                <div class="animated-opacity ng-tns-c2107590554-552">
+                <pre class="ng-tns-c2107590554-552"><code class="code-container formatted ng-tns-c2107590554-552" data-test-id="code-content"><span class="hljs-keyword">let</span> judulPost = <span class="hljs-string">""</span>;
+                judulPost ||= <span class="hljs-string">"Belum Ada Judul"</span>; <span class="hljs-comment">// Karena "" itu falsy, dia diisi default</span>
+                <span class="hljs-built_in">console</span>.log(judulPost); <span class="hljs-comment">// "Belum Ada Judul"</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="13,1,0"><strong data-path-to-node="13,1,0" data-index-in-node="0"><code data-path-to-node="13,1,0" data-index-in-node="0">&amp;&amp;=</code> (Logical AND Assignment):</strong> Isi nilai HANYA JIKA nilai aslinya <em data-path-to-node="13,1,0" data-index-in-node="65">truthy</em>.</p>
+                <div class="code-block ng-tns-c2107590554-553 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQyAU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-553 ng-star-inserted"><span class="ng-tns-c2107590554-553">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-553 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-553">
+                <div class="animated-opacity ng-tns-c2107590554-553">
+                <pre class="ng-tns-c2107590554-553"><code class="code-container formatted ng-tns-c2107590554-553" data-test-id="code-content"><span class="hljs-keyword">let</span> isLogin = <span class="hljs-literal">true</span>;
+                isLogin &amp;&amp;= <span class="hljs-string">"User Online"</span>; <span class="hljs-comment">// Karena true, variabelnya berubah jadi string ini</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                </ul>
+                <hr data-path-to-node="14" />
+                <h3 data-path-to-node="15">4. Destructuring Assignment (Jagoan JavaScript)</h3>
+                <p data-path-to-node="16">Ini adalah fitur yang bakal sering kamu pakai saat ambil data dari database (API) dalam bentuk <strong data-path-to-node="16" data-index-in-node="95">Object</strong>. Kamu bisa "membongkar" isi object langsung ke dalam variabel.</p>
+                <div class="code-block ng-tns-c2107590554-554 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQyQU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-554 ng-star-inserted"><span class="ng-tns-c2107590554-554">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-554 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-554">
+                <div class="animated-opacity ng-tns-c2107590554-554">
+                <pre class="ng-tns-c2107590554-554"><code class="code-container formatted ng-tns-c2107590554-554" data-test-id="code-content"><span class="hljs-keyword">const</span> transaksi = { <span class="hljs-attr">id</span>: <span class="hljs-number">101</span>, <span class="hljs-attr">item</span>: <span class="hljs-string">"Keyboard"</span>, <span class="hljs-attr">harga</span>: <span class="hljs-number">500000</span> };
+
+                <span class="hljs-comment">// Cara lama:</span>
+                <span class="hljs-comment">// const item = transaksi.item;</span>
+
+                <span class="hljs-comment">// Cara Modern (Destructuring):</span>
+                <span class="hljs-keyword">const</span> { item, harga } = transaksi;
+
+                <span class="hljs-built_in">console</span>.log(item);  <span class="hljs-comment">// "Keyboard"</span>
+                <span class="hljs-built_in">console</span>.log(harga); <span class="hljs-comment">// 500000</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="18" />
+                <h3 data-path-to-node="19">5. Kenapa Ini Penting Buat Kamu?</h3>
+                <p data-path-to-node="20">Saat kamu mengelola <strong data-path-to-node="20" data-index-in-node="20">Dashboard Transaksi</strong>, assignment operators bikin kodinganmu bersih. Contohnya pas kamu lagi hitung akumulasi total belanja:</p>
+                <div class="code-block ng-tns-c2107590554-555 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQygU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-555 ng-star-inserted"><span class="ng-tns-c2107590554-555">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-555 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-555">
+                <div class="animated-opacity ng-tns-c2107590554-555">
+                <pre class="ng-tns-c2107590554-555"><code class="code-container formatted ng-tns-c2107590554-555" data-test-id="code-content"><span class="hljs-keyword">let</span> grandTotal = <span class="hljs-number">0</span>;
+                <span class="hljs-keyword">const</span> listHarga = [<span class="hljs-number">5000</span>, <span class="hljs-number">10000</span>, <span class="hljs-number">15000</span>];
+
+                listHarga.forEach(<span class="hljs-function"><span class="hljs-params">harga</span> =&gt;</span> {
+                    grandTotal += harga; <span class="hljs-comment">// Jauh lebih simpel daripada grandTotal = grandTotal + harga</span>
+                });</code></pre>
+                </div>
+                </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0"><strong data-path-to-node="0" data-index-in-node="19">Nullish Coalescing Operator (<code data-path-to-node="0" data-index-in-node="48">??</code>)</strong>. Ini adalah operator yang relatif baru (ES2020) dan sering disebut sebagai "kakak yang lebih pintar" dari operator OR (<code data-path-to-node="0" data-index-in-node="171">||</code>).</p>
+                <p data-path-to-node="1">Di proyek <strong data-path-to-node="1" data-index-in-node="10">Dashboard</strong> kamu, ini adalah penyelamat saat kamu berurusan dengan data yang nilainya bisa saja <code data-path-to-node="1" data-index-in-node="104">0</code> atau <code data-path-to-node="1" data-index-in-node="111">false</code> tapi tetap ingin kamu anggap sebagai data yang valid.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Nullish Coalescing (<code data-path-to-node="3" data-index-in-node="31">??</code>)?</h3>
+                <p data-path-to-node="4">Operator ini digunakan untuk memberikan <strong data-path-to-node="4" data-index-in-node="40">nilai default</strong>, tapi dia sangat pilih-pilih. Dia hanya akan mengambil nilai di sebelah kanan jika nilai di sebelah kirinya adalah <strong data-path-to-node="4" data-index-in-node="169"><code data-path-to-node="4" data-index-in-node="169">null</code></strong> atau <strong data-path-to-node="4" data-index-in-node="179"><code data-path-to-node="4" data-index-in-node="179">undefined</code></strong>.</p>
+                <p data-path-to-node="5">Selain dua itu (seperti <code data-path-to-node="5" data-index-in-node="24">0</code>, <code data-path-to-node="5" data-index-in-node="27">""</code>, atau <code data-path-to-node="5" data-index-in-node="36">false</code>), dia bakal tetap menganggapnya sebagai nilai yang sah.</p>
+                <hr data-path-to-node="6" />
+                <h3 data-path-to-node="7">2. Kenapa Gak Pakai OR (<code data-path-to-node="7" data-index-in-node="24">||</code>) Saja?</h3>
+                <p data-path-to-node="8">Ini masalah klasik, Bro. Ingat pembahasan kita soal <strong data-path-to-node="8" data-index-in-node="52">Falsy</strong>? Operator <code data-path-to-node="8" data-index-in-node="68">||</code> menganggap <code data-path-to-node="8" data-index-in-node="82">0</code>, <code data-path-to-node="8" data-index-in-node="85">""</code>, dan <code data-path-to-node="8" data-index-in-node="93">false</code> sebagai sesuatu yang "salah".</p>
+                <p data-path-to-node="9"><strong data-path-to-node="9" data-index-in-node="0">Masalahnya di Dashboard:</strong> Misal kamu punya pengaturan "Jumlah Stok Minimal". User menginput angka <code data-path-to-node="9" data-index-in-node="97">0</code>.</p>
+                <div class="code-block ng-tns-c2107590554-597 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQggY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-597 ng-star-inserted"><span class="ng-tns-c2107590554-597">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-597 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-597">
+                <div class="animated-opacity ng-tns-c2107590554-597">
+                <pre class="ng-tns-c2107590554-597"><code class="code-container formatted ng-tns-c2107590554-597" data-test-id="code-content"><span class="hljs-keyword">let</span> inputUser = <span class="hljs-number">0</span>; <span class="hljs-comment">// User sengaja mau stok minimalnya 0</span>
+
+                <span class="hljs-comment">// Pakai OR (||)</span>
+                <span class="hljs-keyword">let</span> stokMinimal1 = inputUser || <span class="hljs-number">10</span>; 
+                <span class="hljs-built_in">console</span>.log(stokMinimal1); <span class="hljs-comment">// Output: 10 (SALAН! Karena 0 dianggap falsy, malah dikasih default)</span>
+
+                <span class="hljs-comment">// Pakai Nullish (??)</span>
+                <span class="hljs-keyword">let</span> stokMinimal2 = inputUser ?? <span class="hljs-number">10</span>;
+                <span class="hljs-built_in">console</span>.log(stokMinimal2); <span class="hljs-comment">// Output: 0 (BENAR! Karena 0 bukan null/undefined)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="11" />
+                <h3 data-path-to-node="12">3. Perbedaan Cepat: <code data-path-to-node="12" data-index-in-node="20">??</code> vs <code data-path-to-node="12" data-index-in-node="26">||</code></h3>
+                <p data-path-to-node="13">| Nilai Kiri | Hasil <code data-path-to-node="13" data-index-in-node="21">LHS || RHS</code> | Hasil <code data-path-to-node="13" data-index-in-node="40">LHS ?? RHS</code> | Keterangan | | :--- | :--- | :--- | :--- | | <strong data-path-to-node="13" data-index-in-node="98"><code data-path-to-node="13" data-index-in-node="98">null</code></strong> | RHS | RHS | Dua-duanya setuju ini kosong. | | <strong data-path-to-node="13" data-index-in-node="151"><code data-path-to-node="13" data-index-in-node="151">undefined</code></strong> | RHS | RHS | Dua-duanya setuju ini kosong. | | <strong data-path-to-node="13" data-index-in-node="209"><code data-path-to-node="13" data-index-in-node="209">0</code></strong> | <strong data-path-to-node="13" data-index-in-node="213">RHS</strong> | <strong data-path-to-node="13" data-index-in-node="219">0</strong> | <code data-path-to-node="13" data-index-in-node="223">??</code> menganggap 0 adalah data valid. | | <strong data-path-to-node="13" data-index-in-node="262"><code data-path-to-node="13" data-index-in-node="262">""</code></strong> | <strong data-path-to-node="13" data-index-in-node="267">RHS</strong> | <strong data-path-to-node="13" data-index-in-node="273">""</strong> | <code data-path-to-node="13" data-index-in-node="278">??</code> menganggap string kosong adalah data. | | <strong data-path-to-node="13" data-index-in-node="323"><code data-path-to-node="13" data-index-in-node="323">false</code></strong> | <strong data-path-to-node="13" data-index-in-node="331">RHS</strong> | <strong data-path-to-node="13" data-index-in-node="337">false</strong> | <code data-path-to-node="13" data-index-in-node="345">??</code> tidak membuang nilai false. |</p>
+                <hr data-path-to-node="14" />
+                <h3 data-path-to-node="15">4. Contoh Kasus di Blog Personal Kamu</h3>
+                <p data-path-to-node="16">Bayangkan kamu lagi bikin fitur <em data-path-to-node="16" data-index-in-node="32">pagination</em>. Kalau di URL tidak ada parameter <code data-path-to-node="16" data-index-in-node="77">page</code>, kamu mau kasih default <code data-path-to-node="16" data-index-in-node="106">1</code>. Tapi kalau halamannya adalah <code data-path-to-node="16" data-index-in-node="138">0</code> (misal untuk index tertentu), kamu tetap mau ambil <code data-path-to-node="16" data-index-in-node="191">0</code>.</p>
+                <div class="code-block ng-tns-c2107590554-598 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQgwY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-598 ng-star-inserted"><span class="ng-tns-c2107590554-598">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-598 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-598">
+                <div class="animated-opacity ng-tns-c2107590554-598">
+                <pre class="ng-tns-c2107590554-598"><code class="code-container formatted ng-tns-c2107590554-598" data-test-id="code-content"><span class="hljs-keyword">let</span> pageParam = <span class="hljs-number">0</span>; 
+
+                <span class="hljs-keyword">let</span> activePage = pageParam ?? <span class="hljs-number">1</span>;
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`Halaman saat ini: <span class="hljs-subst">${activePage}</span>`</span>); <span class="hljs-comment">// Output: 0</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="18">Kalau kamu pakai <code data-path-to-node="18" data-index-in-node="17">||</code>, user yang mau ke halaman <code data-path-to-node="18" data-index-in-node="46">0</code> bakal dipaksa balik ke halaman <code data-path-to-node="18" data-index-in-node="79">1</code>.</p>
+                <hr data-path-to-node="19" />
+                <h3 data-path-to-node="20">5. Aturan Penting: Jangan Dicampur!</h3>
+                <p data-path-to-node="21">Demi keamanan dan kejelasan kode, JavaScript melarang kamu mencampur <code data-path-to-node="21" data-index-in-node="69">??</code> langsung dengan <code data-path-to-node="21" data-index-in-node="88">&amp;&amp;</code> atau <code data-path-to-node="21" data-index-in-node="96">||</code> tanpa tanda kurung.</p>
+                <div class="code-block ng-tns-c2107590554-599 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQhAY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-599 ng-star-inserted"><span class="ng-tns-c2107590554-599">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-599 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-599">
+                <div class="animated-opacity ng-tns-c2107590554-599">
+                <pre class="ng-tns-c2107590554-599"><code class="code-container formatted ng-tns-c2107590554-599" data-test-id="code-content"><span class="hljs-comment">// let error = null || undefined ?? "default"; // Syntax Error!</span>
+
+                <span class="hljs-keyword">let</span> aman = (<span class="hljs-literal">null</span> || <span class="hljs-literal">undefined</span>) ?? <span class="hljs-string">"default"</span>; <span class="hljs-comment">// Pakai kurung kalau mau digabung</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="23" />
+                <h3 data-path-to-node="24">Ringkasan Buat Kamu:</h3>
+                <ul data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0"><strong data-path-to-node="25,0,0" data-index-in-node="0"><code data-path-to-node="25,0,0" data-index-in-node="0">??</code></strong> = Hanya peduli kalau kirinya <strong data-path-to-node="25,0,0" data-index-in-node="32"><code data-path-to-node="25,0,0" data-index-in-node="32">null</code></strong> atau <strong data-path-to-node="25,0,0" data-index-in-node="42"><code data-path-to-node="25,0,0" data-index-in-node="42">undefined</code></strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0"><strong data-path-to-node="25,1,0" data-index-in-node="0">Sangat Berguna</strong> untuk data angka (<code data-path-to-node="25,1,0" data-index-in-node="33">0</code>) atau boolean (<code data-path-to-node="25,1,0" data-index-in-node="50">false</code>) agar tidak tertimpa nilai default.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0">Bikin kodingan dashboard kamu lebih akurat dalam menangani input user.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

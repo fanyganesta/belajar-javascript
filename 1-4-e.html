@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke pembahasan yang paling sering bikin "geleng-geleng kepala" di JavaScript, yaitu <strong data-path-to-node="0" data-index-in-node="105">Hoisting</strong>. Ini adalah perilaku unik di mana JavaScript seolah-olah "mengangkat" deklarasi kode ke bagian paling atas sebelum dijalankan.</p>
+                <p data-path-to-node="1">Kalau kamu paham ini, kamu bakal tahu alasan di balik banyak <em data-path-to-node="1" data-index-in-node="61">bug</em> aneh dan kenapa urusan baris kode itu sangat penting di JS.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Hoisting? (Analogi "Pengangkatan")</h3>
+                <p data-path-to-node="4">Secara teknis, <strong data-path-to-node="4" data-index-in-node="15">Hoisting</strong> adalah proses di mana <em data-path-to-node="4" data-index-in-node="46">JS Engine</em> mengalokasikan memori untuk variabel dan fungsi selama fase kompilasi (sebelum kode benar-benar dieksekusi).</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Analogi:</strong> Bayangkan kamu sedang membaca buku manual. Sebelum kamu mulai praktek di halaman 1, otakmu sudah menscan cepat seluruh halaman untuk mencari tahu alat-alat apa saja yang akan dipakai nanti.</p>
+                <hr data-path-to-node="6" />
+                <h3 data-path-to-node="7">2. Hoisting pada <code data-path-to-node="7" data-index-in-node="17">var</code> (Si Paling Ajaib)</h3>
+                <p data-path-to-node="8">Ini yang paling sering muncul di pertanyaan <em data-path-to-node="8" data-index-in-node="44">interview</em>. Dengan <code data-path-to-node="8" data-index-in-node="62">var</code>, kamu bisa memanggil variabel <strong data-path-to-node="8" data-index-in-node="96">sebelum</strong> baris deklarasinya, dan JS tidak akan error. Dia hanya akan memberikan nilai <code data-path-to-node="8" data-index-in-node="181">undefined</code>.</p>
+                <div class="code-block ng-tns-c2107590554-151 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQvwE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-151 ng-star-inserted"><span class="ng-tns-c2107590554-151">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-151 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-151">
+                <div class="animated-opacity ng-tns-c2107590554-151">
+                <pre class="ng-tns-c2107590554-151"><code class="code-container formatted ng-tns-c2107590554-151" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(nama); <span class="hljs-comment">// Output: undefined</span>
+                <span class="hljs-keyword">var</span> nama = <span class="hljs-string">"Fany Ganesta"</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="10"><strong data-path-to-node="10" data-index-in-node="0">Apa yang sebenarnya terjadi di belakang layar?</strong> JS Engine mengubah kodinganmu menjadi seperti ini:</p>
+                <div class="code-block ng-tns-c2107590554-152 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQwAE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-152 ng-star-inserted"><span class="ng-tns-c2107590554-152">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-152 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-152">
+                <div class="animated-opacity ng-tns-c2107590554-152">
+                <pre class="ng-tns-c2107590554-152"><code class="code-container formatted ng-tns-c2107590554-152" data-test-id="code-content"><span class="hljs-keyword">var</span> nama;          <span class="hljs-comment">// Deklarasi diangkat ke atas (hoisted)</span>
+                <span class="hljs-built_in">console</span>.log(nama); <span class="hljs-comment">// Belum ada isinya, jadi undefined</span>
+                nama = <span class="hljs-string">"Fany Ganesta"</span>; <span class="hljs-comment">// Inisialisasi tetap di tempat asalnya</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="12" />
+                <h3 data-path-to-node="13">3. Hoisting pada <code data-path-to-node="13" data-index-in-node="17">let</code> &amp; <code data-path-to-node="13" data-index-in-node="23">const</code> (Temporal Dead Zone)</h3>
+                <p data-path-to-node="14">Apakah <code data-path-to-node="14" data-index-in-node="7">let</code> dan <code data-path-to-node="14" data-index-in-node="15">const</code> di-hoisting? Jawabannya: <strong data-path-to-node="14" data-index-in-node="46">Ya, tapi berbeda.</strong></p>
+                <p data-path-to-node="15">Mereka di-hoisting, tapi JS tidak mengizinkan kamu mengaksesnya sebelum baris deklarasinya terbaca. Area antara awal blok sampai baris deklarasi disebut <strong data-path-to-node="15" data-index-in-node="153">Temporal Dead Zone (TDZ)</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-153 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQwQE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-153 ng-star-inserted"><span class="ng-tns-c2107590554-153">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-153 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-153">
+                <div class="animated-opacity ng-tns-c2107590554-153">
+                <pre class="ng-tns-c2107590554-153"><code class="code-container formatted ng-tns-c2107590554-153" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(hobi); <span class="hljs-comment">// Error! Cannot access 'hobi' before initialization</span>
+                <span class="hljs-keyword">let</span> hobi = <span class="hljs-string">"Coding"</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="17">Inilah kenapa <code data-path-to-node="17" data-index-in-node="14">let</code> dan <code data-path-to-node="17" data-index-in-node="22">const</code> jauh lebih aman. Mereka memaksa kamu untuk taat aturan: <strong data-path-to-node="17" data-index-in-node="84">Bikin dulu, baru panggil.</strong></p>
+                <hr data-path-to-node="18" />
+                <h3 data-path-to-node="19">4. Hoisting pada Function (Si Paling Istimewa)</h3>
+                <p data-path-to-node="20">Fungsi yang dideklarasikan dengan kata kunci <code data-path-to-node="20" data-index-in-node="45">function</code> (Function Declaration) adalah yang paling sakti. <strong data-path-to-node="20" data-index-in-node="103">Seluruh isinya</strong> diangkat ke atas.</p>
+                <div class="code-block ng-tns-c2107590554-154 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQwgE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-154 ng-star-inserted"><span class="ng-tns-c2107590554-154">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-154 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-154">
+                <div class="animated-opacity ng-tns-c2107590554-154">
+                <pre class="ng-tns-c2107590554-154"><code class="code-container formatted ng-tns-c2107590554-154" data-test-id="code-content">sapa(); <span class="hljs-comment">// Output: "Halo, Bro!" (Padahal dipanggil sebelum dibuat)</span>
+
+                <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">sapa</span>() </span>{
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Halo, Bro!"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="22">Ini sangat membantu kalau kamu punya file JS yang panjang; kamu bisa memanggil fungsi di bagian atas file, meskipun definisinya ada di bagian bawah.</p>
+                <hr data-path-to-node="23" />
+                <h3 data-path-to-node="24">5. Kenapa Kamu Harus Tahu Ini?</h3>
+                <ol start="1" data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0"><strong data-path-to-node="25,0,0" data-index-in-node="0">Mencegah Bug:</strong> Memahami hoisting menjelaskan kenapa variabelmu tiba-tiba bernilai <code data-path-to-node="25,0,0" data-index-in-node="81">undefined</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0"><strong data-path-to-node="25,1,0" data-index-in-node="0">Struktur Kode:</strong> Membantu kamu memutuskan di mana harus menaruh variabel (selalu di atas blok/fungsi).</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0"><strong data-path-to-node="25,2,0" data-index-in-node="0">Proyek Blog &amp; Dashboard:</strong> Saat kamu memindahkan file antar laptop lewat GitHub, kadang urusan pemuatan file (script loading) bisa memicu masalah hoisting kalau kamu nggak hati-hati.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="26" />
+                <h3 data-path-to-node="27">Tips Jagoan:</h3>
+                <p data-path-to-node="28">Agar tidak pusing memikirkan hoisting:</p>
+                <ul data-path-to-node="29">
+                <li>
+                <p data-path-to-node="29,0,0"><strong data-path-to-node="29,0,0" data-index-in-node="0">Selalu gunakan <code data-path-to-node="29,0,0" data-index-in-node="15">const</code> atau <code data-path-to-node="29,0,0" data-index-in-node="26">let</code>.</strong></p>
+                </li>
+                <li>
+                <p data-path-to-node="29,1,0"><strong data-path-to-node="29,1,0" data-index-in-node="0">Deklarasikan semua variabel di bagian paling atas</strong> dari scope-nya (fungsi atau file).</p>
+                </li>
+                <li>
+                <p data-path-to-node="29,2,0">Jika kamu pakai <em data-path-to-node="29,2,0" data-index-in-node="16">Function Expression</em> (menyimpan fungsi di variabel), ingat bahwa perilakunya akan mengikuti variabel tersebut (tidak bisa dipanggil sebelum dibuat).</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

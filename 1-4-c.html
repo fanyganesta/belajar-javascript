@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Sekarang kita bahas "si paling setia", yaitu <strong data-path-to-node="0" data-index-in-node="56"><code data-path-to-node="0" data-index-in-node="56">const</code></strong>.</p>
+                <p data-path-to-node="1">Kalau tadi <code data-path-to-node="1" data-index-in-node="11">let</code> adalah variabel yang isinya bisa berubah-ubah, <strong data-path-to-node="1" data-index-in-node="62"><code data-path-to-node="1" data-index-in-node="62">const</code></strong> (singkatan dari <em data-path-to-node="1" data-index-in-node="84">constant</em>) digunakan untuk membuat variabel yang nilainya <strong data-path-to-node="1" data-index-in-node="141">tetap</strong> dan tidak bisa diubah setelah pertama kali diisi.</p>
+                <p data-path-to-node="2">Di kodingan profesional, <strong data-path-to-node="2" data-index-in-node="25"><code data-path-to-node="2" data-index-in-node="25">const</code></strong> adalah pilihan pertama yang harus kamu ambil. Kamu baru ganti ke <code data-path-to-node="2" data-index-in-node="96">let</code> kalau memang datanya perlu berubah di tengah jalan.</p>
+                <hr data-path-to-node="3" />
+                <h3 data-path-to-node="4">1. Apa itu <code data-path-to-node="4" data-index-in-node="11">const</code>?</h3>
+                <p data-path-to-node="5"><code data-path-to-node="5" data-index-in-node="0">const</code> digunakan untuk mendeklarasikan variabel yang bersifat <em data-path-to-node="5" data-index-in-node="61">read-only</em>. Begitu kamu kasih nilai, nilainya "terkunci".</p>
+                <p data-path-to-node="6"><strong data-path-to-node="6" data-index-in-node="0">Contoh Penulisan:</strong></p>
+                <div class="code-block ng-tns-c2107590554-115 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahcKEwing9ieo56TAxUAAAAAHQAAAAAQfg">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-115 ng-star-inserted"><span class="ng-tns-c2107590554-115">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-115 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-115">
+                <div class="animated-opacity ng-tns-c2107590554-115">
+                <pre class="ng-tns-c2107590554-115"><code class="code-container formatted ng-tns-c2107590554-115" data-test-id="code-content"><span class="hljs-keyword">const</span> pi = <span class="hljs-number">3.14</span>;
+                pi = <span class="hljs-number">3.15</span>; <span class="hljs-comment">// Error: Assignment to constant variable.</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="8">Karena sifatnya yang sekali isi, kamu <strong data-path-to-node="8" data-index-in-node="38">wajib</strong> langsung memberikan nilai saat mendeklarasikannya. Tidak bisa dipisah seperti ini:</p>
+                <div class="code-block ng-tns-c2107590554-116 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahcKEwing9ieo56TAxUAAAAAHQAAAAAQfw">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-116 ng-star-inserted"><span class="ng-tns-c2107590554-116">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-116 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-116">
+                <div class="animated-opacity ng-tns-c2107590554-116">
+                <pre class="ng-tns-c2107590554-116"><code class="code-container formatted ng-tns-c2107590554-116" data-test-id="code-content"><span class="hljs-keyword">const</span> nama; <span class="hljs-comment">// Error: Missing initializer in const declaration</span>
+                nama = <span class="hljs-string">"Bro"</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="10" />
+                <h3 data-path-to-node="11">2. Sifat Penting <code data-path-to-node="11" data-index-in-node="17">const</code></h3>
+                <p data-path-to-node="12">Sama seperti <code data-path-to-node="12" data-index-in-node="13">let</code>, <code data-path-to-node="12" data-index-in-node="18">const</code> juga memiliki keunggulan modern:</p>
+                <ul data-path-to-node="13">
+                <li>
+                <p data-path-to-node="13,0,0"><strong data-path-to-node="13,0,0" data-index-in-node="0">Block Scope:</strong> Hanya hidup di dalam kurung kurawal <code data-path-to-node="13,0,0" data-index-in-node="49">{ }</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="13,1,0"><strong data-path-to-node="13,1,0" data-index-in-node="0">No Hoisting:</strong> Harus dibuat dulu sebelum dipanggil.</p>
+                </li>
+                <li>
+                <p data-path-to-node="13,2,0"><strong data-path-to-node="13,2,0" data-index-in-node="0">No Re-declaration:</strong> Nama variabel tidak boleh dipakai lagi di <em data-path-to-node="13,2,0" data-index-in-node="61">scope</em> yang sama.</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="14" />
+                <h3 data-path-to-node="15">3. Plot Twist: Objek dan Array dalam <code data-path-to-node="15" data-index-in-node="37">const</code></h3>
+                <p data-path-to-node="16">Nah, ini bagian yang sering bikin orang bingung. Perhatikan ini baik-baik, Bro:</p>
+                <p data-path-to-node="17">Meskipun variabelnya <code data-path-to-node="17" data-index-in-node="21">const</code>, kalau isinya adalah <strong data-path-to-node="17" data-index-in-node="48">Objek</strong> atau <strong data-path-to-node="17" data-index-in-node="59">Array</strong>, kamu masih bisa mengubah <strong data-path-to-node="17" data-index-in-node="91">isi di dalamnya</strong>, tapi tidak bisa mengganti <strong data-path-to-node="17" data-index-in-node="134">seluruh wadahnya</strong>.</p>
+                <p data-path-to-node="18"><strong data-path-to-node="18" data-index-in-node="0">Contoh pada Array:</strong></p>
+                <div class="code-block ng-tns-c2107590554-117 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQgAE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-117 ng-star-inserted"><span class="ng-tns-c2107590554-117">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-117 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-117">
+                <div class="animated-opacity ng-tns-c2107590554-117">
+                <pre class="ng-tns-c2107590554-117"><code class="code-container formatted ng-tns-c2107590554-117" data-test-id="code-content"><span class="hljs-keyword">const</span> daftarHobi = [<span class="hljs-string">"Coding"</span>, <span class="hljs-string">"Gaming"</span>];
+
+                <span class="hljs-comment">// Menambah isi boleh:</span>
+                daftarHobi.push(<span class="hljs-string">"Reading"</span>); <span class="hljs-comment">// Jalan!</span>
+
+                <span class="hljs-comment">// Mengganti wadah baru tidak boleh:</span>
+                daftarHobi = [<span class="hljs-string">"Mancing"</span>]; <span class="hljs-comment">// Error!</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="20"><strong data-path-to-node="20" data-index-in-node="0">Analogi:</strong> Bayangkan <code data-path-to-node="20" data-index-in-node="19">const</code> itu seperti sebuah <strong data-path-to-node="20" data-index-in-node="44">Rumah</strong>. Kamu tidak bisa merobohkan rumah itu untuk diganti rumah baru (<code data-path-to-node="20" data-index-in-node="114">re-assignment</code>), tapi kamu masih boleh mengecat tembok atau menambah kursi di dalam rumah tersebut (<code data-path-to-node="20" data-index-in-node="213">mutation</code>).</p>
+                <p data-path-to-node="21">[Image showing the difference between reassignment and mutation in JavaScript const]</p>
+                <hr data-path-to-node="22" />
+                <h3 data-path-to-node="23">4. Kapan Harus Pakai <code data-path-to-node="23" data-index-in-node="21">const</code>?</h3>
+                <p data-path-to-node="24">Sebagai pengembang yang sedang mengerjakan <strong data-path-to-node="24" data-index-in-node="43">Dashboard Transaksi</strong> dan <strong data-path-to-node="24" data-index-in-node="67">Blog</strong>, gunakan <code data-path-to-node="24" data-index-in-node="81">const</code> untuk:</p>
+                <ul data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0"><strong data-path-to-node="25,0,0" data-index-in-node="0">URL API:</strong> <code data-path-to-node="25,0,0" data-index-in-node="9">const API_URL = "http://localhost/my-blog/api";</code></p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0"><strong data-path-to-node="25,1,0" data-index-in-node="0">Konfigurasi:</strong> <code data-path-to-node="25,1,0" data-index-in-node="13">const THEME_COLOR = "black";</code></p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0"><strong data-path-to-node="25,2,0" data-index-in-node="0">Elemen HTML:</strong> <code data-path-to-node="25,2,0" data-index-in-node="13">const btnSimpan = document.querySelector("#save-btn");</code> (Karena elemen tombolnya nggak akan berubah, kan?)</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,3,0"><strong data-path-to-node="25,3,0" data-index-in-node="0">Function:</strong> Saat kamu mendefinisikan <em data-path-to-node="25,3,0" data-index-in-node="35">Arrow Function</em>.</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="26" />
+                <h3 data-path-to-node="27">5. Hubungannya dengan Workflow Kamu (Clean Code)</h3>
+                <p data-path-to-node="28">Menggunakan <code data-path-to-node="28" data-index-in-node="12">const</code> secara default membuat kodemu lebih mudah dibaca dan aman.</p>
+                <ol start="1" data-path-to-node="29">
+                <li>
+                <p data-path-to-node="29,0,0"><strong data-path-to-node="29,0,0" data-index-in-node="0">Mudah Dibaca:</strong> Saat orang lain (atau kamu di masa depan) melihat <code data-path-to-node="29,0,0" data-index-in-node="64">const</code>, mereka langsung tahu: <em data-path-to-node="29,0,0" data-index-in-node="93">"Oh, nilai variabel ini nggak bakal berubah di bawah nanti."</em></p>
+                </li>
+                <li>
+                <p data-path-to-node="29,1,0"><strong data-path-to-node="29,1,0" data-index-in-node="0">Mencegah Bug:</strong> Menghindari perubahan data yang tidak sengaja. Bayangkan kalau <code data-path-to-node="29,1,0" data-index-in-node="77">ID_USER</code> yang harusnya tetap, malah nggak sengaja berubah di tengah proses koding.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="30" />
+                <h3 data-path-to-node="31">Ringkasan Strategi Variabel:</h3>
+                <ol start="1" data-path-to-node="32">
+                <li>
+                <p data-path-to-node="32,0,0">Pakai <strong data-path-to-node="32,0,0" data-index-in-node="6"><code data-path-to-node="32,0,0" data-index-in-node="6">const</code></strong> untuk semuanya secara <em data-path-to-node="32,0,0" data-index-in-node="34">default</em>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="32,1,0">Kalau ternyata variabel itu butuh dihitung ulang atau berubah nilainya (misal di dalam <em data-path-to-node="32,1,0" data-index-in-node="87">looping</em>), baru ganti ke <strong data-path-to-node="32,1,0" data-index-in-node="111"><code data-path-to-node="32,1,0" data-index-in-node="111">let</code></strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="32,2,0">Lupakan <strong data-path-to-node="32,2,0" data-index-in-node="8"><code data-path-to-node="32,2,0" data-index-in-node="8">var</code></strong>, biarkan dia jadi sejarah.</p>
+                </li>
+                </ol>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

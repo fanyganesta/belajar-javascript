@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita bahas si <strong data-path-to-node="0" data-index-in-node="25"><code data-path-to-node="0" data-index-in-node="25">null</code></strong>. Dalam JavaScript, <code data-path-to-node="0" data-index-in-node="49">null</code> ini sering kali dianggap "saudara kembar" dengan <code data-path-to-node="0" data-index-in-node="103">undefined</code>, padahal mereka punya peran yang berbeda banget.</p>
+                <p data-path-to-node="1">Kalau kita pakai analogi Dashboard Transaksi yang lagi kamu bangun, memahami <code data-path-to-node="1" data-index-in-node="77">null</code> itu sangat krusial agar data di database PHP kamu sinkron dengan logika di JavaScript.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu <code data-path-to-node="3" data-index-in-node="11">null</code>? (Sengaja Kosong)</h3>
+                <p data-path-to-node="4"><code data-path-to-node="4" data-index-in-node="0">null</code> adalah nilai yang <strong data-path-to-node="4" data-index-in-node="23">sengaja</strong> diberikan pada sebuah variabel sebagai tanda bahwa variabel tersebut <strong data-path-to-node="4" data-index-in-node="100">tidak memiliki nilai</strong> atau <strong data-path-to-node="4" data-index-in-node="126">kosong</strong>.</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Analogi:</strong></p>
+                <p data-path-to-node="5">Bayangkan kamu punya kotak kado.</p>
+                <ul data-path-to-node="6">
+                <li>
+                <p data-path-to-node="6,0,0"><strong data-path-to-node="6,0,0" data-index-in-node="0"><code data-path-to-node="6,0,0" data-index-in-node="0">undefined</code></strong>: Kamu belum tahu kotaknya ada atau tidak, atau kotaknya ada tapi kamu belum pernah menyentuhnya.</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,1,0"><strong data-path-to-node="6,1,0" data-index-in-node="0"><code data-path-to-node="6,1,0" data-index-in-node="0">null</code></strong>: Kamu memegang kotaknya, kamu buka, dan kamu tahu kalau kotak itu <strong data-path-to-node="6,1,0" data-index-in-node="71">memang sengaja dikosongkan</strong>.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-245 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQrgI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-245 ng-star-inserted"><span class="ng-tns-c2107590554-245">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-245 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-245">
+                <div class="animated-opacity ng-tns-c2107590554-245">
+                <pre class="ng-tns-c2107590554-245"><code class="code-container formatted ng-tns-c2107590554-245" data-test-id="code-content"><span class="hljs-keyword">let</span> dataCustomer = <span class="hljs-literal">null</span>; <span class="hljs-comment">// Kita sudah siapkan variabelnya, tapi isinya memang belum ada (kosong).</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="8" />
+                <h3 data-path-to-node="9">2. Perbedaan Cepat: <code data-path-to-node="9" data-index-in-node="20">null</code> vs <code data-path-to-node="9" data-index-in-node="28">undefined</code></h3>
+                <table data-path-to-node="10">
+                <thead>
+                <tr>
+                <td><strong>Fitur</strong></td>
+                <td><strong>null</strong></td>
+                <td><strong>undefined</strong></td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><span data-path-to-node="10,1,0,0"><strong data-path-to-node="10,1,0,0" data-index-in-node="0">Arti</strong></span></td>
+                <td><span data-path-to-node="10,1,1,0">Nilai kosong yang disengaja.</span></td>
+                <td><span data-path-to-node="10,1,2,0">Variabel sudah dibuat tapi belum dikasih isi.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="10,2,0,0"><strong data-path-to-node="10,2,0,0" data-index-in-node="0">Tipe Data</strong></span></td>
+                <td><span data-path-to-node="10,2,1,0"><code data-path-to-node="10,2,1,0" data-index-in-node="0">object</code> (ini keunikan JS).</span></td>
+                <td><span data-path-to-node="10,2,2,0"><code data-path-to-node="10,2,2,0" data-index-in-node="0">undefined</code>.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="10,3,0,0"><strong data-path-to-node="10,3,0,0" data-index-in-node="0">Pemberi Nilai</strong></span></td>
+                <td><span data-path-to-node="10,3,1,0">Biasanya ditulis oleh programmer.</span></td>
+                <td><span data-path-to-node="10,3,2,0">Biasanya diberikan otomatis oleh JS.</span></td>
+                </tr>
+                </tbody>
+                </table>
+                <hr data-path-to-node="11" />
+                <h3 data-path-to-node="12">3. Keanehan <code data-path-to-node="12" data-index-in-node="12">typeof null</code></h3>
+                <p data-path-to-node="13">Ada satu hal yang perlu kamu catat baik-baik karena sering muncul di kuis atau <em data-path-to-node="13" data-index-in-node="79">interview</em> koding:</p>
+                <div class="code-block ng-tns-c2107590554-246 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQsgI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-246 ng-star-inserted"><span class="ng-tns-c2107590554-246">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-246 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-246">
+                <div class="animated-opacity ng-tns-c2107590554-246">
+                <pre class="ng-tns-c2107590554-246"><code class="code-container formatted ng-tns-c2107590554-246" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-keyword">typeof</span> <span class="hljs-literal">null</span>); <span class="hljs-comment">// Output: "object"</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="15">Secara teknis, <code data-path-to-node="15" data-index-in-node="15">null</code> itu tipe data <em data-path-to-node="15" data-index-in-node="34">primitive</em>, tapi <code data-path-to-node="15" data-index-in-node="50">typeof</code> malah bilang dia adalah <code data-path-to-node="15" data-index-in-node="81">object</code>. Ini sebenarnya adalah <strong data-path-to-node="15" data-index-in-node="111">bug</strong> dari versi awal JavaScript yang tidak diperbaiki sampai sekarang karena bisa merusak banyak website lama kalau diubah. Jadi, anggap saja ini "fitur" unik JS!</p>
+                <hr data-path-to-node="16" />
+                <h3 data-path-to-node="17">4. Kapan Kamu Harus Pakai <code data-path-to-node="17" data-index-in-node="26">null</code>?</h3>
+                <p data-path-to-node="18">Sebagai pengembang yang mainan <strong data-path-to-node="18" data-index-in-node="31">Dashboard</strong>, gunakan <code data-path-to-node="18" data-index-in-node="50">null</code> saat:</p>
+                <ol start="1" data-path-to-node="19">
+                <li>
+                <p data-path-to-node="19,0,0"><strong data-path-to-node="19,0,0" data-index-in-node="0">Reset Data:</strong> Misalnya user sedang mengisi form transaksi, lalu dia klik "Batal". Kamu bisa set variabel <code data-path-to-node="19,0,0" data-index-in-node="103">inputUser = null</code> untuk menandakan datanya sudah dibersihkan.</p>
+                </li>
+                <li>
+                <p data-path-to-node="19,1,0"><strong data-path-to-node="19,1,0" data-index-in-node="0">State Loading:</strong> Sebelum data dari database PHP ditarik, kamu bisa set <code data-path-to-node="19,1,0" data-index-in-node="69">listTransaksi = null</code>. Kalau datanya sudah datang, baru diisi dengan Array.</p>
+                </li>
+                <li>
+                <p data-path-to-node="19,2,0"><strong data-path-to-node="19,2,0" data-index-in-node="0">Nilai Default:</strong> Jika sebuah fungsi harusnya mengembalikan objek tapi datanya tidak ditemukan, kembalikan <code data-path-to-node="19,2,0" data-index-in-node="104">null</code> daripada <code data-path-to-node="19,2,0" data-index-in-node="118">undefined</code> agar lebih jelas kalau datanya memang "tidak ada".</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="20" />
+                <h3 data-path-to-node="21">5. Cara Cek <code data-path-to-node="21" data-index-in-node="12">null</code> yang Benar</h3>
+                <p data-path-to-node="22">Sama seperti Boolean tadi, gunakan <strong data-path-to-node="22" data-index-in-node="35">Strict Equality (<code data-path-to-node="22" data-index-in-node="52">===</code>)</strong> agar tidak tertukar dengan <code data-path-to-node="22" data-index-in-node="84">undefined</code>.</p>
+                <div class="code-block ng-tns-c2107590554-247 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQswI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-247 ng-star-inserted"><span class="ng-tns-c2107590554-247">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-247 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-247">
+                <div class="animated-opacity ng-tns-c2107590554-247">
+                <pre class="ng-tns-c2107590554-247"><code class="code-container formatted ng-tns-c2107590554-247" data-test-id="code-content"><span class="hljs-keyword">let</span> user = <span class="hljs-literal">null</span>;
+
+                <span class="hljs-built_in">console</span>.log(user == <span class="hljs-literal">undefined</span>);  <span class="hljs-comment">// true (karena == menganggap mereka mirip)</span>
+                <span class="hljs-built_in">console</span>.log(user === <span class="hljs-literal">undefined</span>); <span class="hljs-comment">// false (karena tipe datanya beda)</span>
+                <span class="hljs-built_in">console</span>.log(user === <span class="hljs-literal">null</span>);      <span class="hljs-comment">// true (paling aman!)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="24" />
+                <h3 data-path-to-node="25">Ringkasan Buat Kamu, Bro:</h3>
+                <ul data-path-to-node="26">
+                <li>
+                <p data-path-to-node="26,0,0"><strong data-path-to-node="26,0,0" data-index-in-node="0"><code data-path-to-node="26,0,0" data-index-in-node="0">null</code></strong> = Kosong karena kita yang mau (sengaja).</p>
+                </li>
+                <li>
+                <p data-path-to-node="26,1,0">Gunakan untuk mengosongkan variabel atau menandakan data yang belum ada isinya.</p>
+                </li>
+                <li>
+                <p data-path-to-node="26,2,0">Hati-hati, <code data-path-to-node="26,2,0" data-index-in-node="11">typeof null</code> adalah <code data-path-to-node="26,2,0" data-index-in-node="30">"object"</code>.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

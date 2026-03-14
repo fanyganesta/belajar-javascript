@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke pembahasan <strong data-path-to-node="0" data-index-in-node="36">Function</strong> (Fungsi). Kalau variabel adalah "wadah" untuk menyimpan data, maka fungsi adalah <strong data-path-to-node="0" data-index-in-node="126">"Mesin"</strong>-nya.</p>
+                <p data-path-to-node="1">Fungsi adalah blok kode yang dirancang untuk melakukan tugas tertentu. Kamu cukup tulis kodingannya sekali, lalu bisa kamu panggil berkali-kali kapan pun dibutuhkan. Di proyek <strong data-path-to-node="1" data-index-in-node="176">Dashboard</strong>-mu, kamu pasti butuh fungsi untuk menghitung total belanja, memvalidasi input, atau memformat mata uang Rupiah.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Cara Membuat Fungsi (Function Declaration)</h3>
+                <p data-path-to-node="4">Ini adalah cara paling dasar. Kamu deklarasikan fungsinya, lalu kamu panggil namanya.</p>
+                <div class="code-block ng-tns-c2107590554-350 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ1QM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-350 ng-star-inserted"><span class="ng-tns-c2107590554-350">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-350 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-350">
+                <div class="animated-opacity ng-tns-c2107590554-350">
+                <pre class="ng-tns-c2107590554-350"><code class="code-container formatted ng-tns-c2107590554-350" data-test-id="code-content"><span class="hljs-comment">// 1. Membuat fungsi</span>
+                <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">sapaUser</span>(<span class="hljs-params">nama</span>) </span>{
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`Halo, <span class="hljs-subst">${nama}</span>! Selamat datang di Dashboard.`</span>);
+                }
+
+                <span class="hljs-comment">// 2. Memanggil fungsi</span>
+                sapaUser(<span class="hljs-string">"fanyganesta"</span>); 
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="6"><strong data-path-to-node="6" data-index-in-node="0">Analogi:</strong> Bayangkan fungsi adalah sebuah <strong data-path-to-node="6" data-index-in-node="40">Resep Masakan</strong>.</p>
+                <ul data-path-to-node="7">
+                <li>
+                <p data-path-to-node="7,0,0">Menulis fungsi = Menulis resep di buku (Belum ada masakan).</p>
+                </li>
+                <li>
+                <p data-path-to-node="7,1,0">Memanggil fungsi = Mulai masak di dapur sesuai resep (Kodingan dijalankan).</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="8" />
+                <h3 data-path-to-node="9">2. Parameter dan Argument</h3>
+                <p data-path-to-node="10">Dua istilah ini sering bikin bingung, tapi bedanya simpel:</p>
+                <ul data-path-to-node="11">
+                <li>
+                <p data-path-to-node="11,0,0"><strong data-path-to-node="11,0,0" data-index-in-node="0">Parameter:</strong> Variabel penampung saat fungsi <em data-path-to-node="11,0,0" data-index-in-node="42">dibuat</em> (Contoh: <code data-path-to-node="11,0,0" data-index-in-node="58">nama</code> di atas).</p>
+                </li>
+                <li>
+                <p data-path-to-node="11,1,0"><strong data-path-to-node="11,1,0" data-index-in-node="0">Argument:</strong> Nilai asli yang dimasukkan saat fungsi <em data-path-to-node="11,1,0" data-index-in-node="49">dipanggil</em> (Contoh: <code data-path-to-node="11,1,0" data-index-in-node="68">"fanyganesta"</code>).</p>
+                </li>
+                </ul>
+                <p data-path-to-node="12">Kamu bisa punya lebih dari satu parameter:</p>
+                <div class="code-block ng-tns-c2107590554-351 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ1gM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-351 ng-star-inserted"><span class="ng-tns-c2107590554-351">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-351 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-351">
+                <div class="animated-opacity ng-tns-c2107590554-351">
+                <pre class="ng-tns-c2107590554-351"><code class="code-container formatted ng-tns-c2107590554-351" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">hitungTotal</span>(<span class="hljs-params">harga, jumlah</span>) </span>{
+                    <span class="hljs-built_in">console</span>.log(harga * jumlah);
+                }
+
+                hitungTotal(<span class="hljs-number">50000</span>, <span class="hljs-number">3</span>); <span class="hljs-comment">// Output: 150000</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="14" />
+                <h3 data-path-to-node="15">3. Kata Kunci <code data-path-to-node="15" data-index-in-node="14">return</code> (Hasil Mesin)</h3>
+                <p data-path-to-node="16">Fungsi tidak harus selalu mencetak (<code data-path-to-node="16" data-index-in-node="36">console.log</code>) sesuatu. Biasanya, fungsi digunakan untuk mengolah data dan <strong data-path-to-node="16" data-index-in-node="109">mengembalikan</strong> hasilnya agar bisa dipakai di bagian kode lain.</p>
+                <div class="code-block ng-tns-c2107590554-352 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ1wM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-352 ng-star-inserted"><span class="ng-tns-c2107590554-352">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-352 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-352">
+                <div class="animated-opacity ng-tns-c2107590554-352">
+                <pre class="ng-tns-c2107590554-352"><code class="code-container formatted ng-tns-c2107590554-352" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">formatRupiah</span>(<span class="hljs-params">angka</span>) </span>{
+                    <span class="hljs-keyword">return</span> <span class="hljs-string">"Rp "</span> + angka.toLocaleString();
+                }
+
+                <span class="hljs-keyword">const</span> hargaFinal = formatRupiah(<span class="hljs-number">25000</span>);
+                <span class="hljs-built_in">console</span>.log(hargaFinal); <span class="hljs-comment">// Output: Rp 25,000</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="18"><strong data-path-to-node="18" data-index-in-node="0">Penting:</strong> Begitu baris <code data-path-to-node="18" data-index-in-node="22">return</code> dijalankan, fungsi akan <strong data-path-to-node="18" data-index-in-node="53">berhenti</strong> seketika. Kode apa pun di bawah <code data-path-to-node="18" data-index-in-node="94">return</code> tidak akan pernah dieksekusi.</p>
+                <hr data-path-to-node="19" />
+                <h3 data-path-to-node="20">4. Function Expression &amp; Arrow Function (Cara Modern)</h3>
+                <p data-path-to-node="21">Selain cara biasa, ada cara lain yang lebih modern dan sering dipakai di kodingan <strong data-path-to-node="21" data-index-in-node="82">Node.js</strong>:</p>
+                <h4 data-path-to-node="22">A. Function Expression</h4>
+                <p data-path-to-node="23">Menyimpan fungsi ke dalam variabel.</p>
+                <div class="code-block ng-tns-c2107590554-353 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ2AM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-353 ng-star-inserted"><span class="ng-tns-c2107590554-353">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-353 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-353">
+                <div class="animated-opacity ng-tns-c2107590554-353">
+                <pre class="ng-tns-c2107590554-353"><code class="code-container formatted ng-tns-c2107590554-353" data-test-id="code-content"><span class="hljs-keyword">const</span> bagi = <span class="hljs-function"><span class="hljs-keyword">function</span>(<span class="hljs-params">a, b</span>) </span>{
+                    <span class="hljs-keyword">return</span> a / b;
+                };
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <h4 data-path-to-node="25">B. Arrow Function (ES6)</h4>
+                <p data-path-to-node="26">Cara paling ringkas. Kamu bakal sering lihat ini di tutorial modern atau saat pakai library pihak ketiga.</p>
+                <div class="code-block ng-tns-c2107590554-354 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ2QM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-354 ng-star-inserted"><span class="ng-tns-c2107590554-354">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-354 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-354">
+                <div class="animated-opacity ng-tns-c2107590554-354">
+                <pre class="ng-tns-c2107590554-354"><code class="code-container formatted ng-tns-c2107590554-354" data-test-id="code-content"><span class="hljs-keyword">const</span> kali = <span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a * b;
+
+                <span class="hljs-built_in">console</span>.log(kali(<span class="hljs-number">5</span>, <span class="hljs-number">5</span>)); <span class="hljs-comment">// 25</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="28" />
+                <h3 data-path-to-node="29">5. Kenapa Fungsi Itu Penting Buat Kamu?</h3>
+                <p data-path-to-node="30">Sebagai developer yang sering pindah antar dua laptop, fungsi membantu kodemu jadi <strong data-path-to-node="30" data-index-in-node="83">DRY (Don't Repeat Yourself)</strong>.</p>
+                <p data-path-to-node="31">Daripada kamu menulis rumus hitung diskon di 10 halaman berbeda, mending kamu buat satu fungsi <code data-path-to-node="31" data-index-in-node="95">hitungDiskon()</code> di satu file, lalu kamu <em data-path-to-node="31" data-index-in-node="134">import</em> ke mana-mana. Kalau rumusnya mau diubah, kamu cuma perlu ubah di satu tempat saja.</p>
+                <hr data-path-to-node="32" />
+                <h3 data-path-to-node="33">Ringkasan Buat Kamu, Bro:</h3>
+                <ul data-path-to-node="34">
+                <li>
+                <p data-path-to-node="34,0,0"><strong data-path-to-node="34,0,0" data-index-in-node="0">Function</strong> = Mesin pemroses kode.</p>
+                </li>
+                <li>
+                <p data-path-to-node="34,1,0"><strong data-path-to-node="34,1,0" data-index-in-node="0">Parameter</strong> = Input, <strong data-path-to-node="34,1,0" data-index-in-node="19">Return</strong> = Output.</p>
+                </li>
+                <li>
+                <p data-path-to-node="34,2,0"><strong data-path-to-node="34,2,0" data-index-in-node="0">Arrow Function</strong> = Versi singkat dan modern.</p>
+                </li>
+                <li>
+                <p data-path-to-node="34,3,0"><strong data-path-to-node="34,3,0" data-index-in-node="0">Hoisting</strong> = Ingat, <em data-path-to-node="34,3,0" data-index-in-node="18">Function Declaration</em> bisa dipanggil sebelum dibuat, tapi <em data-path-to-node="34,3,0" data-index-in-node="75">Arrow Function</em> tidak bisa.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

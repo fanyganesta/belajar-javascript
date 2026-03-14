@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0"><strong data-path-to-node="0" data-index-in-node="39">BigInt</strong> adalah tipe data <em data-path-to-node="0" data-index-in-node="63">primitive</em> ketujuh yang diperkenalkan untuk menangani angka yang "nggak masuk akal" besarnya.</p>
+                <p data-path-to-node="1">Sebagai pengembang <strong data-path-to-node="1" data-index-in-node="19">Dashboard Transaksi</strong>, kamu mungkin akan jarang pakai ini untuk harga barang biasa, tapi kalau kamu nanti berurusan dengan ID transaksi yang sangat panjang (seperti <em data-path-to-node="1" data-index-in-node="182">hashing</em> atau sistem kriptografi), BigInt adalah solusinya.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Kenapa Butuh BigInt? (Masalah Angka Besar)</h3>
+                <p data-path-to-node="4">Tipe data <strong data-path-to-node="4" data-index-in-node="10">Number</strong> yang kita bahas tadi punya batas maksimal, yaitu <strong data-path-to-node="4" data-index-in-node="66"><span class="math-inline" data-math="2^{53} - 1" data-index-in-node="66">$2^{53} - 1$</span></strong> atau sekitar <strong data-path-to-node="4" data-index-in-node="90">9 quadriliun</strong> (<code data-path-to-node="4" data-index-in-node="104">Number.MAX_SAFE_INTEGER</code>).</p>
+                <p data-path-to-node="5">Kalau kamu menjumlahkan angka lebih dari itu menggunakan <code data-path-to-node="5" data-index-in-node="57">Number</code>, JavaScript bakal mulai "ngaco" perhitungannya karena keterbatasan memori.</p>
+                <div class="code-block ng-tns-c2107590554-293 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQhQM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-293 ng-star-inserted"><span class="ng-tns-c2107590554-293">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-293 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-293">
+                <div class="animated-opacity ng-tns-c2107590554-293">
+                <pre class="ng-tns-c2107590554-293"><code class="code-container formatted ng-tns-c2107590554-293" data-test-id="code-content"><span class="hljs-keyword">let</span> max = <span class="hljs-built_in">Number</span>.MAX_SAFE_INTEGER;
+                <span class="hljs-built_in">console</span>.log(max + <span class="hljs-number">1</span>); <span class="hljs-comment">// 9007199254740991</span>
+                <span class="hljs-built_in">console</span>.log(max + <span class="hljs-number">2</span>); <span class="hljs-comment">// 9007199254740992 (Masih bener)</span>
+                <span class="hljs-built_in">console</span>.log(max + <span class="hljs-number">3</span>); <span class="hljs-comment">// 9007199254740992 (Lho? Hasilnya sama? Ini tandanya nggak aman!)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Cara Membuat BigInt</h3>
+                <p data-path-to-node="9">Ada dua cara untuk membuat BigInt:</p>
+                <ol start="1" data-path-to-node="10">
+                <li>
+                <p data-path-to-node="10,0,0">Menambahkan huruf <strong data-path-to-node="10,0,0" data-index-in-node="18"><code data-path-to-node="10,0,0" data-index-in-node="18">n</code></strong> di akhir angka.</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,1,0">Menggunakan fungsi <strong data-path-to-node="10,1,0" data-index-in-node="19"><code data-path-to-node="10,1,0" data-index-in-node="19">BigInt()</code></strong>.</p>
+                </li>
+                </ol>
+                <div class="code-block ng-tns-c2107590554-294 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQhgM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-294 ng-star-inserted"><span class="ng-tns-c2107590554-294">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-294 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-294">
+                <div class="animated-opacity ng-tns-c2107590554-294">
+                <pre class="ng-tns-c2107590554-294"><code class="code-container formatted ng-tns-c2107590554-294" data-test-id="code-content"><span class="hljs-keyword">const</span> angkaRaksasa = <span class="hljs-number">9007199254740991n</span>;
+                <span class="hljs-keyword">const</span> dariFungsi = BigInt(<span class="hljs-string">"9007199254740991"</span>);
+
+                <span class="hljs-built_in">console</span>.log(angkaRaksasa + <span class="hljs-number">2n</span>); <span class="hljs-comment">// 9007199254740993n (Hasilnya akurat!)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="12" />
+                <h3 data-path-to-node="13">3. Aturan Penting "Si Eksklusif" BigInt</h3>
+                <p data-path-to-node="14">BigInt itu agak "sombong", Bro. Dia tidak mau bercampur dengan tipe data <code data-path-to-node="14" data-index-in-node="73">Number</code> biasa dalam satu operasi matematika.</p>
+                <ul data-path-to-node="15">
+                <li>
+                <p data-path-to-node="15,0,0"><strong data-path-to-node="15,0,0" data-index-in-node="0">Dilarang Campur:</strong> <code data-path-to-node="15,0,0" data-index-in-node="17">5n + 10</code> akan menghasilkan <strong data-path-to-node="15,0,0" data-index-in-node="43">Error</strong>. Kamu harus ubah salah satunya dulu: <code data-path-to-node="15,0,0" data-index-in-node="86">5n + BigInt(10)</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,0"><strong data-path-to-node="15,1,0" data-index-in-node="0">Pembagian (Division):</strong> Karena BigInt khusus untuk angka bulat, hasil pembagiannya akan selalu dibulatkan ke bawah (desimalnya dibuang).</p>
+                <div class="code-block ng-tns-c2107590554-295 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQhwM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-295 ng-star-inserted"><span class="ng-tns-c2107590554-295">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-295 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-295">
+                <div class="animated-opacity ng-tns-c2107590554-295">
+                <pre class="ng-tns-c2107590554-295"><code class="code-container formatted ng-tns-c2107590554-295" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">5n</span> / <span class="hljs-number">2n</span>); <span class="hljs-comment">// Hasilnya 2n (Bukan 2.5n)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                </ul>
+                <hr data-path-to-node="16" />
+                <h3 data-path-to-node="17">4. Kapan Kamu Pakai di Project-mu?</h3>
+                <p data-path-to-node="18">Kalau kamu membangun sistem blog atau dashboard standar, <code data-path-to-node="18" data-index-in-node="57">Number</code> biasa sudah lebih dari cukup. Tapi, BigInt jadi sangat penting kalau:</p>
+                <ol start="1" data-path-to-node="19">
+                <li>
+                <p data-path-to-node="19,0,0"><strong data-path-to-node="19,0,0" data-index-in-node="0">ID Database yang Sangat Besar:</strong> Misalnya kamu sinkronisasi data dari sistem database lama yang pakai tipe data <code data-path-to-node="19,0,0" data-index-in-node="110">BIGINT</code> di SQL.</p>
+                </li>
+                <li>
+                <p data-path-to-node="19,1,0"><strong data-path-to-node="19,1,0" data-index-in-node="0">Timestamp Mikrodetik:</strong> Untuk pencatatan waktu yang sangat-sangat presisi.</p>
+                </li>
+                <li>
+                <p data-path-to-node="19,2,0"><strong data-path-to-node="19,2,0" data-index-in-node="0">Kriptografi:</strong> Misalnya kamu buat fitur enkripsi/hashing sederhana untuk password di sisi klien.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="20" />
+                <h3 data-path-to-node="21">Ringkasan Akhir Primitive</h3>
+                <p data-path-to-node="22">Sekarang barulah <strong data-path-to-node="22" data-index-in-node="17">LENGKAP</strong>! Tujuh ksatria <em data-path-to-node="22" data-index-in-node="40">Primitive</em> JavaScript sudah kamu kuasai:</p>
+                <ol start="1" data-path-to-node="23">
+                <li>
+                <p data-path-to-node="23,0,0"><strong data-path-to-node="23,0,0" data-index-in-node="0">String</strong></p>
+                </li>
+                <li>
+                <p data-path-to-node="23,1,0"><strong data-path-to-node="23,1,0" data-index-in-node="0">Number</strong></p>
+                </li>
+                <li>
+                <p data-path-to-node="23,2,0"><strong data-path-to-node="23,2,0" data-index-in-node="0">Boolean</strong></p>
+                </li>
+                <li>
+                <p data-path-to-node="23,3,0"><strong data-path-to-node="23,3,0" data-index-in-node="0">Null</strong></p>
+                </li>
+                <li>
+                <p data-path-to-node="23,4,0"><strong data-path-to-node="23,4,0" data-index-in-node="0">Undefined</strong></p>
+                </li>
+                <li>
+                <p data-path-to-node="23,5,0"><strong data-path-to-node="23,5,0" data-index-in-node="0">Symbol</strong></p>
+                </li>
+                <li>
+                <p data-path-to-node="23,6,0"><strong data-path-to-node="23,6,0" data-index-in-node="0">BigInt</strong> (Si spesialis angka raksasa)</p>
+                </li>
+                </ol>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

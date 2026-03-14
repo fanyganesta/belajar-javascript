@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0"><strong data-path-to-node="0" data-index-in-node="11">Ternary Operator</strong> ini adalah "jalan pintas" favorit para programmer JavaScript. Kalau biasanya kita pakai <code data-path-to-node="0" data-index-in-node="116">if-else</code> butuh beberapa baris, dengan Ternary kita bisa sikat jadi <strong data-path-to-node="0" data-index-in-node="182">satu baris</strong> saja.</p>
+                <p data-path-to-node="1">Dalam kodingan <strong data-path-to-node="1" data-index-in-node="15">Dashboard</strong> atau <strong data-path-to-node="1" data-index-in-node="30">Blog</strong> kamu, ini bakal sering banget dipakai untuk urusan logika tampilan yang simpel.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Ternary Operator?</h3>
+                <p data-path-to-node="4">Disebut "Ternary" karena dia melibatkan <strong data-path-to-node="4" data-index-in-node="40">tiga bagian</strong>. Ini adalah satu-satunya operator di JS yang punya tiga operand.</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Strukturnya:</strong> <code data-path-to-node="5" data-index-in-node="13">Kondisi ? Nilai_Jika_Benar : Nilai_Jika_Salah;</code></p>
+                <p data-path-to-node="6"><strong data-path-to-node="6" data-index-in-node="0">Analogi:</strong> Ini seperti kamu lagi di persimpangan jalan. <em data-path-to-node="6" data-index-in-node="54">"Kalau lampu hijau, jalan. Kalau enggak, berhenti."</em></p>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Perbandingan: <code data-path-to-node="8" data-index-in-node="17">if-else</code> vs Ternary</h3>
+                <p data-path-to-node="9">Mari kita lihat bedanya saat kamu mau menentukan status pembayaran di dashboard:</p>
+                <p data-path-to-node="10"><strong data-path-to-node="10" data-index-in-node="0">Pakai <code data-path-to-node="10" data-index-in-node="6">if-else</code> biasa:</strong></p>
+                <div class="code-block ng-tns-c2107590554-576 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ4wU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-576 ng-star-inserted"><span class="ng-tns-c2107590554-576">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-576 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-576">
+                <div class="animated-opacity ng-tns-c2107590554-576">
+                <pre class="ng-tns-c2107590554-576"><code class="code-container formatted ng-tns-c2107590554-576" data-test-id="code-content"><span class="hljs-keyword">let</span> statusLunas = <span class="hljs-literal">true</span>;
+                <span class="hljs-keyword">let</span> pesan;
+
+                <span class="hljs-keyword">if</span> (statusLunas) {
+                    pesan = <span class="hljs-string">"Transaksi Berhasil"</span>;
+                } <span class="hljs-keyword">else</span> {
+                    pesan = <span class="hljs-string">"Menunggu Pembayaran"</span>;
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="12"><strong data-path-to-node="12" data-index-in-node="0">Pakai Ternary (Satu Baris!):</strong></p>
+                <div class="code-block ng-tns-c2107590554-577 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ5AU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-577 ng-star-inserted"><span class="ng-tns-c2107590554-577">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-577 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-577">
+                <div class="animated-opacity ng-tns-c2107590554-577">
+                <pre class="ng-tns-c2107590554-577"><code class="code-container formatted ng-tns-c2107590554-577" data-test-id="code-content"><span class="hljs-keyword">let</span> statusLunas = <span class="hljs-literal">true</span>;
+                <span class="hljs-keyword">let</span> pesan = statusLunas ? <span class="hljs-string">"Transaksi Berhasil"</span> : <span class="hljs-string">"Menunggu Pembayaran"</span>;
+
+                <span class="hljs-built_in">console</span>.log(pesan); <span class="hljs-comment">// Output: Transaksi Berhasil</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="14" />
+                <h3 data-path-to-node="15">3. Kenapa Ternary Sangat Berguna di Web Development?</h3>
+                <p data-path-to-node="16">Sebagai developer yang pakai <strong data-path-to-node="16" data-index-in-node="29">Bootstrap</strong> dan sering bikin UI, Ternary ini sakti banget buat naruh logika di dalam teks atau class CSS.</p>
+                <p data-path-to-node="17"><strong data-path-to-node="17" data-index-in-node="0">Contoh 1: Menentukan Class CSS secara Dinamis</strong></p>
+                <div class="code-block ng-tns-c2107590554-578 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ5QU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-578 ng-star-inserted"><span class="ng-tns-c2107590554-578">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-578 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-578">
+                <div class="animated-opacity ng-tns-c2107590554-578">
+                <pre class="ng-tns-c2107590554-578"><code class="code-container formatted ng-tns-c2107590554-578" data-test-id="code-content"><span class="hljs-keyword">let</span> stok = <span class="hljs-number">0</span>;
+                <span class="hljs-comment">// Kalau stok kosong, kasih warna merah (text-danger), kalau ada kasih warna hijau (text-success)</span>
+                <span class="hljs-keyword">let</span> warnaStok = (stok === <span class="hljs-number">0</span>) ? <span class="hljs-string">"text-danger"</span> : <span class="hljs-string">"text-success"</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="19"><strong data-path-to-node="19" data-index-in-node="0">Contoh 2: Greeting di Blog Personal</strong></p>
+                <div class="code-block ng-tns-c2107590554-579 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ5gU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-579 ng-star-inserted"><span class="ng-tns-c2107590554-579">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-579 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-579">
+                <div class="animated-opacity ng-tns-c2107590554-579">
+                <pre class="ng-tns-c2107590554-579"><code class="code-container formatted ng-tns-c2107590554-579" data-test-id="code-content"><span class="hljs-keyword">let</span> userLogin = <span class="hljs-string">"fanyganesta"</span>;
+                <span class="hljs-keyword">let</span> ucapan = userLogin ? <span class="hljs-string">`Selamat datang, <span class="hljs-subst">${userLogin}</span>`</span> : <span class="hljs-string">"Selamat datang, Tamu"</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="21" />
+                <h3 data-path-to-node="22">4. Ternary Bersarang (Nested Ternary)</h3>
+                <p data-path-to-node="23">Kamu bisa menaruh Ternary di dalam Ternary, tapi <strong data-path-to-node="23" data-index-in-node="49">hati-hati</strong>, jangan sampai bikin pusing bacanya. Kalau kondisinya sudah lebih dari dua, lebih baik balik ke <code data-path-to-node="23" data-index-in-node="155">if-else</code> atau <code data-path-to-node="23" data-index-in-node="168">switch</code>.</p>
+                <div class="code-block ng-tns-c2107590554-580 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ5wU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-580 ng-star-inserted"><span class="ng-tns-c2107590554-580">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-580 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-580">
+                <div class="animated-opacity ng-tns-c2107590554-580">
+                <pre class="ng-tns-c2107590554-580"><code class="code-container formatted ng-tns-c2107590554-580" data-test-id="code-content"><span class="hljs-keyword">let</span> nilai = <span class="hljs-number">85</span>;
+                <span class="hljs-keyword">let</span> grade = nilai &gt;= <span class="hljs-number">90</span> ? <span class="hljs-string">"A"</span> : (nilai &gt;= <span class="hljs-number">80</span> ? <span class="hljs-string">"B"</span> : <span class="hljs-string">"C"</span>);
+
+                <span class="hljs-built_in">console</span>.log(grade); <span class="hljs-comment">// Output: B</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="25" />
+                <h3 data-path-to-node="26">5. Aturan Penting: Kapan Harus Pakai Ternary?</h3>
+                <ol start="1" data-path-to-node="27">
+                <li>
+                <p data-path-to-node="27,0,0"><strong data-path-to-node="27,0,0" data-index-in-node="0">Gunakan saat:</strong> Kamu hanya butuh memilih antara dua nilai untuk dimasukkan ke variabel.</p>
+                </li>
+                <li>
+                <p data-path-to-node="27,1,0"><strong data-path-to-node="27,1,0" data-index-in-node="0">Jangan gunakan saat:</strong> Logikanya terlalu kompleks atau kamu butuh menjalankan banyak baris kode di dalam kondisinya. Ingat, tujuan utama Ternary adalah <strong data-path-to-node="27,1,0" data-index-in-node="150">keterbacaan</strong> (<em data-path-to-node="27,1,0" data-index-in-node="163">readability</em>).</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="28" />
+                <h3 data-path-to-node="29">Ringkasan Buat Kamu:</h3>
+                <ul data-path-to-node="30">
+                <li>
+                <p data-path-to-node="30,0,0"><strong data-path-to-node="30,0,0" data-index-in-node="0"><code data-path-to-node="30,0,0" data-index-in-node="0">?</code></strong> = Tanda tanya untuk "apakah kondisi ini benar?".</p>
+                </li>
+                <li>
+                <p data-path-to-node="30,1,0"><strong data-path-to-node="30,1,0" data-index-in-node="0"><code data-path-to-node="30,1,0" data-index-in-node="0">:</code></strong> = Titik dua untuk memisahkan hasil <code data-path-to-node="30,1,0" data-index-in-node="37">true</code> dan <code data-path-to-node="30,1,0" data-index-in-node="46">false</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="30,2,0">Sangat mantap buat bikin kode lebih bersih dan ringkas di dashboard-mu.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

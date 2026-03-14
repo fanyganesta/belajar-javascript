@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Sebenarnya kita tadi sudah sempat singgung sedikit pas bahas <em data-path-to-node="0" data-index-in-node="72">Implicit Conversion</em>, karena <strong data-path-to-node="0" data-index-in-node="100">Type Coercion</strong> itu adalah istilah keren untuk proses otomatis tersebut.</p>
+                <p data-path-to-node="1">Tapi sekarang kita bedah lebih dalam lagi ke "aturan rimba"-nya JavaScript. Di sini kita bakal lihat gimana JS mencoba menjadi "pintar" saat bertemu dua tipe data berbeda, yang kadang hasilnya malah bikin kita bengong.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Type Coercion?</h3>
+                <p data-path-to-node="4">Coercion adalah proses otomatis di mana JavaScript mengubah tipe data dari satu nilai ke tipe data lain (biasanya <em data-path-to-node="4" data-index-in-node="114">primitive</em>). Ini terjadi karena JavaScript adalah bahasa yang <strong data-path-to-node="4" data-index-in-node="175">Dynamic</strong> dan <strong data-path-to-node="4" data-index-in-node="187">Weakly Typed</strong>.</p>
+                <p data-path-to-node="5">Ada dua jenis Coercion:</p>
+                <ol start="1" data-path-to-node="6">
+                <li>
+                <p data-path-to-node="6,0,0"><strong data-path-to-node="6,0,0" data-index-in-node="0">String Coercion</strong> (Dipicu operator <code data-path-to-node="6,0,0" data-index-in-node="33">+</code> dan string).</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,1,0"><strong data-path-to-node="6,1,0" data-index-in-node="0">Number Coercion</strong> (Dipicu operator matematika selain <code data-path-to-node="6,1,0" data-index-in-node="51">+</code> atau perbandingan).</p>
+                </li>
+                <li>
+                <p data-path-to-node="6,2,0"><strong data-path-to-node="6,2,0" data-index-in-node="0">Boolean Coercion</strong> (Dipicu oleh konteks logika seperti <code data-path-to-node="6,2,0" data-index-in-node="53">if</code> atau <code data-path-to-node="6,2,0" data-index-in-node="61">while</code>).</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Aturan Main yang "Ajaib"</h3>
+                <p data-path-to-node="9">Mari kita lihat beberapa kasus yang sering bikin bingung tapi logis menurut JS:</p>
+                <h4 data-path-to-node="10">A. Coercion pada Operator <code data-path-to-node="10" data-index-in-node="26">+</code> (The Concatenator)</h4>
+                <p data-path-to-node="11">Jika ada <strong data-path-to-node="11" data-index-in-node="9">satu saja</strong> string, maka yang lain "dikalahkan" dan diubah jadi string.</p>
+                <div class="code-block ng-tns-c2107590554-449 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQuwQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-449 ng-star-inserted"><span class="ng-tns-c2107590554-449">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-449 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-449">
+                <div class="animated-opacity ng-tns-c2107590554-449">
+                <pre class="ng-tns-c2107590554-449"><code class="code-container formatted ng-tns-c2107590554-449" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">1</span> + <span class="hljs-number">2</span> + <span class="hljs-string">"3"</span>);   <span class="hljs-comment">// "33" (1+2 dikerjakan dulu jadi 3, baru gabung sama "3")</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"1"</span> + <span class="hljs-number">2</span> + <span class="hljs-number">3</span>);   <span class="hljs-comment">// "123" (Sejak awal sudah ketemu string, sisanya jadi string)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <h4 data-path-to-node="13">B. Coercion pada Operator Matematika Lain (<code data-path-to-node="13" data-index-in-node="43">-</code>, <code data-path-to-node="13" data-index-in-node="46">*</code>, <code data-path-to-node="13" data-index-in-node="49">/</code>)</h4>
+                <p data-path-to-node="14">Mereka selalu memaksa nilai menjadi <strong data-path-to-node="14" data-index-in-node="36">Number</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-450 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQvAQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-450 ng-star-inserted"><span class="ng-tns-c2107590554-450">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-450 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-450">
+                <div class="animated-opacity ng-tns-c2107590554-450">
+                <pre class="ng-tns-c2107590554-450"><code class="code-container formatted ng-tns-c2107590554-450" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-string">"10"</span> - <span class="hljs-string">"2"</span>);    <span class="hljs-comment">// 8</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"10"</span> * <span class="hljs-number">2</span>);      <span class="hljs-comment">// 20</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-literal">true</span> + <span class="hljs-literal">true</span>);   <span class="hljs-comment">// 2 (Karena true di-coerce jadi 1)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="16" />
+                <h3 data-path-to-node="17">3. Equality Coercion (Bahaya <code data-path-to-node="17" data-index-in-node="29">==</code>)</h3>
+                <p data-path-to-node="18">Ini alasan kenapa semua mentor JS bilang: <strong data-path-to-node="18" data-index-in-node="42">"Jangan pakai <code data-path-to-node="18" data-index-in-node="56">==</code>, pakailah <code data-path-to-node="18" data-index-in-node="69">===</code>!"</strong>. Saat pakai <code data-path-to-node="18" data-index-in-node="87">==</code> (Loose Equality), JS melakukan coercion gila-gilaan sebelum membandingkan.</p>
+                <div class="code-block ng-tns-c2107590554-451 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQvQQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-451 ng-star-inserted"><span class="ng-tns-c2107590554-451">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-451 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-451">
+                <div class="animated-opacity ng-tns-c2107590554-451">
+                <pre class="ng-tns-c2107590554-451"><code class="code-container formatted ng-tns-c2107590554-451" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">1</span> == <span class="hljs-literal">true</span>);   <span class="hljs-comment">// true  (true diubah jadi 1)</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-number">0</span> == <span class="hljs-literal">false</span>);  <span class="hljs-comment">// true  (false diubah jadi 0)</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">""</span> == <span class="hljs-number">0</span>);     <span class="hljs-comment">// true  (string kosong diubah jadi 0)</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-literal">null</span> == <span class="hljs-literal">undefined</span>); <span class="hljs-comment">// true (Kasus khusus di JS)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="20"><strong data-path-to-node="20" data-index-in-node="0">Bayangkan di Dashboard-mu:</strong> Kalau kamu cek <code data-path-to-node="20" data-index-in-node="42">if (inputDiskon == 0)</code> dan user masukin string kosong <code data-path-to-node="20" data-index-in-node="95">""</code>, hasilnya bakal dianggap <strong data-path-to-node="20" data-index-in-node="123">benar</strong>. Padahal mungkin maksudmu user belum isi sama sekali. Itulah gunanya <code data-path-to-node="20" data-index-in-node="198">===</code> (Strict Equality) yang mematikan fitur Coercion ini.</p>
+                <hr data-path-to-node="21" />
+                <h3 data-path-to-node="22">4. Booleans dalam Coercion (Logic Context)</h3>
+                <p data-path-to-node="23">Ini yang kita bahas di Truthy/Falsy tadi. Saat sebuah nilai ditaruh di tempat yang butuh Boolean (seperti <code data-path-to-node="23" data-index-in-node="106">if</code>, <code data-path-to-node="23" data-index-in-node="110">while</code>, atau operator <code data-path-to-node="23" data-index-in-node="131">!</code>), JS akan melakukan <strong data-path-to-node="23" data-index-in-node="153">Boolean Coercion</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-452 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQvgQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-452 ng-star-inserted"><span class="ng-tns-c2107590554-452">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-452 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-452">
+                <div class="animated-opacity ng-tns-c2107590554-452">
+                <pre class="ng-tns-c2107590554-452"><code class="code-container formatted ng-tns-c2107590554-452" data-test-id="code-content"><span class="hljs-keyword">const</span> totalItem = <span class="hljs-number">0</span>;
+
+                <span class="hljs-keyword">if</span> (!totalItem) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Keranjang belanja kosong!"</span>);
+                }
+                <span class="hljs-comment">// 0 di-coerce jadi false, lalu dibalik (!) jadi true.</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="25" />
+                <h3 data-path-to-node="26">5. Kasus Unik: <code data-path-to-node="26" data-index-in-node="15">null</code> dan <code data-path-to-node="26" data-index-in-node="24">undefined</code></h3>
+                <ul data-path-to-node="27">
+                <li>
+                <p data-path-to-node="27,0,0"><strong data-path-to-node="27,0,0" data-index-in-node="0"><code data-path-to-node="27,0,0" data-index-in-node="0">null</code></strong> saat di-coerce ke <strong data-path-to-node="27,0,0" data-index-in-node="23">Number</strong> jadi <code data-path-to-node="27,0,0" data-index-in-node="35">0</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="27,1,0"><strong data-path-to-node="27,1,0" data-index-in-node="0"><code data-path-to-node="27,1,0" data-index-in-node="0">undefined</code></strong> saat di-coerce ke <strong data-path-to-node="27,1,0" data-index-in-node="28">Number</strong> jadi <code data-path-to-node="27,1,0" data-index-in-node="40">NaN</code>.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-453 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQvwQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-453 ng-star-inserted"><span class="ng-tns-c2107590554-453">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-453 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-453">
+                <div class="animated-opacity ng-tns-c2107590554-453">
+                <pre class="ng-tns-c2107590554-453"><code class="code-container formatted ng-tns-c2107590554-453" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">5</span> + <span class="hljs-literal">null</span>);      <span class="hljs-comment">// 5</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-number">5</span> + <span class="hljs-literal">undefined</span>); <span class="hljs-comment">// NaN</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="29" />
+                <h3 data-path-to-node="30">Tips Pro buat Kamu:</h3>
+                <p data-path-to-node="31">Agar terhindar dari <em data-path-to-node="31" data-index-in-node="20">bug</em> akibat Coercion:</p>
+                <ol start="1" data-path-to-node="32">
+                <li>
+                <p data-path-to-node="32,0,0"><strong data-path-to-node="32,0,0" data-index-in-node="0">Pilih <code data-path-to-node="32,0,0" data-index-in-node="6">===</code> daripada <code data-path-to-node="32,0,0" data-index-in-node="19">==</code></strong>. Ini wajib!</p>
+                </li>
+                <li>
+                <p data-path-to-node="32,1,0"><strong data-path-to-node="32,1,0" data-index-in-node="0">Explicit lebih baik daripada Implicit</strong>. Daripada nunggu JS yang convert, lebih baik kamu tulis <code data-path-to-node="32,1,0" data-index-in-node="94">Number(data)</code> secara sadar.</p>
+                </li>
+                <li>
+                <p data-path-to-node="32,2,0"><strong data-path-to-node="32,2,0" data-index-in-node="0">Hati-hati dengan tanda <code data-path-to-node="32,2,0" data-index-in-node="23">+</code></strong>. Pastikan kamu tahu apakah kamu sedang menjumlahkan angka atau menggabungkan teks.</p>
+                </li>
+                </ol>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

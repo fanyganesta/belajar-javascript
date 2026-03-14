@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke <strong data-path-to-node="0" data-index-in-node="25">Logical Operators</strong> (Operator Logika). Kalau <em data-path-to-node="0" data-index-in-node="68">Comparison</em> tadi buat membandingkan dua hal, <em data-path-to-node="0" data-index-in-node="112">Logical Operators</em> ini gunanya buat <strong data-path-to-node="0" data-index-in-node="147">menggabungkan</strong> beberapa perbandingan tadi jadi satu keputusan yang lebih kompleks.</p>
+                <p data-path-to-node="1">Di <strong data-path-to-node="1" data-index-in-node="3">Dashboard Transaksi</strong> kamu, ini bakal kepakai banget. Contohnya: <em data-path-to-node="1" data-index-in-node="66">"Tampilkan tombol hapus HANYA JIKA user adalah admin DAN transaksi belum lunas."</em></p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Operator <code data-path-to-node="3" data-index-in-node="12">&amp;&amp;</code> (AND / DAN)</h3>
+                <p data-path-to-node="4">Operator ini sangat pemilih, Bro. Dia hanya akan menghasilkan <code data-path-to-node="4" data-index-in-node="62">true</code> jika <strong data-path-to-node="4" data-index-in-node="72">SEMUA</strong> kondisi di kiri dan kanannya bernilai benar. Kalau ada satu saja yang salah, hasilnya langsung <code data-path-to-node="4" data-index-in-node="173">false</code>.</p>
+                <div class="code-block ng-tns-c2107590554-526 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQnwU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-526 ng-star-inserted"><span class="ng-tns-c2107590554-526">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-526 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-526">
+                <div class="animated-opacity ng-tns-c2107590554-526">
+                <pre class="ng-tns-c2107590554-526"><code class="code-container formatted ng-tns-c2107590554-526" data-test-id="code-content"><span class="hljs-keyword">const</span> isAdmin = <span class="hljs-literal">true</span>;
+                <span class="hljs-keyword">const</span> sudahLogin = <span class="hljs-literal">true</span>;
+
+                <span class="hljs-keyword">if</span> (isAdmin &amp;&amp; sudahLogin) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Selamat datang, Bos! Silakan akses dashboard."</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="6" />
+                <h3 data-path-to-node="7">2. Operator <code data-path-to-node="7" data-index-in-node="12">||</code> (OR / ATAU)</h3>
+                <p data-path-to-node="8">Operator ini lebih santai. Dia akan menghasilkan <code data-path-to-node="8" data-index-in-node="49">true</code> jika <strong data-path-to-node="8" data-index-in-node="59">SALAH SATU</strong> saja dari kondisinya bernilai benar. Dia hanya akan jadi <code data-path-to-node="8" data-index-in-node="127">false</code> kalau semuanya salah.</p>
+                <div class="code-block ng-tns-c2107590554-527 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQoAU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-527 ng-star-inserted"><span class="ng-tns-c2107590554-527">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-527 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-527">
+                <div class="animated-opacity ng-tns-c2107590554-527">
+                <pre class="ng-tns-c2107590554-527"><code class="code-container formatted ng-tns-c2107590554-527" data-test-id="code-content"><span class="hljs-keyword">const</span> pakaiVoucher = <span class="hljs-literal">false</span>;
+                <span class="hljs-keyword">const</span> adaDiskonMember = <span class="hljs-literal">true</span>;
+
+                <span class="hljs-keyword">if</span> (pakaiVoucher || adaDiskonMember) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Potongan harga berhasil diterapkan!"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="10" />
+                <h3 data-path-to-node="11">3. Operator <code data-path-to-node="11" data-index-in-node="12">!</code> (NOT / TIDAK)</h3>
+                <p data-path-to-node="12">Operator ini gunanya buat "membalikkan" keadaan. Yang tadinya <code data-path-to-node="12" data-index-in-node="62">true</code> jadi <code data-path-to-node="12" data-index-in-node="72">false</code>, dan sebaliknya. Ini sering dipakai buat ngecek kondisi negatif.</p>
+                <div class="code-block ng-tns-c2107590554-528 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQoQU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-528 ng-star-inserted"><span class="ng-tns-c2107590554-528">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-528 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-528">
+                <div class="animated-opacity ng-tns-c2107590554-528">
+                <pre class="ng-tns-c2107590554-528"><code class="code-container formatted ng-tns-c2107590554-528" data-test-id="code-content"><span class="hljs-keyword">let</span> sedangLoading = <span class="hljs-literal">true</span>;
+
+                <span class="hljs-keyword">if</span> (!sedangLoading) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Data sudah siap ditampilkan!"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="14" />
+                <h3 data-path-to-node="15">4. Teknik "Short-Circuit Evaluation" (Trik Pro)</h3>
+                <p data-path-to-node="16">JavaScript punya cara kerja yang cerdas dalam membaca operator logika. Dia bakal berhenti membaca kalau hasilnya sudah pasti.</p>
+                <ul data-path-to-node="17">
+                <li>
+                <p data-path-to-node="17,0,0"><strong data-path-to-node="17,0,0" data-index-in-node="0">Pada <code data-path-to-node="17,0,0" data-index-in-node="5">&amp;&amp;</code></strong>: Kalau sisi kiri sudah <code data-path-to-node="17,0,0" data-index-in-node="31">false</code>, dia nggak bakal cek sisi kanan (karena hasilnya pasti bakal <code data-path-to-node="17,0,0" data-index-in-node="98">false</code>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="17,1,0"><strong data-path-to-node="17,1,0" data-index-in-node="0">Pada <code data-path-to-node="17,1,0" data-index-in-node="5">||</code></strong>: Kalau sisi kiri sudah <code data-path-to-node="17,1,0" data-index-in-node="31">true</code>, dia nggak bakal cek sisi kanan (karena hasilnya pasti bakal <code data-path-to-node="17,1,0" data-index-in-node="97">true</code>).</p>
+                </li>
+                </ul>
+                <p data-path-to-node="18"><strong data-path-to-node="18" data-index-in-node="0">Contoh di kodingan asli:</strong></p>
+                <div class="code-block ng-tns-c2107590554-529 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQogU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-529 ng-star-inserted"><span class="ng-tns-c2107590554-529">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-529 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-529">
+                <div class="animated-opacity ng-tns-c2107590554-529">
+                <pre class="ng-tns-c2107590554-529"><code class="code-container formatted ng-tns-c2107590554-529" data-test-id="code-content"><span class="hljs-comment">// Ngasih nama default kalau data dari database kosong</span>
+                <span class="hljs-keyword">let</span> namaDariDB = <span class="hljs-literal">null</span>;
+                <span class="hljs-keyword">let</span> namaTampilan = namaDariDB || <span class="hljs-string">"Tamu"</span>; 
+
+                <span class="hljs-built_in">console</span>.log(namaTampilan); <span class="hljs-comment">// Output: "Tamu"</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="20" />
+                <h3 data-path-to-node="21">5. Gabungan Logika</h3>
+                <p data-path-to-node="22">Kamu bisa menggabungkan banyak operator sekaligus. Gunakan <strong data-path-to-node="22" data-index-in-node="59">kurung <code data-path-to-node="22" data-index-in-node="66">()</code></strong> supaya urutan bacanya nggak ngaco (mirip matematika).</p>
+                <div class="code-block ng-tns-c2107590554-530 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQowU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-530 ng-star-inserted"><span class="ng-tns-c2107590554-530">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-530 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-530">
+                <div class="animated-opacity ng-tns-c2107590554-530">
+                <pre class="ng-tns-c2107590554-530"><code class="code-container formatted ng-tns-c2107590554-530" data-test-id="code-content"><span class="hljs-keyword">const</span> stok = <span class="hljs-number">10</span>;
+                <span class="hljs-keyword">const</span> harga = <span class="hljs-number">50000</span>;
+                <span class="hljs-keyword">const</span> kartuKredit = <span class="hljs-literal">true</span>;
+
+                <span class="hljs-comment">// Syarat: Stok ada DAN (Harga murah ATAU punya Kartu Kredit)</span>
+                <span class="hljs-keyword">if</span> (stok &gt; <span class="hljs-number">0</span> &amp;&amp; (harga &lt; <span class="hljs-number">100000</span> || kartuKredit)) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Barang bisa dibeli!"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="24" />
+                <h3 data-path-to-node="25">Kenapa Ini Penting buat Project Kamu?</h3>
+                <p data-path-to-node="26">Saat kamu nanti sinkronisasi data antar laptop pakai GitHub, logika ini bakal bantu kamu bikin sistem validasi yang kuat di dashboard:</p>
+                <ol start="1" data-path-to-node="27">
+                <li>
+                <p data-path-to-node="27,0,0"><strong data-path-to-node="27,0,0" data-index-in-node="0">Validasi Form:</strong> Cek apakah <code data-path-to-node="27,0,0" data-index-in-node="26">inputEmail</code> ada isinya DAN <code data-path-to-node="27,0,0" data-index-in-node="52">inputPassword</code> panjangnya &gt; 8.</p>
+                </li>
+                <li>
+                <p data-path-to-node="27,1,0"><strong data-path-to-node="27,1,0" data-index-in-node="0">Akses Fitur:</strong> Cek apakah <code data-path-to-node="27,1,0" data-index-in-node="24">userRole === 'admin'</code> OR <code data-path-to-node="27,1,0" data-index-in-node="48">userOwnsPost === true</code>.</p>
+                </li>
+                </ol>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

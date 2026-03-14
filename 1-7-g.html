@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Ini dia <strong data-path-to-node="0" data-index-in-node="19">Optional Chaining (<code data-path-to-node="0" data-index-in-node="38">?.</code>)</strong>. Kalau <code data-path-to-node="0" data-index-in-node="49">??</code> tadi adalah penyelamat untuk nilai default, maka <code data-path-to-node="0" data-index-in-node="101">?.</code> adalah penyelamat agar kodemu tidak <strong data-path-to-node="0" data-index-in-node="140">crash</strong> (mati total) saat mencoba mengakses properti dari objek yang ternyata tidak ada.</p>
+                <p data-path-to-node="1">Di proyek <strong data-path-to-node="1" data-index-in-node="10">Dashboard</strong> kamu, ini bakal sering banget dipakai saat kamu narik data dari API atau Database PHP yang strukturnya dalam (berlapis-lapis).</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Kenapa Kita Butuh Optional Chaining?</h3>
+                <p data-path-to-node="4">Bayangkan kamu punya data transaksi yang berisi informasi customer. Masalahnya, tidak semua transaksi punya data alamat.</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Cara Lama (Bikin Pegel):</strong> Kalau kamu langsung akses <code data-path-to-node="5" data-index-in-node="51">transaksi.customer.alamat.kota</code>, dan ternyata <code data-path-to-node="5" data-index-in-node="96">alamat</code>-nya <code data-path-to-node="5" data-index-in-node="107">null</code>, JavaScript bakal marah dan keluar error: <em data-path-to-node="5" data-index-in-node="154">&ldquo;Uncaught TypeError: Cannot read properties of null&rdquo;</em>.</p>
+                <p data-path-to-node="6">Dulu, kita harus ngecek satu-satu:</p>
+                <div class="code-block ng-tns-c2107590554-618 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQoAY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-618 ng-star-inserted"><span class="ng-tns-c2107590554-618">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-618 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-618">
+                <div class="animated-opacity ng-tns-c2107590554-618">
+                <pre class="ng-tns-c2107590554-618"><code class="code-container formatted ng-tns-c2107590554-618" data-test-id="code-content"><span class="hljs-keyword">let</span> kota;
+                <span class="hljs-keyword">if</span> (transaksi &amp;&amp; transaksi.customer &amp;&amp; transaksi.customer.alamat) {
+                    kota = transaksi.customer.alamat.kota;
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="8" />
+                <h3 data-path-to-node="9">2. Cara Modern Pakai <code data-path-to-node="9" data-index-in-node="21">?.</code></h3>
+                <p data-path-to-node="10">Dengan Optional Chaining, kamu tinggal kasih tanda tanya sebelum titik. Jika bagian di depan tanda tanya itu <code data-path-to-node="10" data-index-in-node="109">null</code> atau <code data-path-to-node="10" data-index-in-node="119">undefined</code>, JavaScript bakal langsung berhenti dan mengembalikan <code data-path-to-node="10" data-index-in-node="183">undefined</code> <strong data-path-to-node="10" data-index-in-node="193">tanpa bikin error</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-619 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQoQY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-619 ng-star-inserted"><span class="ng-tns-c2107590554-619">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-619 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-619">
+                <div class="animated-opacity ng-tns-c2107590554-619">
+                <pre class="ng-tns-c2107590554-619"><code class="code-container formatted ng-tns-c2107590554-619" data-test-id="code-content"><span class="hljs-comment">// Kalau alamat gak ada, dia gak error, cuma balikin undefined</span>
+                <span class="hljs-keyword">let</span> kota = transaksi?.customer?.alamat?.kota;
+
+                <span class="hljs-built_in">console</span>.log(kota); 
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="12" />
+                <h3 data-path-to-node="13">3. Kekuatan Super: Digabung dengan Nullish Coalescing (<code data-path-to-node="13" data-index-in-node="55">??</code>)</h3>
+                <p data-path-to-node="14">Ini adalah kombo maut yang sering dipakai developer pro. Kamu pakai <code data-path-to-node="14" data-index-in-node="68">?.</code> untuk ambil datanya dengan aman, lalu pakai <code data-path-to-node="14" data-index-in-node="115">??</code> untuk kasih nilai default kalau datanya emang nggak ada.</p>
+                <div class="code-block ng-tns-c2107590554-620 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQogY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-620 ng-star-inserted"><span class="ng-tns-c2107590554-620">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-620 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-620">
+                <div class="animated-opacity ng-tns-c2107590554-620">
+                <pre class="ng-tns-c2107590554-620"><code class="code-container formatted ng-tns-c2107590554-620" data-test-id="code-content"><span class="hljs-keyword">let</span> kotaTujuan = transaksi?.customer?.alamat?.kota ?? <span class="hljs-string">"Kota tidak diketahui"</span>;
+
+                <span class="hljs-built_in">console</span>.log(kotaTujuan); 
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="16"><em data-path-to-node="16" data-index-in-node="0">Logic-nya:</em> "Coba ambil kotanya, kalau di tengah jalan ada yang kosong, ya udah kasih aja tulisan 'Kota tidak diketahui'."</p>
+                <hr data-path-to-node="17" />
+                <h3 data-path-to-node="18">4. Bisa Dipakai di Mana Saja?</h3>
+                <p data-path-to-node="19">Optional Chaining nggak cuma buat properti objek biasa, Bro:</p>
+                <ul data-path-to-node="20">
+                <li>
+                <p data-path-to-node="20,0,0"><strong data-path-to-node="20,0,0" data-index-in-node="0">Memanggil Method:</strong></p>
+                <div class="code-block ng-tns-c2107590554-621 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQowY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-621 ng-star-inserted"><span class="ng-tns-c2107590554-621">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-621 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-621">
+                <div class="animated-opacity ng-tns-c2107590554-621">
+                <pre class="ng-tns-c2107590554-621"><code class="code-container formatted ng-tns-c2107590554-621" data-test-id="code-content"><span class="hljs-comment">// Hanya jalankan cetakStruk() kalau fungsinya memang ada</span>
+                transaksi.cetakStruk?.();
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="20,1,0"><strong data-path-to-node="20,1,0" data-index-in-node="0">Mengakses Array:</strong></p>
+                <div class="code-block ng-tns-c2107590554-622 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQpAY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-622 ng-star-inserted"><span class="ng-tns-c2107590554-622">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-622 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-622">
+                <div class="animated-opacity ng-tns-c2107590554-622">
+                <pre class="ng-tns-c2107590554-622"><code class="code-container formatted ng-tns-c2107590554-622" data-test-id="code-content"><span class="hljs-comment">// Ambil item pertama kalau array-nya ada</span>
+                <span class="hljs-keyword">let</span> itemPertama = daftarProduk?.[<span class="hljs-number">0</span>];
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                </ul>
+                <hr data-path-to-node="21" />
+                <h3 data-path-to-node="22">5. Aturan Penting: Jangan Dipakai Sembarangan!</h3>
+                <ol start="1" data-path-to-node="23">
+                <li>
+                <p data-path-to-node="23,0,0"><strong data-path-to-node="23,0,0" data-index-in-node="0">Hanya untuk yang "Opsional":</strong> Jangan pakai <code data-path-to-node="23,0,0" data-index-in-node="42">?.</code> di tempat yang datanya <strong data-path-to-node="23,0,0" data-index-in-node="68">wajib</strong> ada. Kalau data itu harus ada tapi malah kosong, kamu butuh error itu buat tahu kalau ada yang salah di database-mu.</p>
+                </li>
+                <li>
+                <p data-path-to-node="23,1,0"><strong data-path-to-node="23,1,0" data-index-in-node="0">Hanya untuk Membaca:</strong> Kamu nggak bisa pakai ini buat ngisi data (<em data-path-to-node="23,1,0" data-index-in-node="64">assignment</em>).</p>
+                <ul data-path-to-node="23,1,1">
+                <li>
+                <p data-path-to-node="23,1,1,0,0"><code data-path-to-node="23,1,1,0,0" data-index-in-node="0">transaksi?.customer = "Fany";</code> // <strong data-path-to-node="23,1,1,0,0" data-index-in-node="33">Error!</strong></p>
+                </li>
+                </ul>
+                </li>
+                </ol>
+                <hr data-path-to-node="24" />
+                <h3 data-path-to-node="25">Ringkasan Buat Kamu:</h3>
+                <ul data-path-to-node="26">
+                <li>
+                <p data-path-to-node="26,0,0"><strong data-path-to-node="26,0,0" data-index-in-node="0"><code data-path-to-node="26,0,0" data-index-in-node="0">?.</code></strong> = "Eh, kalau bagian ini ada, lanjut cek ke dalam ya. Kalau nggak ada, ya udah <code data-path-to-node="26,0,0" data-index-in-node="81">undefined</code> aja, jangan marah (error)."</p>
+                </li>
+                <li>
+                <p data-path-to-node="26,1,0">Bikin kode dashboard-mu jauh lebih bersih dan anti-crash.</p>
+                </li>
+                <li>
+                <p data-path-to-node="26,2,0">Paling mantap kalau diduetkan dengan <strong data-path-to-node="26,2,0" data-index-in-node="37"><code data-path-to-node="26,2,0" data-index-in-node="37">??</code></strong>.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

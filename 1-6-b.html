@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kalau tadi <strong data-path-to-node="0" data-index-in-node="22">Implicit</strong> itu JavaScript yang "sok tahu", sekarang <strong data-path-to-node="0" data-index-in-node="72">Explicit Conversion</strong> (sering disebut <em data-path-to-node="0" data-index-in-node="108">Type Casting</em>) adalah saat kita sebagai bosnya yang pegang kendali.</p>
+                <p data-path-to-node="1">Kita secara sadar memerintahkan JavaScript: <em data-path-to-node="1" data-index-in-node="44">"Eh, ubah data ini jadi Angka sekarang!"</em> atau <em data-path-to-node="1" data-index-in-node="90">"Jadikan ini String!"</em>. Di proyek <strong data-path-to-node="1" data-index-in-node="123">Dashboard Transaksi</strong> kamu, ini adalah teknik wajib supaya perhitungan harga dan diskon nggak ngaco gara-gara ketukar sama teks.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Mengubah ke String (<code data-path-to-node="3" data-index-in-node="23">String()</code> atau <code data-path-to-node="3" data-index-in-node="37">.toString()</code>)</h3>
+                <p data-path-to-node="4">Ada dua cara utama buat bikin data jadi teks. Ini berguna banget kalau kamu mau menggabungkan angka ke dalam pesan notifikasi di blog kamu.</p>
+                <ul data-path-to-node="5">
+                <li>
+                <p data-path-to-node="5,0,0"><strong data-path-to-node="5,0,0" data-index-in-node="0"><code data-path-to-node="5,0,0" data-index-in-node="0">String(value)</code></strong>: Fungsi global yang bisa mengubah apa saja jadi string.</p>
+                </li>
+                <li>
+                <p data-path-to-node="5,1,0"><strong data-path-to-node="5,1,0" data-index-in-node="0"><code data-path-to-node="5,1,0" data-index-in-node="0">value.toString()</code></strong>: Method yang menempel pada hampir semua data (kecuali <code data-path-to-node="5,1,0" data-index-in-node="71">null</code> dan <code data-path-to-node="5,1,0" data-index-in-node="80">undefined</code>).</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-406 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQiQQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-406 ng-star-inserted"><span class="ng-tns-c2107590554-406">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-406 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-406">
+                <div class="animated-opacity ng-tns-c2107590554-406">
+                <pre class="ng-tns-c2107590554-406"><code class="code-container formatted ng-tns-c2107590554-406" data-test-id="code-content"><span class="hljs-keyword">let</span> harga = <span class="hljs-number">25000</span>;
+                <span class="hljs-keyword">let</span> hargaStr = <span class="hljs-built_in">String</span>(harga); <span class="hljs-comment">// "25000"</span>
+
+                <span class="hljs-keyword">let</span> status = <span class="hljs-literal">true</span>;
+                <span class="hljs-built_in">console</span>.log(status.toString()); <span class="hljs-comment">// "true"</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Mengubah ke Number (<code data-path-to-node="8" data-index-in-node="23">Number()</code>, <code data-path-to-node="8" data-index-in-node="33">parseInt()</code>, <code data-path-to-node="8" data-index-in-node="45">parseFloat()</code>)</h3>
+                <p data-path-to-node="9">Ini yang paling sering kamu pakai nanti saat mengambil data dari <em data-path-to-node="9" data-index-in-node="65">input form</em> HTML atau <em data-path-to-node="9" data-index-in-node="86">API</em> yang formatnya masih string.</p>
+                <ul data-path-to-node="10">
+                <li>
+                <p data-path-to-node="10,0,0"><strong data-path-to-node="10,0,0" data-index-in-node="0"><code data-path-to-node="10,0,0" data-index-in-node="0">Number(str)</code></strong>: Cara paling bersih. Kalau string-nya ada hurufnya sedikit saja (misal <code data-path-to-node="10,0,0" data-index-in-node="83">"100rb"</code>), dia bakal menyerah dan kasih <strong data-path-to-node="10,0,0" data-index-in-node="122">NaN</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,1,0"><strong data-path-to-node="10,1,0" data-index-in-node="0"><code data-path-to-node="10,1,0" data-index-in-node="0">parseInt(str)</code></strong>: Lebih "pintar". Dia bakal ambil angka di depan dan membuang teks di belakangnya. Cocok buat ambil angka dari data seperti <code data-path-to-node="10,1,0" data-index-in-node="137">"10px"</code> atau <code data-path-to-node="10,1,0" data-index-in-node="149">"100 kg"</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,2,0"><strong data-path-to-node="10,2,0" data-index-in-node="0"><code data-path-to-node="10,2,0" data-index-in-node="0">parseFloat(str)</code></strong>: Sama seperti <code data-path-to-node="10,2,0" data-index-in-node="30">parseInt</code>, tapi dia menjaga angka desimalnya.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-407 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQigQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-407 ng-star-inserted"><span class="ng-tns-c2107590554-407">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-407 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-407">
+                <div class="animated-opacity ng-tns-c2107590554-407">
+                <pre class="ng-tns-c2107590554-407"><code class="code-container formatted ng-tns-c2107590554-407" data-test-id="code-content"><span class="hljs-keyword">let</span> inputUser = <span class="hljs-string">"1500.50"</span>;
+
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-built_in">Number</span>(inputUser));     <span class="hljs-comment">// 1500.5</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-built_in">parseInt</span>(<span class="hljs-string">"100px"</span>));     <span class="hljs-comment">// 100</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-built_in">parseFloat</span>(<span class="hljs-string">"12.50rb"</span>)); <span class="hljs-comment">// 12.5</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="12" />
+                <h3 data-path-to-node="13">3. Mengubah ke Boolean (<code data-path-to-node="13" data-index-in-node="24">Boolean()</code>)</h3>
+                <p data-path-to-node="14">Ini gunanya buat mengecek apakah sebuah data itu "ada isinya" atau nggak (Konsep Truthy/Falsy).</p>
+                <div class="code-block ng-tns-c2107590554-408 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQiwQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-408 ng-star-inserted"><span class="ng-tns-c2107590554-408">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-408 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-408">
+                <div class="animated-opacity ng-tns-c2107590554-408">
+                <pre class="ng-tns-c2107590554-408"><code class="code-container formatted ng-tns-c2107590554-408" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-built_in">Boolean</span>(<span class="hljs-number">1</span>));          <span class="hljs-comment">// true</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-built_in">Boolean</span>(<span class="hljs-number">0</span>));          <span class="hljs-comment">// false</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-built_in">Boolean</span>(<span class="hljs-string">"fany"</span>));     <span class="hljs-comment">// true</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-built_in">Boolean</span>(<span class="hljs-string">""</span>));         <span class="hljs-comment">// false (string kosong itu falsy)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="16" />
+                <h3 data-path-to-node="17">4. Trik Cepat (Shortcut) Para Senior</h3>
+                <p data-path-to-node="18">Di kodingan profesional, kadang orang suka pakai shortcut biar nggak ngetik panjang-panjang. Kamu mungkin bakal lihat ini di repo GitHub orang lain:</p>
+                <ul data-path-to-node="19">
+                <li>
+                <p data-path-to-node="19,0,0"><strong data-path-to-node="19,0,0" data-index-in-node="0">Ubah ke Number pakai tanda <code data-path-to-node="19,0,0" data-index-in-node="27">+</code> (Unary Plus):</strong></p>
+                <div class="code-block ng-tns-c2107590554-409 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQjAQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-409 ng-star-inserted"><span class="ng-tns-c2107590554-409">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-409 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-409">
+                <div class="animated-opacity ng-tns-c2107590554-409">
+                <pre class="ng-tns-c2107590554-409"><code class="code-container formatted ng-tns-c2107590554-409" data-test-id="code-content"><span class="hljs-keyword">let</span> angka = +<span class="hljs-string">"500"</span>; <span class="hljs-comment">// Sama dengan Number("500")</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="19,1,0"><strong data-path-to-node="19,1,0" data-index-in-node="0">Ubah ke Boolean pakai tanda <code data-path-to-node="19,1,0" data-index-in-node="28">!!</code> (Double Bang):</strong></p>
+                <div class="code-block ng-tns-c2107590554-410 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQjQQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-410 ng-star-inserted"><span class="ng-tns-c2107590554-410">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-410 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-410">
+                <div class="animated-opacity ng-tns-c2107590554-410">
+                <pre class="ng-tns-c2107590554-410"><code class="code-container formatted ng-tns-c2107590554-410" data-test-id="code-content"><span class="hljs-keyword">let</span> adaIsinya = !!<span class="hljs-string">"Halo"</span>; <span class="hljs-comment">// true</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                </ul>
+                <hr data-path-to-node="20" />
+                <h3 data-path-to-node="21">5. Kenapa Ini Penting buat Dashboard Kamu?</h3>
+                <p data-path-to-node="22">Bayangkan kamu punya fitur <strong data-path-to-node="22" data-index-in-node="27">Input Diskon</strong> di dashboard. Data dari HTML <code data-path-to-node="22" data-index-in-node="69">input</code> itu tipenya <strong data-path-to-node="22" data-index-in-node="87">selalu String</strong>. Kalau kamu nggak pakai Explicit Conversion, kejadiannya bakal kayak gini:</p>
+                <div class="code-block ng-tns-c2107590554-411 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQjgQ">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-411 ng-star-inserted"><span class="ng-tns-c2107590554-411">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-411 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-411">
+                <div class="animated-opacity ng-tns-c2107590554-411">
+                <pre class="ng-tns-c2107590554-411"><code class="code-container formatted ng-tns-c2107590554-411" data-test-id="code-content"><span class="hljs-keyword">let</span> harga = <span class="hljs-number">100000</span>; <span class="hljs-comment">// Number</span>
+                <span class="hljs-keyword">let</span> diskon = <span class="hljs-string">"5000"</span>; <span class="hljs-comment">// String dari Input Form</span>
+
+                <span class="hljs-comment">// TANPA EXPLICIT (Implicit bakal narik ke String karena ada '+')</span>
+                <span class="hljs-keyword">let</span> totalSalah = harga + diskon; <span class="hljs-comment">// "1000005000" (Waduh, jadi mahal!)</span>
+
+                <span class="hljs-comment">// PAKAI EXPLICIT (Aman!)</span>
+                <span class="hljs-keyword">let</span> totalBenar = harga + <span class="hljs-built_in">Number</span>(diskon); <span class="hljs-comment">// 105000</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="24" />
+                <h3 data-path-to-node="25">Ringkasan Strategi:</h3>
+                <ol start="1" data-path-to-node="26">
+                <li>
+                <p data-path-to-node="26,0,0"><strong data-path-to-node="26,0,0" data-index-in-node="0">Selalu Convert:</strong> Jangan percaya sama data yang datang dari User atau Database. Pakai <code data-path-to-node="26,0,0" data-index-in-node="84">Number()</code> atau <code data-path-to-node="26,0,0" data-index-in-node="98">String()</code> dulu sebelum diolah.</p>
+                </li>
+                <li>
+                <p data-path-to-node="26,1,0"><strong data-path-to-node="26,1,0" data-index-in-node="0">Gunakan <code data-path-to-node="26,1,0" data-index-in-node="8">parseInt</code>:</strong> Kalau kamu mau ambil angka dari satuan (seperti lebar gambar <code data-path-to-node="26,1,0" data-index-in-node="79">"800px"</code>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="26,2,0"><strong data-path-to-node="26,2,0" data-index-in-node="0">Cek NaN:</strong> Setelah convert ke Number, ada baiknya cek pakai <code data-path-to-node="26,2,0" data-index-in-node="58">isNaN()</code> supaya aplikasimu nggak error kalau user masukin huruf ke kolom angka.</p>
+                </li>
+                </ol>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

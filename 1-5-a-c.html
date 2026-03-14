@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke tipe data yang paling sederhana tapi paling berpengaruh dalam logika program: <strong data-path-to-node="0" data-index-in-node="103">Boolean</strong>.</p>
+                <p data-path-to-node="1">Kalau <strong data-path-to-node="1" data-index-in-node="6">String</strong> itu teks dan <strong data-path-to-node="1" data-index-in-node="26">Number</strong> itu angka, maka <strong data-path-to-node="1" data-index-in-node="49">Boolean</strong> adalah saklar lampu. Pilihannya cuma dua: <strong data-path-to-node="1" data-index-in-node="99"><code data-path-to-node="1" data-index-in-node="99">true</code></strong> (benar/nyala) atau <strong data-path-to-node="1" data-index-in-node="123"><code data-path-to-node="1" data-index-in-node="123">false</code></strong> (salah/mati). Di proyek <strong data-path-to-node="1" data-index-in-node="153">Dashboard Transaksi</strong>-mu, Boolean bakal sering dipakai untuk cek status, misalnya: <em data-path-to-node="1" data-index-in-node="234">Apakah user sudah login? Apakah stok masih ada? Apakah diskon sedang aktif?</em></p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Dasar Boolean</h3>
+                <p data-path-to-node="4">Boolean hanya memiliki dua nilai literal:</p>
+                <div class="code-block ng-tns-c2107590554-226 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmAI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-226 ng-star-inserted"><span class="ng-tns-c2107590554-226">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-226 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-226">
+                <div class="animated-opacity ng-tns-c2107590554-226">
+                <pre class="ng-tns-c2107590554-226"><code class="code-container formatted ng-tns-c2107590554-226" data-test-id="code-content"><span class="hljs-keyword">let</span> isLoggedin = <span class="hljs-literal">true</span>;
+                <span class="hljs-keyword">let</span> hasDiscount = <span class="hljs-literal">false</span>;
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="6">Nilai ini biasanya lahir dari sebuah <strong data-path-to-node="6" data-index-in-node="37">perbandingan</strong>.</p>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Operator Perbandingan (Comparison)</h3>
+                <p data-path-to-node="9">Kamu pasti sudah sering lihat ini di PHP, tapi di JavaScript ada satu aturan "emas" yang harus kamu ingat:</p>
+                <ul data-path-to-node="10">
+                <li>
+                <p data-path-to-node="10,0,0"><code data-path-to-node="10,0,0" data-index-in-node="0">==</code> : Sama dengan (Hanya cek nilai, tipe data diabaikan). <strong data-path-to-node="10,0,0" data-index-in-node="57">(Hindari ini!)</strong></p>
+                </li>
+                <li>
+                <p data-path-to-node="10,1,0"><code data-path-to-node="10,1,0" data-index-in-node="0">===</code> : Sama dengan ketat (<strong data-path-to-node="10,1,0" data-index-in-node="25">Strict Equality</strong>). Cek nilai <strong data-path-to-node="10,1,0" data-index-in-node="53">DAN</strong> tipe data. <strong data-path-to-node="10,1,0" data-index-in-node="68">(Gunakan ini!)</strong></p>
+                </li>
+                <li>
+                <p data-path-to-node="10,2,0"><code data-path-to-node="10,2,0" data-index-in-node="0">!=</code> : Tidak sama dengan.</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,3,0"><code data-path-to-node="10,3,0" data-index-in-node="0">!==</code> : Tidak sama dengan ketat.</p>
+                </li>
+                <li>
+                <p data-path-to-node="10,4,0"><code data-path-to-node="10,4,0" data-index-in-node="0">&gt;</code> , <code data-path-to-node="10,4,0" data-index-in-node="4">&lt;</code> , <code data-path-to-node="10,4,0" data-index-in-node="8">&gt;=</code> , <code data-path-to-node="10,4,0" data-index-in-node="13">&lt;=</code> : Lebih besar, lebih kecil, dst.</p>
+                </li>
+                </ul>
+                <p data-path-to-node="11"><strong data-path-to-node="11" data-index-in-node="0">Contoh Kasus:</strong></p>
+                <div class="code-block ng-tns-c2107590554-227 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmQI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-227 ng-star-inserted"><span class="ng-tns-c2107590554-227">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-227 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-227">
+                <div class="animated-opacity ng-tns-c2107590554-227">
+                <pre class="ng-tns-c2107590554-227"><code class="code-container formatted ng-tns-c2107590554-227" data-test-id="code-content"><span class="hljs-built_in">console</span>.log(<span class="hljs-number">5</span> == <span class="hljs-string">"5"</span>);  <span class="hljs-comment">// true (karena JS "baik hati" mengubah tipe datanya)</span>
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-number">5</span> === <span class="hljs-string">"5"</span>); <span class="hljs-comment">// false (karena yang satu Number, yang satu String)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="13" />
+                <h3 data-path-to-node="14">3. Konsep "Truthy" &amp; "Falsy"</h3>
+                <p data-path-to-node="15">Ini bagian yang sangat unik di JavaScript. Setiap nilai (apapun tipe datanya) bisa dianggap sebagai "benar" atau "salah" jika ditaruh di dalam logika <code data-path-to-node="15" data-index-in-node="150">if</code>.</p>
+                <p data-path-to-node="16"><strong data-path-to-node="16" data-index-in-node="0">Nilai-nilai Falsy (dianggap false):</strong></p>
+                <ol start="1" data-path-to-node="17">
+                <li>
+                <p data-path-to-node="17,0,0"><code data-path-to-node="17,0,0" data-index-in-node="0">false</code></p>
+                </li>
+                <li>
+                <p data-path-to-node="17,1,0"><code data-path-to-node="17,1,0" data-index-in-node="0">0</code> (nol)</p>
+                </li>
+                <li>
+                <p data-path-to-node="17,2,0"><code data-path-to-node="17,2,0" data-index-in-node="0">""</code> (string kosong)</p>
+                </li>
+                <li>
+                <p data-path-to-node="17,3,0"><code data-path-to-node="17,3,0" data-index-in-node="0">null</code></p>
+                </li>
+                <li>
+                <p data-path-to-node="17,4,0"><code data-path-to-node="17,4,0" data-index-in-node="0">undefined</code></p>
+                </li>
+                <li>
+                <p data-path-to-node="17,5,0"><code data-path-to-node="17,5,0" data-index-in-node="0">NaN</code></p>
+                </li>
+                </ol>
+                <p data-path-to-node="18"><strong data-path-to-node="18" data-index-in-node="0">Nilai Truthy (dianggap true):</strong> Sisanya semua dianggap benar, termasuk string yang ada isinya <code data-path-to-node="18" data-index-in-node="92">"0"</code>, <code data-path-to-node="18" data-index-in-node="97">"false"</code>, array kosong <code data-path-to-node="18" data-index-in-node="119">[]</code>, dan object kosong <code data-path-to-node="18" data-index-in-node="141">{}</code>.</p>
+                <hr data-path-to-node="19" />
+                <h3 data-path-to-node="20">4. Operator Logika (Logical Operators)</h3>
+                <p data-path-to-node="21">Untuk menggabungkan beberapa kondisi Boolean:</p>
+                <ul data-path-to-node="22">
+                <li>
+                <p data-path-to-node="22,0,0"><strong data-path-to-node="22,0,0" data-index-in-node="0"><code data-path-to-node="22,0,0" data-index-in-node="0">&amp;&amp;</code> (AND):</strong> Benar jika <strong data-path-to-node="22,0,0" data-index-in-node="21">semua</strong> kondisi benar.</p>
+                </li>
+                <li>
+                <p data-path-to-node="22,1,0"><strong data-path-to-node="22,1,0" data-index-in-node="0"><code data-path-to-node="22,1,0" data-index-in-node="0">||</code> (OR):</strong> Benar jika <strong data-path-to-node="22,1,0" data-index-in-node="20">salah satu</strong> kondisi benar.</p>
+                </li>
+                <li>
+                <p data-path-to-node="22,2,0"><strong data-path-to-node="22,2,0" data-index-in-node="0"><code data-path-to-node="22,2,0" data-index-in-node="0">!</code> (NOT):</strong> Membalikkan nilai (true jadi false, false jadi true).</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-228 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmgI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-228 ng-star-inserted"><span class="ng-tns-c2107590554-228">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-228 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-228">
+                <div class="animated-opacity ng-tns-c2107590554-228">
+                <pre class="ng-tns-c2107590554-228"><code class="code-container formatted ng-tns-c2107590554-228" data-test-id="code-content"><span class="hljs-keyword">const</span> isAdmin = <span class="hljs-literal">true</span>;
+                <span class="hljs-keyword">const</span> hasToken = <span class="hljs-literal">true</span>;
+
+                <span class="hljs-keyword">if</span> (isAdmin &amp;&amp; hasToken) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Akses Dashboard Diterima!"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="24" />
+                <h3 data-path-to-node="25">5. Hubungannya dengan Workflow Kamu</h3>
+                <p data-path-to-node="26">Saat kamu membuat <strong data-path-to-node="26" data-index-in-node="18">Dashboard Transaksi</strong>, Boolean akan membantu mengontrol tampilan UI. Contohnya:</p>
+                <div class="code-block ng-tns-c2107590554-229 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmwI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-229 ng-star-inserted"><span class="ng-tns-c2107590554-229">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-229 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-229">
+                <div class="animated-opacity ng-tns-c2107590554-229">
+                <pre class="ng-tns-c2107590554-229"><code class="code-container formatted ng-tns-c2107590554-229" data-test-id="code-content"><span class="hljs-keyword">let</span> isTransactionSuccess = <span class="hljs-literal">true</span>;
+
+                <span class="hljs-comment">// Gunakan operator NOT (!) untuk cek kondisi sebaliknya</span>
+                <span class="hljs-keyword">if</span> (!isTransactionSuccess) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Tampilkan pesan: Gagal memproses data ke database PHP."</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <h3 data-path-to-node="28">Ringkasan Buat Kamu:</h3>
+                <ul data-path-to-node="29">
+                <li>
+                <p data-path-to-node="29,0,0">Boolean cuma punya dua nilai: <strong data-path-to-node="29,0,0" data-index-in-node="30"><code data-path-to-node="29,0,0" data-index-in-node="30">true</code></strong> atau <strong data-path-to-node="29,0,0" data-index-in-node="40"><code data-path-to-node="29,0,0" data-index-in-node="40">false</code></strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="29,1,0">Selalu gunakan <strong data-path-to-node="29,1,0" data-index-in-node="15"><code data-path-to-node="29,1,0" data-index-in-node="15">===</code></strong> agar kodinganmu lebih aman dan terprediksi.</p>
+                </li>
+                <li>
+                <p data-path-to-node="29,2,0">Pahami <strong data-path-to-node="29,2,0" data-index-in-node="7">Falsy values</strong> supaya kamu nggak bingung pas cek variabel yang isinya <code data-path-to-node="29,2,0" data-index-in-node="75">0</code> atau string kosong.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke tipe data <em data-path-to-node="0" data-index-in-node="35">primitive</em> terakhir yang diperkenalkan di <strong data-path-to-node="0" data-index-in-node="76">ES6 (2015)</strong>, yaitu <strong data-path-to-node="0" data-index-in-node="94">Symbol</strong>.</p>
+                <p data-path-to-node="1">Kalau String, Number, dan Boolean itu ibarat barang yang umum, <strong data-path-to-node="1" data-index-in-node="63">Symbol</strong> ini ibarat <strong data-path-to-node="1" data-index-in-node="81">Kunci Brankas dengan Nomor Seri Unik</strong>. Tidak akan pernah ada dua Symbol yang sama, meskipun kita kasih deskripsi yang identik.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa Itu Symbol?</h3>
+                <p data-path-to-node="4">Symbol adalah tipe data yang menghasilkan nilai yang <strong data-path-to-node="4" data-index-in-node="53">pasti unik</strong> dan <strong data-path-to-node="4" data-index-in-node="68">tidak bisa diubah (immutable)</strong>. Tujuannya adalah untuk membuat "identitas rahasia" pada sebuah objek agar tidak tertimpa oleh kode lain.</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Cara Membuatnya:</strong></p>
+                <div class="code-block ng-tns-c2107590554-276 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ5gI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-276 ng-star-inserted"><span class="ng-tns-c2107590554-276">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-276 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-276">
+                <div class="animated-opacity ng-tns-c2107590554-276">
+                <pre class="ng-tns-c2107590554-276"><code class="code-container formatted ng-tns-c2107590554-276" data-test-id="code-content"><span class="hljs-keyword">const</span> id1 = <span class="hljs-built_in">Symbol</span>(<span class="hljs-string">"id"</span>);
+                <span class="hljs-keyword">const</span> id2 = <span class="hljs-built_in">Symbol</span>(<span class="hljs-string">"id"</span>);
+
+                <span class="hljs-built_in">console</span>.log(id1 === id2); <span class="hljs-comment">// Output: false</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="7">Perhatikan, Bro! Walaupun isinya sama-sama <code data-path-to-node="7" data-index-in-node="43">"id"</code>, bagi JavaScript mereka berdua adalah dua entitas yang benar-benar berbeda.</p>
+                <hr data-path-to-node="8" />
+                <h3 data-path-to-node="9">2. Kenapa Kita Butuh Symbol? (Case: Dashboard Proyekmu)</h3>
+                <p data-path-to-node="10">Bayangkan kamu sedang membangun <strong data-path-to-node="10" data-index-in-node="32">Dashboard Transaksi</strong>. Kamu menggunakan banyak library pihak ketiga dari <strong data-path-to-node="10" data-index-in-node="103">NPM</strong> untuk mengolah data transaksi tersebut.</p>
+                <p data-path-to-node="11">Jika kamu ingin menambahkan data "catatan internal" ke dalam objek transaksi tanpa takut variabelmu <strong data-path-to-node="11" data-index-in-node="100">tabrakan</strong> atau <strong data-path-to-node="11" data-index-in-node="114">terhapus</strong> oleh library tersebut, kamu pakai Symbol.</p>
+                <div class="code-block ng-tns-c2107590554-277 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ5wI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-277 ng-star-inserted"><span class="ng-tns-c2107590554-277">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-277 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-277">
+                <div class="animated-opacity ng-tns-c2107590554-277">
+                <pre class="ng-tns-c2107590554-277"><code class="code-container formatted ng-tns-c2107590554-277" data-test-id="code-content"><span class="hljs-keyword">const</span> transaksi = {
+                    <span class="hljs-attr">id</span>: <span class="hljs-number">101</span>,
+                    <span class="hljs-attr">item</span>: <span class="hljs-string">"Laptop"</span>,
+                    <span class="hljs-attr">harga</span>: <span class="hljs-number">15000000</span>
+                };
+
+                <span class="hljs-comment">// Membuat key unik</span>
+                <span class="hljs-keyword">const</span> internalKey = <span class="hljs-built_in">Symbol</span>(<span class="hljs-string">"catatan"</span>);
+
+                <span class="hljs-comment">// Menambahkan data menggunakan Symbol</span>
+                transaksi[internalKey] = <span class="hljs-string">"Data ini rahasia dan unik"</span>;
+
+                <span class="hljs-built_in">console</span>.log(transaksi[internalKey]); <span class="hljs-comment">// Output: "Data ini rahasia dan unik"</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="13" />
+                <h3 data-path-to-node="14">3. Sifat "Tersembunyi" Symbol</h3>
+                <p data-path-to-node="15">Salah satu keunikan Symbol adalah dia tidak muncul saat kamu melakukan pengulangan (<em data-path-to-node="15" data-index-in-node="84">looping</em>) biasa seperti <code data-path-to-node="15" data-index-in-node="107">for...in</code> atau <code data-path-to-node="15" data-index-in-node="121">Object.keys()</code>.</p>
+                <div class="code-block ng-tns-c2107590554-278 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQ6AI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-278 ng-star-inserted"><span class="ng-tns-c2107590554-278">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-278 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-278">
+                <div class="animated-opacity ng-tns-c2107590554-278">
+                <pre class="ng-tns-c2107590554-278"><code class="code-container formatted ng-tns-c2107590554-278" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> transaksi) {
+                    <span class="hljs-built_in">console</span>.log(key); <span class="hljs-comment">// Hanya muncul: id, item, harga (internalKey tidak muncul!)</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="17">Ini sangat berguna untuk menyimpan metadata atau data "belakang layar" yang tidak perlu dilihat oleh fungsi-fungsi umum di blog atau dashboard-mu.</p>
+                <hr data-path-to-node="18" />
+                <h3 data-path-to-node="19">4. Kapan Harus Memakai Symbol?</h3>
+                <p data-path-to-node="20">Jujur saja, Bro, dalam kodingan sehari-hari mungkin kamu jarang menyentuh Symbol. Tapi kamu akan sangat membutuhkannya saat:</p>
+                <ol start="1" data-path-to-node="21">
+                <li>
+                <p data-path-to-node="21,0,0"><strong data-path-to-node="21,0,0" data-index-in-node="0">Membuat Library/Plugin:</strong> Agar properti di dalam pluginmu tidak sengaja diubah oleh user yang memakai plugin tersebut.</p>
+                </li>
+                <li>
+                <p data-path-to-node="21,1,0"><strong data-path-to-node="21,1,0" data-index-in-node="0">Menghindari Tabrakan Nama:</strong> Jika kamu menggabungkan banyak objek besar dari berbagai sumber (misal API PHP dan library JS).</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="22" />
+                <h3 data-path-to-node="23">5. Ringkasan Singkat</h3>
+                <ul data-path-to-node="24">
+                <li>
+                <p data-path-to-node="24,0,0"><strong data-path-to-node="24,0,0" data-index-in-node="0">Unik:</strong> <code data-path-to-node="24,0,0" data-index-in-node="6">Symbol()</code> selalu menghasilkan nilai yang berbeda.</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,1,0"><strong data-path-to-node="24,1,0" data-index-in-node="0">Hidden:</strong> Tidak muncul di looping objek biasa.</p>
+                </li>
+                <li>
+                <p data-path-to-node="24,2,0"><strong data-path-to-node="24,2,0" data-index-in-node="0">Identitas:</strong> Cocok untuk menjadi <em data-path-to-node="24,2,0" data-index-in-node="31">property key</em> yang aman.</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="25" />
+                <h3 data-path-to-node="26">Penutup Materi Primitive</h3>
+                <p data-path-to-node="27">Dengan selesainya pembahasan Symbol, berarti kamu sudah menguasai semua <strong data-path-to-node="27" data-index-in-node="72">Tipe Data Primitive</strong> di JavaScript:</p>
+                <ol start="1" data-path-to-node="28">
+                <li>
+                <p data-path-to-node="28,0,0"><strong data-path-to-node="28,0,0" data-index-in-node="0">String</strong> (Teks)</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,1,0"><strong data-path-to-node="28,1,0" data-index-in-node="0">Number</strong> (Angka)</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,2,0"><strong data-path-to-node="28,2,0" data-index-in-node="0">Boolean</strong> (<code data-path-to-node="28,2,0" data-index-in-node="9">true</code>/<code data-path-to-node="28,2,0" data-index-in-node="14">false</code>)</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,3,0"><strong data-path-to-node="28,3,0" data-index-in-node="0">Null</strong> (Sengaja kosong)</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,4,0"><strong data-path-to-node="28,4,0" data-index-in-node="0">Undefined</strong> (Belum ada isi)</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,5,0"><strong data-path-to-node="28,5,0" data-index-in-node="0">Symbol</strong> (Identitas unik)</p>
+                </li>
+                </ol>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

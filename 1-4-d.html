@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Ini adalah bahasan yang akan menyatukan pemahaman kamu soal <code data-path-to-node="0" data-index-in-node="71">var</code>, <code data-path-to-node="0" data-index-in-node="76">let</code>, dan <code data-path-to-node="0" data-index-in-node="85">const</code>. <strong data-path-to-node="0" data-index-in-node="92">Variable Scope</strong> (cakupan variabel) adalah aturan yang menentukan di mana sebuah variabel bisa diakses dan di mana variabel itu "mati".</p>
+                <p data-path-to-node="1">Seringkali <em data-path-to-node="1" data-index-in-node="11">bug</em> muncul karena kita mencoba memanggil variabel yang sudah tidak ada, atau tidak sengaja mengubah variabel yang harusnya tidak boleh disentuh.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Global Scope (Si Warga Dunia)</h3>
+                <p data-path-to-node="4">Variabel yang kamu deklarasikan di luar fungsi atau blok apa pun disebut <strong data-path-to-node="4" data-index-in-node="73">Global Scope</strong>. Variabel ini ibarat "selebriti", dia bisa dikenali dan diakses dari mana saja di dalam file JS tersebut.</p>
+                <div class="code-block ng-tns-c2107590554-130 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmAE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-130 ng-star-inserted"><span class="ng-tns-c2107590554-130">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-130 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-130">
+                <div class="animated-opacity ng-tns-c2107590554-130">
+                <pre class="ng-tns-c2107590554-130"><code class="code-container formatted ng-tns-c2107590554-130" data-test-id="code-content"><span class="hljs-keyword">const</span> website = <span class="hljs-string">"fanyganesta.github.io"</span>; <span class="hljs-comment">// Global</span>
+
+                <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">cetakWeb</span>() </span>{
+                    <span class="hljs-built_in">console</span>.log(website); <span class="hljs-comment">// Bisa diakses di sini</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="6"><strong data-path-to-node="6" data-index-in-node="0">Hati-hati, Bro:</strong> Jangan terlalu banyak pakai Global Scope. Kalau semua variabel jadi global, kodinganmu bakal gampang tabrakan dan susah di-debug.</p>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Function Scope (Si Warga Lokal)</h3>
+                <p data-path-to-node="9">Variabel yang dibuat di dalam sebuah fungsi hanya hidup di dalam fungsi tersebut. Dia tidak bisa dilihat dari luar.</p>
+                <div class="code-block ng-tns-c2107590554-131 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmQE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-131 ng-star-inserted"><span class="ng-tns-c2107590554-131">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-131 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-131">
+                <div class="animated-opacity ng-tns-c2107590554-131">
+                <pre class="ng-tns-c2107590554-131"><code class="code-container formatted ng-tns-c2107590554-131" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">sapa</span>() </span>{
+                    <span class="hljs-keyword">var</span> pesan = <span class="hljs-string">"Halo dari PHP ke JS!"</span>;
+                    <span class="hljs-built_in">console</span>.log(pesan); 
+                }
+
+                sapa();
+                <span class="hljs-built_in">console</span>.log(pesan); <span class="hljs-comment">// Error! pesan is not defined</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="11">Di sini, <code data-path-to-node="11" data-index-in-node="9">var</code>, <code data-path-to-node="11" data-index-in-node="14">let</code>, dan <code data-path-to-node="11" data-index-in-node="23">const</code> semuanya berperilaku sama jika berada di dalam fungsi: mereka semua menjadi <strong data-path-to-node="11" data-index-in-node="105">lokal</strong>.</p>
+                <hr data-path-to-node="12" />
+                <h3 data-path-to-node="13">3. Block Scope (Si Spesialis Kurung Kurawal)</h3>
+                <p data-path-to-node="14">Nah, ini yang membedakan <strong data-path-to-node="14" data-index-in-node="25"><code data-path-to-node="14" data-index-in-node="25">let</code>/<code data-path-to-node="14" data-index-in-node="29">const</code></strong> dengan <strong data-path-to-node="14" data-index-in-node="42"><code data-path-to-node="14" data-index-in-node="42">var</code></strong>. <em data-path-to-node="14" data-index-in-node="47">Block</em> adalah segala sesuatu di dalam kurung kurawal <code data-path-to-node="14" data-index-in-node="99">{ }</code>, seperti pada <code data-path-to-node="14" data-index-in-node="117">if</code>, <code data-path-to-node="14" data-index-in-node="121">else</code>, <code data-path-to-node="14" data-index-in-node="127">for</code>, atau <code data-path-to-node="14" data-index-in-node="137">while</code>.</p>
+                <ul data-path-to-node="15">
+                <li>
+                <p data-path-to-node="15,0,0"><strong data-path-to-node="15,0,0" data-index-in-node="0"><code data-path-to-node="15,0,0" data-index-in-node="0">let</code> &amp; <code data-path-to-node="15,0,0" data-index-in-node="6">const</code></strong> punya <em data-path-to-node="15,0,0" data-index-in-node="18">Block Scope</em>: Mereka terkunci di dalam <code data-path-to-node="15,0,0" data-index-in-node="56">{ }</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="15,1,0"><strong data-path-to-node="15,1,0" data-index-in-node="0"><code data-path-to-node="15,1,0" data-index-in-node="0">var</code></strong> TIDAK punya <em data-path-to-node="15,1,0" data-index-in-node="16">Block Scope</em>: Dia bakal "bocor" keluar.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-132 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmgE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-132 ng-star-inserted"><span class="ng-tns-c2107590554-132">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-132 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-132">
+                <div class="animated-opacity ng-tns-c2107590554-132">
+                <pre class="ng-tns-c2107590554-132"><code class="code-container formatted ng-tns-c2107590554-132" data-test-id="code-content"><span class="hljs-keyword">if</span> (<span class="hljs-literal">true</span>) {
+                    <span class="hljs-keyword">var</span> bocor = <span class="hljs-string">"Aku var, aku bebas!"</span>;
+                    <span class="hljs-keyword">let</span> aman = <span class="hljs-string">"Aku let, aku terkunci."</span>;
+                }
+
+                <span class="hljs-built_in">console</span>.log(bocor); <span class="hljs-comment">// Output: "Aku var, aku bebas!"</span>
+                <span class="hljs-built_in">console</span>.log(aman);  <span class="hljs-comment">// Error: aman is not defined</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="17" />
+                <h3 data-path-to-node="18">4. Kenapa Kamu Harus Paham Ini? (Case Project Blog)</h3>
+                <p data-path-to-node="19">Bayangkan kamu sedang membuat loop untuk menampilkan daftar artikel di blog personalmu:</p>
+                <div class="code-block ng-tns-c2107590554-133 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwing9ieo56TAxUAAAAAHQAAAAAQmwE">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-133 ng-star-inserted"><span class="ng-tns-c2107590554-133">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-133 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-133">
+                <div class="animated-opacity ng-tns-c2107590554-133">
+                <pre class="ng-tns-c2107590554-133"><code class="code-container formatted ng-tns-c2107590554-133" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; i++) {
+                    <span class="hljs-comment">// let i hanya hidup di dalam loop ini</span>
+                }
+
+                <span class="hljs-comment">// console.log(i); // Akan Error (Bagus! karena variabel i sudah tidak berguna di sini)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="21">Kalau kamu pakai <code data-path-to-node="21" data-index-in-node="17">var i</code> di sana, variabel <code data-path-to-node="21" data-index-in-node="41">i</code> akan tetap hidup meskipun loop sudah selesai. Ini bisa mengganggu variabel <code data-path-to-node="21" data-index-in-node="118">i</code> lainnya di bagian kodingan bawah. Dengan <strong data-path-to-node="21" data-index-in-node="161">Block Scope</strong>, kodinganmu jadi lebih "bersih" dan hemat memori.</p>
+                <hr data-path-to-node="22" />
+                <h3 data-path-to-node="23">5. Scope Chain (Rantai Pencarian)</h3>
+                <p data-path-to-node="24">Kalau kamu punya fungsi di dalam fungsi, JavaScript akan mencari variabel dari dalam ke luar.</p>
+                <ol start="1" data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0">Cek di scope lokal sendiri.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0">Kalau nggak ada, cek ke scope di atasnya (parent).</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0">Kalau masih nggak ada, cek ke Global.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,3,0">Kalau sampai Global nggak ada, baru muncul <strong data-path-to-node="25,3,0" data-index-in-node="43">ReferenceError</strong>.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="26" />
+                <h3 data-path-to-node="27">Ringkasan untuk Kamu:</h3>
+                <ul data-path-to-node="28">
+                <li>
+                <p data-path-to-node="28,0,0"><strong data-path-to-node="28,0,0" data-index-in-node="0">Global:</strong> Bisa diakses semua orang (pakai seperlunya).</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,1,0"><strong data-path-to-node="28,1,0" data-index-in-node="0">Function:</strong> Hanya untuk di dalam fungsi (pakai <code data-path-to-node="28,1,0" data-index-in-node="45">var</code>, <code data-path-to-node="28,1,0" data-index-in-node="50">let</code>, <code data-path-to-node="28,1,0" data-index-in-node="55">const</code>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,2,0"><strong data-path-to-node="28,2,0" data-index-in-node="0">Block:</strong> Hanya untuk di dalam <code data-path-to-node="28,2,0" data-index-in-node="28">{ }</code> (khusus <code data-path-to-node="28,2,0" data-index-in-node="40">let</code> dan <code data-path-to-node="28,2,0" data-index-in-node="48">const</code>).</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
