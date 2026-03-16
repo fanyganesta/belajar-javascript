@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kalau <code data-path-to-node="0" data-index-in-node="17">break</code> tadi fungsinya buat "berhenti total", si <strong data-path-to-node="0" data-index-in-node="64"><code data-path-to-node="0" data-index-in-node="64">continue</code></strong> ini fungsinya buat <strong data-path-to-node="0" data-index-in-node="92">"skip"</strong> atau melompati satu putaran saja.</p>
+                <p data-path-to-node="1">Bayangkan kamu lagi ngecek daftar transaksi di dashboard. Ada satu transaksi yang statusnya "Dibatalkan". Kamu nggak mau proses transaksi itu, tapi kamu tetap mau lanjut ngecek transaksi-transaksi berikutnya. Nah, di sinilah kamu pakai <code data-path-to-node="1" data-index-in-node="236">continue</code>.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu <code data-path-to-node="3" data-index-in-node="11">continue</code>?</h3>
+                <p data-path-to-node="4">Saat JavaScript ketemu kata <code data-path-to-node="4" data-index-in-node="28">continue</code>, dia akan langsung menghentikan sisa kode di dalam blok perulangan untuk <strong data-path-to-node="4" data-index-in-node="110">putaran saat ini</strong> saja, lalu langsung loncat ke putaran berikutnya (cek kondisi lagi).</p>
+                <hr data-path-to-node="5" />
+                <h3 data-path-to-node="6">2. Contoh: Menampilkan Angka Ganjil</h3>
+                <p data-path-to-node="7">Misalkan kamu mau nge-print angka 1 sampai 5, tapi angka genap mau kamu lewati:</p>
+                <div class="code-block ng-tns-c2107590554-913 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQlQY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-913 ng-star-inserted"><span class="ng-tns-c2107590554-913">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-913 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-913">
+                <div class="animated-opacity ng-tns-c2107590554-913">
+                <pre class="ng-tns-c2107590554-913"><code class="code-container formatted ng-tns-c2107590554-913" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5</span>; i++) {
+                    <span class="hljs-keyword">if</span> (i % <span class="hljs-number">2</span> === <span class="hljs-number">0</span>) {
+                        <span class="hljs-keyword">continue</span>; <span class="hljs-comment">// Kalau genap, skip! Langsung balik ke atas (i++)</span>
+                    }
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Angka Ganjil: "</span> + i);
+                }
+
+                <span class="hljs-comment">// Output:</span>
+                <span class="hljs-comment">// Angka Ganjil: 1</span>
+                <span class="hljs-comment">// Angka Ganjil: 3</span>
+                <span class="hljs-comment">// Angka Ganjil: 5</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="9" />
+                <h3 data-path-to-node="10">3. Implementasi di Dashboard Transaksi</h3>
+                <p data-path-to-node="11">Ini contoh yang lebih nyata buat proyek kamu. Katakanlah kamu mau menghitung total pendapatan, tapi kamu mau melewati transaksi yang statusnya belum bayar (<em data-path-to-node="11" data-index-in-node="156">pending</em>).</p>
+                <div class="code-block ng-tns-c2107590554-914 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQlgY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-914 ng-star-inserted"><span class="ng-tns-c2107590554-914">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-914 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-914">
+                <div class="animated-opacity ng-tns-c2107590554-914">
+                <pre class="ng-tns-c2107590554-914"><code class="code-container formatted ng-tns-c2107590554-914" data-test-id="code-content"><span class="hljs-keyword">const</span> listTransaksi = [
+                    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">50000</span>, <span class="hljs-attr">status</span>: <span class="hljs-string">"Lunas"</span> },
+                    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">30000</span>, <span class="hljs-attr">status</span>: <span class="hljs-string">"Pending"</span> },
+                    { <span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">20000</span>, <span class="hljs-attr">status</span>: <span class="hljs-string">"Lunas"</span> }
+                ];
+
+                <span class="hljs-keyword">let</span> totalPendapatan = <span class="hljs-number">0</span>;
+
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> trx <span class="hljs-keyword">of</span> listTransaksi) {
+                    <span class="hljs-keyword">if</span> (trx.status === <span class="hljs-string">"Pending"</span>) {
+                        <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`Transaksi <span class="hljs-subst">${trx.id}</span> dilewati karena belum bayar.`</span>);
+                        <span class="hljs-keyword">continue</span>; <span class="hljs-comment">// Skip transaksi ini, jangan ditambah ke total</span>
+                    }
+                    
+                    totalPendapatan += trx.total;
+                }
+
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Total Pendapatan: "</span> + totalPendapatan); 
+                <span class="hljs-comment">// Output: 70000 (Hanya transaksi 1 dan 3)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="13" />
+                <h3 data-path-to-node="14">4. Perbedaan <code data-path-to-node="14" data-index-in-node="13">break</code> vs <code data-path-to-node="14" data-index-in-node="22">continue</code></h3>
+                <table data-path-to-node="15">
+                <thead>
+                <tr>
+                <td><strong>Fitur</strong></td>
+                <td><strong>break</strong></td>
+                <td><strong>continue</strong></td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><span data-path-to-node="15,1,0,0"><strong data-path-to-node="15,1,0,0" data-index-in-node="0">Efek</strong></span></td>
+                <td><span data-path-to-node="15,1,1,0">Keluar dari loop sepenuhnya.</span></td>
+                <td><span data-path-to-node="15,1,2,0">Melewati sisa kode di putaran <em data-path-to-node="15,1,2,0" data-index-in-node="30">ini</em> saja.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="15,2,0,0"><strong data-path-to-node="15,2,0,0" data-index-in-node="0">Kelanjutan</strong></span></td>
+                <td><span data-path-to-node="15,2,1,0">Loop berhenti total.</span></td>
+                <td><span data-path-to-node="15,2,2,0">Lanjut ke putaran berikutnya.</span></td>
+                </tr>
+                <tr>
+                <td><span data-path-to-node="15,3,0,0"><strong data-path-to-node="15,3,0,0" data-index-in-node="0">Analogi</strong></span></td>
+                <td><span data-path-to-node="15,3,1,0">Keluar dari kantor (pulang).</span></td>
+                <td><span data-path-to-node="15,3,2,0">Lewati satu tugas (lanjut tugas lain).</span></td>
+                </tr>
+                </tbody>
+                </table>
+                <hr data-path-to-node="16" />
+                <h3 data-path-to-node="17">5. Tips buat Kodingan Kamu</h3>
+                <ul data-path-to-node="18">
+                <li>
+                <p data-path-to-node="18,0,0"><strong data-path-to-node="18,0,0" data-index-in-node="0">Hati-hati di <code data-path-to-node="18,0,0" data-index-in-node="13">while</code> loop:</strong> Kalau pakai <code data-path-to-node="18,0,0" data-index-in-node="37">continue</code> di dalam <code data-path-to-node="18,0,0" data-index-in-node="55">while</code>, pastikan variabel perubahnya (seperti <code data-path-to-node="18,0,0" data-index-in-node="100">i++</code>) dilakukan <strong data-path-to-node="18,0,0" data-index-in-node="115">sebelum</strong> kata <code data-path-to-node="18,0,0" data-index-in-node="128">continue</code>. Kalau tidak, variabelnya nggak bakal pernah berubah dan kamu bakal terjebak di <em data-path-to-node="18,0,0" data-index-in-node="217">infinite loop</em>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="18,1,0"><strong data-path-to-node="18,1,0" data-index-in-node="0">Kebersihan Kode:</strong> Pakai <code data-path-to-node="18,1,0" data-index-in-node="23">continue</code> bisa bikin kodemu lebih rapi karena kamu nggak perlu membungkus semua kode di bawahnya ke dalam blok <code data-path-to-node="18,1,0" data-index-in-node="133">if</code> yang besar.</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="19" />
+                <h3 data-path-to-node="20">Ringkasan:</h3>
+                <ul data-path-to-node="21">
+                <li>
+                <p data-path-to-node="21,0,0"><strong data-path-to-node="21,0,0" data-index-in-node="0"><code data-path-to-node="21,0,0" data-index-in-node="0">continue</code></strong> = "Skip putaran ini, lanjut yang berikutnya!"</p>
+                </li>
+                <li>
+                <p data-path-to-node="21,1,0">Sangat berguna buat <strong data-path-to-node="21,1,0" data-index-in-node="20">filtering</strong> data saat looping.</p>
+                </li>
+                <li>
+                <p data-path-to-node="21,2,0">Membantu menjaga alur logika dashboard kamu tetap fokus pada data yang valid saja.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

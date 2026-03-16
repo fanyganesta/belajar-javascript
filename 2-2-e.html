@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita lanjut ke <strong data-path-to-node="0" data-index-in-node="26"><code data-path-to-node="0" data-index-in-node="26">for...of</code></strong>. Kalau tadi <code data-path-to-node="0" data-index-in-node="47">for...in</code> itu spesialis buat ngebongkar <strong data-path-to-node="0" data-index-in-node="86">Object</strong>, nah <code data-path-to-node="0" data-index-in-node="98">for...of</code> ini adalah cara paling modern dan "enak" buat ngebongkar <strong data-path-to-node="0" data-index-in-node="164">Array</strong>.</p>
+                <p data-path-to-node="1">Ini adalah cara favorit developer JavaScript sekarang karena kodenya jauh lebih bersih dibanding <code data-path-to-node="1" data-index-in-node="97">for</code> loop tradisional.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu <code data-path-to-node="3" data-index-in-node="11">for...of</code>?</h3>
+                <p data-path-to-node="4">Loop ini digunakan untuk mengambil <strong data-path-to-node="4" data-index-in-node="35">nilainya langsung</strong> dari sebuah objek yang bisa diulang (seperti Array, String, atau Map). Kamu nggak perlu pusing lagi mikirin variabel <code data-path-to-node="4" data-index-in-node="170">i</code>, <code data-path-to-node="4" data-index-in-node="173">i &lt; array.length</code>, atau <code data-path-to-node="4" data-index-in-node="196">i++</code>.</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Strukturnya:</strong></p>
+                <div class="code-block ng-tns-c2107590554-877 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ3gU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-877 ng-star-inserted"><span class="ng-tns-c2107590554-877">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-877 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-877">
+                <div class="animated-opacity ng-tns-c2107590554-877">
+                <pre class="ng-tns-c2107590554-877"><code class="code-container formatted ng-tns-c2107590554-877" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> item <span class="hljs-keyword">of</span> namaArray) {
+                    <span class="hljs-comment">// 'item' adalah nilai dari tiap elemen di dalam array</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Contoh: Menampilkan Daftar Laptop</h3>
+                <p data-path-to-node="9">Ingat daftar laptop yang kamu pakai buat koding? Mari kita tampilkan pakai <code data-path-to-node="9" data-index-in-node="75">for...of</code>:</p>
+                <div class="code-block ng-tns-c2107590554-878 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ3wU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-878 ng-star-inserted"><span class="ng-tns-c2107590554-878">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-878 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-878">
+                <div class="animated-opacity ng-tns-c2107590554-878">
+                <pre class="ng-tns-c2107590554-878"><code class="code-container formatted ng-tns-c2107590554-878" data-test-id="code-content"><span class="hljs-keyword">const</span> daftarLaptop = [<span class="hljs-string">"Asus"</span>, <span class="hljs-string">"MacBook"</span>, <span class="hljs-string">"Dell"</span>];
+
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> laptop <span class="hljs-keyword">of</span> daftarLaptop) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Sedang sinkronisasi data di: "</span> + laptop);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="11" />
+                <h3 data-path-to-node="12">3. Bedanya: <code data-path-to-node="12" data-index-in-node="12">for...of</code> vs <code data-path-to-node="12" data-index-in-node="24">for...in</code></h3>
+                <p data-path-to-node="13">Banyak yang sering ketuker di sini, Bro. Tips buat ingatnya:</p>
+                <ul data-path-to-node="14">
+                <li>
+                <p data-path-to-node="14,0,0"><strong data-path-to-node="14,0,0" data-index-in-node="0"><code data-path-to-node="14,0,0" data-index-in-node="0">in</code></strong> = Mengambil <strong data-path-to-node="14,0,0" data-index-in-node="15">In</strong>dex (atau Key pada Object).</p>
+                </li>
+                <li>
+                <p data-path-to-node="14,1,0"><strong data-path-to-node="14,1,0" data-index-in-node="0"><code data-path-to-node="14,1,0" data-index-in-node="0">of</code></strong> = Mengambil <strong data-path-to-node="14,1,0" data-index-in-node="15">ValuE</strong> (Nilai aslinya).</p>
+                </li>
+                </ul>
+                <p data-path-to-node="15"><strong data-path-to-node="15" data-index-in-node="0">Mari kita bandingkan pada Array yang sama:</strong></p>
+                <div class="code-block ng-tns-c2107590554-879 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ4AU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-879 ng-star-inserted"><span class="ng-tns-c2107590554-879">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-879 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-879">
+                <div class="animated-opacity ng-tns-c2107590554-879">
+                <pre class="ng-tns-c2107590554-879"><code class="code-container formatted ng-tns-c2107590554-879" data-test-id="code-content"><span class="hljs-keyword">const</span> fruits = [<span class="hljs-string">"Apel"</span>, <span class="hljs-string">"Mangga"</span>];
+
+                <span class="hljs-comment">// Pakai for...in (Dapet Index)</span>
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> index <span class="hljs-keyword">in</span> fruits) {
+                    <span class="hljs-built_in">console</span>.log(index); <span class="hljs-comment">// Output: 0, 1</span>
+                }
+
+                <span class="hljs-comment">// Pakai for...of (Dapet Nilai)</span>
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> fruit <span class="hljs-keyword">of</span> fruits) {
+                    <span class="hljs-built_in">console</span>.log(fruit); <span class="hljs-comment">// Output: Apel, Mangga</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="17" />
+                <h3 data-path-to-node="18">4. Mengolah Data Dashboard (Array of Objects)</h3>
+                <p data-path-to-node="19">Ini kasus yang paling sering kamu temui di <strong data-path-to-node="19" data-index-in-node="43">Dashboard Transaksi</strong>. Biasanya data dari database datang dalam bentuk daftar object.</p>
+                <div class="code-block ng-tns-c2107590554-880 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ4QU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-880 ng-star-inserted"><span class="ng-tns-c2107590554-880">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-880 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-880">
+                <div class="animated-opacity ng-tns-c2107590554-880">
+                <pre class="ng-tns-c2107590554-880"><code class="code-container formatted ng-tns-c2107590554-880" data-test-id="code-content"><span class="hljs-keyword">const</span> listTransaksi = [
+                    { <span class="hljs-attr">id</span>: <span class="hljs-string">"TRX01"</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">5000</span> },
+                    { <span class="hljs-attr">id</span>: <span class="hljs-string">"TRX02"</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">12000</span> }
+                ];
+
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> trx <span class="hljs-keyword">of</span> listTransaksi) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`ID: <span class="hljs-subst">${trx.id}</span> - Total: <span class="hljs-subst">${trx.total}</span>`</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="21">Kelihatan kan, Bro? Kodenya jadi lebih manusiawi dan gampang dibaca dibanding pakai <code data-path-to-node="21" data-index-in-node="84">for (let i = 0; ...)</code> yang ribet itu.</p>
+                <hr data-path-to-node="22" />
+                <h3 data-path-to-node="23">5. Bisa buat String juga!</h3>
+                <p data-path-to-node="24">Karena String adalah kumpulan karakter, <code data-path-to-node="24" data-index-in-node="40">for...of</code> bisa ngebongkar hurufnya satu per satu.</p>
+                <div class="code-block ng-tns-c2107590554-881 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ4gU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-881 ng-star-inserted"><span class="ng-tns-c2107590554-881">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-881 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-881">
+                <div class="animated-opacity ng-tns-c2107590554-881">
+                <pre class="ng-tns-c2107590554-881"><code class="code-container formatted ng-tns-c2107590554-881" data-test-id="code-content"><span class="hljs-keyword">let</span> nama = <span class="hljs-string">"Fany"</span>;
+
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> huruf <span class="hljs-keyword">of</span> nama) {
+                    <span class="hljs-built_in">console</span>.log(huruf.toUpperCase());
+                }
+                <span class="hljs-comment">// Output: F, A, N, Y</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="26" />
+                <h3 data-path-to-node="27">Ringkasan Buat Kamu:</h3>
+                <ul data-path-to-node="28">
+                <li>
+                <p data-path-to-node="28,0,0"><strong data-path-to-node="28,0,0" data-index-in-node="0"><code data-path-to-node="28,0,0" data-index-in-node="0">for...of</code></strong> = Paling mantap buat <strong data-path-to-node="28,0,0" data-index-in-node="30">Array</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,1,0">Langsung dapet <strong data-path-to-node="28,1,0" data-index-in-node="15">Nilainya</strong>, bukan nomor urutnya.</p>
+                </li>
+                <li>
+                <p data-path-to-node="28,2,0">Bikin kodingan di blog atau dashboard kamu jadi lebih <strong data-path-to-node="28,2,0" data-index-in-node="54">Clean</strong> dan <strong data-path-to-node="28,2,0" data-index-in-node="64">Modern</strong>.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

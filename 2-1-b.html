@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita bedah si <strong data-path-to-node="0" data-index-in-node="25"><code data-path-to-node="0" data-index-in-node="25">else</code></strong>. Kalau <code data-path-to-node="0" data-index-in-node="37">if</code> itu adalah rencana utama (Plan A), maka <code data-path-to-node="0" data-index-in-node="80">else</code> adalah <strong data-path-to-node="0" data-index-in-node="92">rencana cadangan (Plan B)</strong>.</p>
+                <p data-path-to-node="1">Di dalam kodingan JavaScript, <code data-path-to-node="1" data-index-in-node="30">else</code> memastikan bahwa programmu punya jawaban bahkan ketika kondisi yang kamu minta tidak terpenuhi. Tanpa <code data-path-to-node="1" data-index-in-node="137">else</code>, programmu mungkin bakal "diem aja" kalau kondisinya <code data-path-to-node="1" data-index-in-node="195">false</code>.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Peran <code data-path-to-node="3" data-index-in-node="9">else</code>: Si "Kalau Enggak..."</h3>
+                <p data-path-to-node="4"><code data-path-to-node="4" data-index-in-node="0">else</code> tidak butuh kondisi di dalam kurung <code data-path-to-node="4" data-index-in-node="41">()</code>, karena dia otomatis menangkap semua hal yang <strong data-path-to-node="4" data-index-in-node="90">gagal</strong> di tes <code data-path-to-node="4" data-index-in-node="103">if</code> sebelumnya.</p>
+                <div class="code-block ng-tns-c2107590554-402 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQrAI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-402 ng-star-inserted"><span class="ng-tns-c2107590554-402">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-402 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-402">
+                <div class="animated-opacity ng-tns-c2107590554-402">
+                <pre class="ng-tns-c2107590554-402"><code class="code-container formatted ng-tns-c2107590554-402" data-test-id="code-content"><span class="hljs-keyword">let</span> statusLunas = <span class="hljs-literal">false</span>;
+
+                <span class="hljs-keyword">if</span> (statusLunas) {
+                    <span class="hljs-comment">// Jalankan ini kalau true</span>
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Invoice: PAID"</span>);
+                } <span class="hljs-keyword">else</span> {
+                    <span class="hljs-comment">// Jalankan ini kalau false</span>
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Invoice: UNPAID"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="6" />
+                <h3 data-path-to-node="7">2. Gabungan <code data-path-to-node="7" data-index-in-node="12">else if</code> (Banyak Cabang)</h3>
+                <p data-path-to-node="8">Kalau pilihan kamu bukan cuma "Ya" atau "Tidak", tapi ada "Mungkin", "Nanti dulu", dan lain-lain, di sinilah kita pakai <code data-path-to-node="8" data-index-in-node="120">else if</code>. Ingat, <code data-path-to-node="8" data-index-in-node="136">else</code> yang tanpa <code data-path-to-node="8" data-index-in-node="152">if</code> harus selalu ditaruh di <strong data-path-to-node="8" data-index-in-node="179">paling bawah</strong> sebagai penutup terakhir.</p>
+                <div class="code-block ng-tns-c2107590554-403 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQrQI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-403 ng-star-inserted"><span class="ng-tns-c2107590554-403">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-403 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-403">
+                <div class="animated-opacity ng-tns-c2107590554-403">
+                <pre class="ng-tns-c2107590554-403"><code class="code-container formatted ng-tns-c2107590554-403" data-test-id="code-content"><span class="hljs-keyword">let</span> role = <span class="hljs-string">"editor"</span>;
+
+                <span class="hljs-keyword">if</span> (role === <span class="hljs-string">"admin"</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Akses penuh ke dashboard."</span>);
+                } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (role === <span class="hljs-string">"editor"</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Bisa edit artikel, tapi nggak bisa hapus user."</span>);
+                } <span class="hljs-keyword">else</span> {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Akses terbatas sebagai pengunjung."</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="10" />
+                <h3 data-path-to-node="11">3. Kenapa <code data-path-to-node="11" data-index-in-node="10">else</code> Sangat Penting di Dashboard-mu?</h3>
+                <p data-path-to-node="12">Sebagai pengembang dashboard, <code data-path-to-node="12" data-index-in-node="30">else</code> adalah kunci untuk <strong data-path-to-node="12" data-index-in-node="54">User Experience (UX)</strong> yang baik.</p>
+                <p data-path-to-node="13"><strong data-path-to-node="13" data-index-in-node="0">Contoh: Menampilkan Data Tabel</strong></p>
+                <div class="code-block ng-tns-c2107590554-404 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQrgI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-404 ng-star-inserted"><span class="ng-tns-c2107590554-404">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-404 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-404">
+                <div class="animated-opacity ng-tns-c2107590554-404">
+                <pre class="ng-tns-c2107590554-404"><code class="code-container formatted ng-tns-c2107590554-404" data-test-id="code-content"><span class="hljs-keyword">let</span> dataTransaksi = []; <span class="hljs-comment">// Ceritanya data lagi kosong dari database</span>
+
+                <span class="hljs-keyword">if</span> (dataTransaksi.length &gt; <span class="hljs-number">0</span>) {
+                    renderTable(dataTransaksi);
+                } <span class="hljs-keyword">else</span> {
+                    <span class="hljs-comment">// Tanpa 'else' ini, user cuma bakal liat layar putih kosong.</span>
+                    <span class="hljs-comment">// Pakai 'else' kita bisa kasih tau user kalau data emang nggak ada.</span>
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Belum ada transaksi hari ini, Bro."</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="15" />
+                <h3 data-path-to-node="16">4. Tips: Kapan Harus Menghindari <code data-path-to-node="16" data-index-in-node="33">else</code>? (Early Return)</h3>
+                <p data-path-to-node="17">Kadang, kalau kita kebanyakan pakai <code data-path-to-node="17" data-index-in-node="36">else</code> di dalam fungsi, kodingan kita jadi menjorok ke kanan terus dan susah dibaca (<em data-path-to-node="17" data-index-in-node="119">Pyramid of Doom</em>). Developer pro biasanya pakai teknik <strong data-path-to-node="17" data-index-in-node="173">Early Return</strong>.</p>
+                <p data-path-to-node="18"><strong data-path-to-node="18" data-index-in-node="0">Cara Ribet (Banyak Else):</strong></p>
+                <div class="code-block ng-tns-c2107590554-405 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQrwI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-405 ng-star-inserted"><span class="ng-tns-c2107590554-405">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-405 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-405">
+                <div class="animated-opacity ng-tns-c2107590554-405">
+                <pre class="ng-tns-c2107590554-405"><code class="code-container formatted ng-tns-c2107590554-405" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">cekAkses</span>(<span class="hljs-params">user</span>) </span>{
+                    <span class="hljs-keyword">if</span> (user) {
+                        <span class="hljs-keyword">if</span> (user.isAdmin) {
+                            <span class="hljs-keyword">return</span> <span class="hljs-string">"Welcome Admin"</span>;
+                        } <span class="hljs-keyword">else</span> {
+                            <span class="hljs-keyword">return</span> <span class="hljs-string">"Welcome User"</span>;
+                        }
+                    } <span class="hljs-keyword">else</span> {
+                        <span class="hljs-keyword">return</span> <span class="hljs-string">"Silakan Login"</span>;
+                    }
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="20"><strong data-path-to-node="20" data-index-in-node="0">Cara Pro (Tanpa Else yang berlebihan):</strong></p>
+                <div class="code-block ng-tns-c2107590554-406 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQsAI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-406 ng-star-inserted"><span class="ng-tns-c2107590554-406">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-406 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-406">
+                <div class="animated-opacity ng-tns-c2107590554-406">
+                <pre class="ng-tns-c2107590554-406"><code class="code-container formatted ng-tns-c2107590554-406" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">cekAkses</span>(<span class="hljs-params">user</span>) </span>{
+                    <span class="hljs-keyword">if</span> (!user) <span class="hljs-keyword">return</span> <span class="hljs-string">"Silakan Login"</span>; <span class="hljs-comment">// Langsung usir kalau nggak ada user</span>
+                    <span class="hljs-keyword">if</span> (user.isAdmin) <span class="hljs-keyword">return</span> <span class="hljs-string">"Welcome Admin"</span>;
+                    
+                    <span class="hljs-keyword">return</span> <span class="hljs-string">"Welcome User"</span>; <span class="hljs-comment">// Defaultnya</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="22">Hasilnya sama, tapi kodinganmu jadi jauh lebih bersih dan "to the point".</p>
+                <hr data-path-to-node="23" />
+                <h3 data-path-to-node="24">5. Ringkasan Singkat</h3>
+                <ul data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0"><strong data-path-to-node="25,0,0" data-index-in-node="0"><code data-path-to-node="25,0,0" data-index-in-node="0">else</code></strong> = Backup plan kalau <code data-path-to-node="25,0,0" data-index-in-node="25">if</code> bernilai <em data-path-to-node="25,0,0" data-index-in-node="37">falsy</em>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0"><strong data-path-to-node="25,1,0" data-index-in-node="0"><code data-path-to-node="25,1,0" data-index-in-node="0">else if</code></strong> = Digunakan kalau ada 3 kondisi atau lebih.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0"><strong data-path-to-node="25,2,0" data-index-in-node="0">Urutan</strong> = <code data-path-to-node="25,2,0" data-index-in-node="9">if</code> dulu, baru <code data-path-to-node="25,2,0" data-index-in-node="23">else if</code> (opsional), terakhir <code data-path-to-node="25,2,0" data-index-in-node="52">else</code> (sebagai penutup).</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

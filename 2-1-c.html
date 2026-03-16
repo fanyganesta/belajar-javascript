@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita tuntaskan urutan kondisinya dengan <strong data-path-to-node="0" data-index-in-node="51"><code data-path-to-node="0" data-index-in-node="51">else if</code></strong>. Kalau <code data-path-to-node="0" data-index-in-node="66">if</code> itu pilihan pertama dan <code data-path-to-node="0" data-index-in-node="93">else</code> itu pilihan terakhir, maka <code data-path-to-node="0" data-index-in-node="125">else if</code> adalah semua <strong data-path-to-node="0" data-index-in-node="146">pilihan di antaranya</strong>.</p>
+                <p data-path-to-node="1">Ini sangat berguna kalau kamu punya lebih dari dua kemungkinan. Di proyek <strong data-path-to-node="1" data-index-in-node="74">Dashboard</strong> kamu, ini bakal sering kepakai buat urusan <em data-path-to-node="1" data-index-in-node="127">role</em> user, status pengiriman, atau sistem penilaian.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Kenapa Pakai <code data-path-to-node="3" data-index-in-node="16">else if</code>?</h3>
+                <p data-path-to-node="4">Kalau kamu cuma pakai <code data-path-to-node="4" data-index-in-node="22">if</code> berkali-kali secara terpisah, JavaScript bakal mengecek <strong data-path-to-node="4" data-index-in-node="81">semua</strong> <code data-path-to-node="4" data-index-in-node="87">if</code> tersebut satu per satu. Tapi kalau pakai <code data-path-to-node="4" data-index-in-node="131">else if</code>, begitu salah satu kondisi sudah terpenuhi (True), JavaScript bakal <strong data-path-to-node="4" data-index-in-node="207">berhenti</strong> mencari dan langsung loncat ke akhir blok. Jadi lebih hemat tenaga buat komputermu.</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Strukturnya:</strong></p>
+                <div class="code-block ng-tns-c2107590554-423 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQzQI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-423 ng-star-inserted"><span class="ng-tns-c2107590554-423">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-423 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-423">
+                <div class="animated-opacity ng-tns-c2107590554-423">
+                <pre class="ng-tns-c2107590554-423"><code class="code-container formatted ng-tns-c2107590554-423" data-test-id="code-content"><span class="hljs-keyword">if</span> (kondisi1) {
+                    <span class="hljs-comment">// Jalan kalau kondisi1 benar</span>
+                } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (kondisi2) {
+                    <span class="hljs-comment">// Jalan kalau kondisi1 salah DAN kondisi2 benar</span>
+                } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (kondisi3) {
+                    <span class="hljs-comment">// Jalan kalau kondisi1 &amp; 2 salah DAN kondisi3 benar</span>
+                } <span class="hljs-keyword">else</span> {
+                    <span class="hljs-comment">// Jalan kalau semuanya di atas salah</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Contoh Kasus: Status Transaksi di Dashboard</h3>
+                <p data-path-to-node="9">Misalkan kamu mau nampilin label warna berdasarkan status transaksi yang ditarik dari database PHP kamu:</p>
+                <div class="code-block ng-tns-c2107590554-424 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQzgI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-424 ng-star-inserted"><span class="ng-tns-c2107590554-424">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-424 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-424">
+                <div class="animated-opacity ng-tns-c2107590554-424">
+                <pre class="ng-tns-c2107590554-424"><code class="code-container formatted ng-tns-c2107590554-424" data-test-id="code-content"><span class="hljs-keyword">let</span> statusTrx = <span class="hljs-string">"proses"</span>; 
+
+                <span class="hljs-keyword">if</span> (statusTrx === <span class="hljs-string">"sukses"</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Warna Hijau - Transaksi Berhasil"</span>);
+                } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (statusTrx === <span class="hljs-string">"proses"</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Warna Kuning - Sedang Diproses"</span>);
+                } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (statusTrx === <span class="hljs-string">"pending"</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Warna Abu-abu - Menunggu Pembayaran"</span>);
+                } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (statusTrx === <span class="hljs-string">"gagal"</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Warna Merah - Transaksi Dibatalkan"</span>);
+                } <span class="hljs-keyword">else</span> {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Status Tidak Dikenal"</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="11" />
+                <h3 data-path-to-node="12">3. Aturan Main yang Wajib Diingat</h3>
+                <ol start="1" data-path-to-node="13">
+                <li>
+                <p data-path-to-node="13,0,0"><strong data-path-to-node="13,0,0" data-index-in-node="0">Urutan Menentukan Nasib:</strong> JavaScript cek dari atas ke bawah. Kalau ada dua kondisi yang sama-sama benar, yang bakal dijalankan cuma yang <strong data-path-to-node="13,0,0" data-index-in-node="136">paling atas</strong>.</p>
+                <div class="code-block ng-tns-c2107590554-425 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQzwI">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-425 ng-star-inserted"><span class="ng-tns-c2107590554-425">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-425 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-425">
+                <div class="animated-opacity ng-tns-c2107590554-425">
+                <pre class="ng-tns-c2107590554-425"><code class="code-container formatted ng-tns-c2107590554-425" data-test-id="code-content"><span class="hljs-keyword">let</span> angka = <span class="hljs-number">10</span>;
+                <span class="hljs-keyword">if</span> (angka &gt; <span class="hljs-number">5</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Besar dari 5"</span>); <span class="hljs-comment">// Ini yang jalan</span>
+                } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (angka &gt; <span class="hljs-number">8</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Besar dari 8"</span>); <span class="hljs-comment">// Ini dilewati karena atasnya udah OK</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                </li>
+                <li>
+                <p data-path-to-node="13,1,0"><strong data-path-to-node="13,1,0" data-index-in-node="0">Hanya Satu Pemenang:</strong> Dalam satu rangkaian <code data-path-to-node="13,1,0" data-index-in-node="42">if - else if - else</code>, cuma ada <strong data-path-to-node="13,1,0" data-index-in-node="72">satu blok</strong> kode yang akan dieksekusi.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="14" />
+                <h3 data-path-to-node="15">4. Tips buat Workflow Kamu</h3>
+                <p data-path-to-node="16">Pas kamu lagi koding di dua laptopmu, kamu mungkin bakal ketemu logika yang panjang banget. Kalau <code data-path-to-node="16" data-index-in-node="98">else if</code> kamu sudah lebih dari 5 atau 6 tingkat, kodinganmu bakal mulai kelihatan berantakan (sering disebut <em data-path-to-node="16" data-index-in-node="206">spaghetti code</em>).</p>
+                <p data-path-to-node="17"><strong data-path-to-node="17" data-index-in-node="0">Saran:</strong> Kalau pilihannya sudah terlalu banyak dan cuma membandingkan satu variabel yang sama (seperti contoh <code data-path-to-node="17" data-index-in-node="108">statusTrx</code> di atas), nanti kita bisa ganti pakai <strong data-path-to-node="17" data-index-in-node="156"><code data-path-to-node="17" data-index-in-node="156">switch</code></strong> supaya lebih rapi.</p>
+                <hr data-path-to-node="18" />
+                <h3 data-path-to-node="19">Ringkasan Singkat:</h3>
+                <ul data-path-to-node="20">
+                <li>
+                <p data-path-to-node="20,0,0"><strong data-path-to-node="20,0,0" data-index-in-node="0"><code data-path-to-node="20,0,0" data-index-in-node="0">if</code></strong>: Pilihan wajib pertama.</p>
+                </li>
+                <li>
+                <p data-path-to-node="20,1,0"><strong data-path-to-node="20,1,0" data-index-in-node="0"><code data-path-to-node="20,1,0" data-index-in-node="0">else if</code></strong>: Pilihan tambahan kalau pilihan sebelumnya salah.</p>
+                </li>
+                <li>
+                <p data-path-to-node="20,2,0"><strong data-path-to-node="20,2,0" data-index-in-node="0"><code data-path-to-node="20,2,0" data-index-in-node="0">else</code></strong>: Penutup kalau nggak ada yang cocok (opsional tapi disarankan).</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

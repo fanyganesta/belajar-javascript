@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">nih! Jujur ya, Bro, materi ini termasuk jarang dibahas di tutorial biasa karena memang penggunaannya sangat spesifik. Tapi buat kamu yang suka koding logika dashboard yang kompleks, ini bisa jadi "kartu as".</p>
+                <p data-path-to-node="1"><strong data-path-to-node="1" data-index-in-node="0">Label</strong> itu ibaratnya kita kasih nama atau tanda pada sebuah perulangan, supaya kita bisa kasih instruksi ke JavaScript buat <code data-path-to-node="1" data-index-in-node="123">break</code> atau <code data-path-to-node="1" data-index-in-node="134">continue</code> ke loop yang <strong data-path-to-node="1" data-index-in-node="156">lebih luar</strong>, bukan cuma loop yang lagi jalan di dalam.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Label?</h3>
+                <p data-path-to-node="4">Label adalah pengenal (identifier) yang diikuti tanda titik dua (<code data-path-to-node="4" data-index-in-node="65">:</code>) sebelum blok perulangan.</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Strukturnya:</strong></p>
+                <div class="code-block ng-tns-c2107590554-930 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQsgY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-930 ng-star-inserted"><span class="ng-tns-c2107590554-930">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-930 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-930">
+                <div class="animated-opacity ng-tns-c2107590554-930">
+                <pre class="ng-tns-c2107590554-930"><code class="code-container formatted ng-tns-c2107590554-930" data-test-id="code-content">namaLabel:
+                <span class="hljs-keyword">for</span> (inisialisasi; kondisi; perubahan) {
+                <span class="hljs-comment">// kode...</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Masalah yang Diselesaikan Label</h3>
+                <p data-path-to-node="9">Ingat pembahasan <strong data-path-to-node="9" data-index-in-node="17">Nested Loop</strong> (loop di dalam loop)? Biasanya, kalau kita pakai <code data-path-to-node="9" data-index-in-node="78">break</code> di dalam loop yang paling dalam, yang berhenti cuma loop dalam itu saja. Loop luarnya bakal tetap jalan.</p>
+                <p data-path-to-node="10"><strong data-path-to-node="10" data-index-in-node="0">Contoh Kasus Tanpa Label:</strong></p>
+                <div class="code-block ng-tns-c2107590554-931 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQswY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-931 ng-star-inserted"><span class="ng-tns-c2107590554-931">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-931 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-931">
+                <div class="animated-opacity ng-tns-c2107590554-931">
+                <pre class="ng-tns-c2107590554-931"><code class="code-container formatted ng-tns-c2107590554-931" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">3</span>; i++) {
+                    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> j = <span class="hljs-number">1</span>; j &lt;= <span class="hljs-number">3</span>; j++) {
+                        <span class="hljs-keyword">if</span> (i === <span class="hljs-number">2</span> &amp;&amp; j === <span class="hljs-number">2</span>) {
+                            <span class="hljs-keyword">break</span>; <span class="hljs-comment">// Cuma menghentikan loop 'j'</span>
+                        }
+                        <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`i: <span class="hljs-subst">${i}</span>, j: <span class="hljs-subst">${j}</span>`</span>);
+                    }
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="12"><em data-path-to-node="12" data-index-in-node="0">Hasilnya:</em> Saat <code data-path-to-node="12" data-index-in-node="15">i=2</code> dan <code data-path-to-node="12" data-index-in-node="23">j=2</code>, loop <code data-path-to-node="12" data-index-in-node="33">j</code> berhenti, tapi loop <code data-path-to-node="12" data-index-in-node="55">i</code> lanjut ke angka 3.</p>
+                <hr data-path-to-node="13" />
+                <h3 data-path-to-node="14">3. Menggunakan Label untuk "Loncat Keluar"</h3>
+                <p data-path-to-node="15">Sekarang, bayangkan kamu lagi nyari data transaksi di tabel yang baris dan kolomnya banyak. Begitu ketemu satu data yang cocok di salah satu baris, kamu mau <strong data-path-to-node="15" data-index-in-node="157">berhenti total</strong> dari seluruh tabel. Di sinilah <strong data-path-to-node="15" data-index-in-node="203">Label</strong> beraksi.</p>
+                <div class="code-block ng-tns-c2107590554-932 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQtAY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-932 ng-star-inserted"><span class="ng-tns-c2107590554-932">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-932 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-932">
+                <div class="animated-opacity ng-tns-c2107590554-932">
+                <pre class="ng-tns-c2107590554-932"><code class="code-container formatted ng-tns-c2107590554-932" data-test-id="code-content">loopLuar: <span class="hljs-comment">// Ini Label-nya</span>
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">3</span>; i++) {
+                    
+                    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> j = <span class="hljs-number">1</span>; j &lt;= <span class="hljs-number">3</span>; j++) {
+                        <span class="hljs-keyword">if</span> (i === <span class="hljs-number">2</span> &amp;&amp; j === <span class="hljs-number">2</span>) {
+                            <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"KONDISI KETEMU! STOP SEMUA!"</span>);
+                            <span class="hljs-keyword">break</span> loopLuar; <span class="hljs-comment">// Berhenti total sampai ke loop paling luar</span>
+                        }
+                        <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`Baris <span class="hljs-subst">${i}</span>, Kolom <span class="hljs-subst">${j}</span>`</span>);
+                    }
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="17" />
+                <h3 data-path-to-node="18">4. Label dengan <code data-path-to-node="18" data-index-in-node="16">continue</code></h3>
+                <p data-path-to-node="19">Sama seperti <code data-path-to-node="19" data-index-in-node="13">break</code>, kamu juga bisa pakai <code data-path-to-node="19" data-index-in-node="41">continue</code> ke label tertentu. Ini gunanya untuk melompati sisa kode di loop dalam DAN sisa kode di loop luar, langsung lanjut ke putaran loop luar berikutnya.</p>
+                <div class="code-block ng-tns-c2107590554-933 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQtQY">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-933 ng-star-inserted"><span class="ng-tns-c2107590554-933">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-933 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-933">
+                <div class="animated-opacity ng-tns-c2107590554-933">
+                <pre class="ng-tns-c2107590554-933"><code class="code-container formatted ng-tns-c2107590554-933" data-test-id="code-content">lanjutBaris:
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> baris = <span class="hljs-number">1</span>; baris &lt;= <span class="hljs-number">3</span>; baris++) {
+                    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> kolom = <span class="hljs-number">1</span>; kolom &lt;= <span class="hljs-number">3</span>; kolom++) {
+                        <span class="hljs-keyword">if</span> (kolom === <span class="hljs-number">2</span>) {
+                            <span class="hljs-keyword">continue</span> lanjutBaris; <span class="hljs-comment">// Skip sisa kolom, langsung ganti baris berikutnya</span>
+                        }
+                        <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`Proses Baris <span class="hljs-subst">${baris}</span>, Kolom <span class="hljs-subst">${kolom}</span>`</span>);
+                    }
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="21" />
+                <h3 data-path-to-node="22">5. Kapan Harus Pakai (dan Kapan Jangan)?</h3>
+                <ul data-path-to-node="23">
+                <li>
+                <p data-path-to-node="23,0,0"><strong data-path-to-node="23,0,0" data-index-in-node="0">Pakai saat:</strong> Kamu punya nested loop yang dalam (misal olah data tabel atau koordinat) dan perlu kontrol alur yang lintas level.</p>
+                </li>
+                <li>
+                <p data-path-to-node="23,1,0"><strong data-path-to-node="23,1,0" data-index-in-node="0">Jangan pakai saat:</strong> Logikanya masih simpel. Terlalu banyak pakai Label bisa bikin kodinganmu jadi kayak "Spaghetti Code" (susah dilacak alurnya).</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="24" />
+                <h3 data-path-to-node="25">Ringkasan Buat Kamu:</h3>
+                <ul data-path-to-node="26">
+                <li>
+                <p data-path-to-node="26,0,0"><strong data-path-to-node="26,0,0" data-index-in-node="0">Label</strong> = Ngasih nama ke sebuah loop.</p>
+                </li>
+                <li>
+                <p data-path-to-node="26,1,0"><strong data-path-to-node="26,1,0" data-index-in-node="0"><code data-path-to-node="26,1,0" data-index-in-node="0">break namaLabel</code></strong> = Keluar dari loop yang dinamai itu.</p>
+                </li>
+                <li>
+                <p data-path-to-node="26,2,0"><strong data-path-to-node="26,2,0" data-index-in-node="0"><code data-path-to-node="26,2,0" data-index-in-node="0">continue namaLabel</code></strong> = Skip ke putaran berikutnya dari loop yang dinamai itu.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita bahas si <strong data-path-to-node="0" data-index-in-node="25"><code data-path-to-node="0" data-index-in-node="25">break</code></strong>, operator yang bertugas jadi "Rem Darurat" di dalam perulangan kita.</p>
+                <p data-path-to-node="1">Kalau loop itu ibarat lari maraton, <strong data-path-to-node="1" data-index-in-node="36"><code data-path-to-node="1" data-index-in-node="36">break</code></strong> adalah momen di mana kamu memutuskan buat berhenti lari sebelum garis <em data-path-to-node="1" data-index-in-node="112">finish</em> karena alasan tertentu (misal: sudah ketemu barang yang dicari, atau ada kondisi bahaya).</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu <code data-path-to-node="3" data-index-in-node="11">break</code>?</h3>
+                <p data-path-to-node="4">Operator <code data-path-to-node="4" data-index-in-node="9">break</code> digunakan untuk <strong data-path-to-node="4" data-index-in-node="31">menghentikan paksa</strong> perulangan secara total. Begitu JavaScript ketemu kata <code data-path-to-node="4" data-index-in-node="105">break</code>, dia bakal langsung keluar dari blok loop tersebut dan lanjut menjalankan baris kode di bawah loop-nya.</p>
+                <hr data-path-to-node="5" />
+                <h3 data-path-to-node="6">2. Contoh: Mencari Data di Dashboard</h3>
+                <p data-path-to-node="7">Bayangkan kamu punya daftar transaksi di dashboard, dan kamu mau mencari satu ID spesifik. Begitu ketemu, kamu nggak mau komputer capek-capek ngecek sisa ribuan data lainnya.</p>
+                <div class="code-block ng-tns-c2107590554-898 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ_AU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-898 ng-star-inserted"><span class="ng-tns-c2107590554-898">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-898 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-898">
+                <div class="animated-opacity ng-tns-c2107590554-898">
+                <pre class="ng-tns-c2107590554-898"><code class="code-container formatted ng-tns-c2107590554-898" data-test-id="code-content"><span class="hljs-keyword">const</span> daftarTRX = [<span class="hljs-string">"TRX001"</span>, <span class="hljs-string">"TRX002"</span>, <span class="hljs-string">"TRX003"</span>, <span class="hljs-string">"TRX004"</span>, <span class="hljs-string">"TRX005"</span>];
+                <span class="hljs-keyword">const</span> cari = <span class="hljs-string">"TRX003"</span>;
+
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> trx <span class="hljs-keyword">of</span> daftarTRX) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Mengecek: "</span> + trx);
+
+                    <span class="hljs-keyword">if</span> (trx === cari) {
+                        <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Ketemu! Berhenti mencari..."</span>);
+                        <span class="hljs-keyword">break</span>; <span class="hljs-comment">// Loop berhenti di sini, TRX004 dan TRX005 nggak bakal dicek</span>
+                    }
+                }
+
+                <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Pencarian selesai."</span>);
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="9" />
+                <h3 data-path-to-node="10">3. Digunakan pada <code data-path-to-node="10" data-index-in-node="18">while</code> dan <code data-path-to-node="10" data-index-in-node="28">do...while</code></h3>
+                <p data-path-to-node="11"><code data-path-to-node="11" data-index-in-node="0">break</code> juga sering dipakai pada <code data-path-to-node="11" data-index-in-node="31">while</code> loop, terutama kalau kita pakai kondisi <code data-path-to-node="11" data-index-in-node="77">while(true)</code> (perulangan selamanya) yang hanya akan berhenti kalau ada pemicu tertentu di dalamnya.</p>
+                <div class="code-block ng-tns-c2107590554-899 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ_QU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-899 ng-star-inserted"><span class="ng-tns-c2107590554-899">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-899 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-899">
+                <div class="animated-opacity ng-tns-c2107590554-899">
+                <pre class="ng-tns-c2107590554-899"><code class="code-container formatted ng-tns-c2107590554-899" data-test-id="code-content"><span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>;
+
+                <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Proses ke-"</span> + i);
+                    
+                    <span class="hljs-keyword">if</span> (i === <span class="hljs-number">3</span>) {
+                        <span class="hljs-keyword">break</span>; <span class="hljs-comment">// Keluar dari loop maut ini</span>
+                    }
+                    i++;
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="13" />
+                <h3 data-path-to-node="14">4. <code data-path-to-node="14" data-index-in-node="3">break</code> pada Switch Case</h3>
+                <p data-path-to-node="15">Ingat pembahasan kita soal <code data-path-to-node="15" data-index-in-node="27">switch</code> kemarin? Di sana <code data-path-to-node="15" data-index-in-node="51">break</code> hukumnya <strong data-path-to-node="15" data-index-in-node="66">wajib</strong>. Tanpa <code data-path-to-node="15" data-index-in-node="79">break</code>, JavaScript bakal "bocor" dan menjalankan <em data-path-to-node="15" data-index-in-node="127">case</em> di bawahnya meskipun nggak cocok (<em data-path-to-node="15" data-index-in-node="166">fall-through</em>).</p>
+                <div class="code-block ng-tns-c2107590554-900 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ_gU">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-900 ng-star-inserted"><span class="ng-tns-c2107590554-900">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-900 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-900">
+                <div class="animated-opacity ng-tns-c2107590554-900">
+                <pre class="ng-tns-c2107590554-900"><code class="code-container formatted ng-tns-c2107590554-900" data-test-id="code-content"><span class="hljs-keyword">switch</span> (status) {
+                    <span class="hljs-keyword">case</span> <span class="hljs-string">"Lunas"</span>:
+                        <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Kirim Barang"</span>);
+                        <span class="hljs-keyword">break</span>; <span class="hljs-comment">// Keluar dari switch</span>
+                    <span class="hljs-keyword">case</span> <span class="hljs-string">"Pending"</span>:
+                        <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Tunggu Bayar"</span>);
+                        <span class="hljs-keyword">break</span>;
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="17" />
+                <h3 data-path-to-node="18">5. Kenapa Ini Penting buat Workflow Kamu?</h3>
+                <ol start="1" data-path-to-node="19">
+                <li>
+                <p data-path-to-node="19,0,0"><strong data-path-to-node="19,0,0" data-index-in-node="0">Optimasi Performa:</strong> Jangan biarkan laptop kodingmu kerja lembur muterin 10.000 data kalau data yang dicari sudah ketemu di urutan ke-10. Pakai <code data-path-to-node="19,0,0" data-index-in-node="142">break</code> biar aplikasimu cepat.</p>
+                </li>
+                <li>
+                <p data-path-to-node="19,1,0"><strong data-path-to-node="19,1,0" data-index-in-node="0">Mencegah Error:</strong> Kalau ada data yang "rusak" di tengah jalan, kamu bisa pakai <code data-path-to-node="19,1,0" data-index-in-node="77">break</code> untuk menghentikan proses sebelum aplikasimu <em data-path-to-node="19,1,0" data-index-in-node="128">crash</em>.</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="20" />
+                <h3 data-path-to-node="21">Ringkasan:</h3>
+                <ul data-path-to-node="22">
+                <li>
+                <p data-path-to-node="22,0,0"><strong data-path-to-node="22,0,0" data-index-in-node="0"><code data-path-to-node="22,0,0" data-index-in-node="0">break</code></strong> = Berhenti total dan keluar dari loop/switch.</p>
+                </li>
+                <li>
+                <p data-path-to-node="22,1,0">Sangat bagus buat <strong data-path-to-node="22,1,0" data-index-in-node="18">efisiensi</strong> memori dan waktu eksekusi.</p>
+                </li>
+                <li>
+                <p data-path-to-node="22,2,0">Gunakan saat target sudah tercapai atau ada kondisi yang mengharuskan proses berhenti saat itu juga.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

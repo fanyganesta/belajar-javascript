@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke <strong data-path-to-node="0" data-index-in-node="25">Looping</strong> (Perulangan), dan jagoan utamanya adalah <strong data-path-to-node="0" data-index-in-node="74"><code data-path-to-node="0" data-index-in-node="74">for</code> loop</strong>.</p>
+                <p data-path-to-node="1">Kalau <code data-path-to-node="1" data-index-in-node="6">if</code> adalah otak yang memilih jalan, maka <code data-path-to-node="1" data-index-in-node="46">loop</code> adalah <strong data-path-to-node="1" data-index-in-node="58">tenaga kerja</strong> yang melakukan hal yang sama berulang-ulang tanpa capek. Di proyek <strong data-path-to-node="1" data-index-in-node="138">Dashboard Transaksi</strong> atau <strong data-path-to-node="1" data-index-in-node="163">Blog</strong> kamu, <code data-path-to-node="1" data-index-in-node="174">for</code> loop ini wajib banget dikuasai buat menampilkan daftar postingan atau baris-baris transaksi dari database.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Struktur Dasar <code data-path-to-node="3" data-index-in-node="18">for</code> Loop</h3>
+                <p data-path-to-node="4">Loop <code data-path-to-node="4" data-index-in-node="5">for</code> punya anatomi yang sangat spesifik. Ada tiga bagian di dalam kurung <code data-path-to-node="4" data-index-in-node="77">()</code> yang dipisahkan oleh titik koma (<code data-path-to-node="4" data-index-in-node="113">;</code>):</p>
+                <div class="code-block ng-tns-c2107590554-480 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQnAM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-480 ng-star-inserted"><span class="ng-tns-c2107590554-480">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-480 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-480">
+                <div class="animated-opacity ng-tns-c2107590554-480">
+                <pre class="ng-tns-c2107590554-480"><code class="code-container formatted ng-tns-c2107590554-480" data-test-id="code-content"><span class="hljs-keyword">for</span> (inisialisasi; kondisi; perubahan) {
+                    <span class="hljs-comment">// Kode yang akan diulang</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="6"><strong data-path-to-node="6" data-index-in-node="0">Contoh Sederhana:</strong></p>
+                <div class="code-block ng-tns-c2107590554-481 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQnQM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-481 ng-star-inserted"><span class="ng-tns-c2107590554-481">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-481 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-481">
+                <div class="animated-opacity ng-tns-c2107590554-481">
+                <pre class="ng-tns-c2107590554-481"><code class="code-container formatted ng-tns-c2107590554-481" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5</span>; i++) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Perulangan ke-"</span> + i);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="8"><strong data-path-to-node="8" data-index-in-node="0">Bedah Komponennya:</strong></p>
+                <ol start="1" data-path-to-node="9">
+                <li>
+                <p data-path-to-node="9,0,0"><strong data-path-to-node="9,0,0" data-index-in-node="0">Inisialisasi (<code data-path-to-node="9,0,0" data-index-in-node="14">let i = 1</code>):</strong> Titik mulai. Kita bikin variabel <code data-path-to-node="9,0,0" data-index-in-node="59">i</code> (biasanya singkatan dari <em data-path-to-node="9,0,0" data-index-in-node="86">index</em> atau <em data-path-to-node="9,0,0" data-index-in-node="97">iterator</em>).</p>
+                </li>
+                <li>
+                <p data-path-to-node="9,1,0"><strong data-path-to-node="9,1,0" data-index-in-node="0">Kondisi (<code data-path-to-node="9,1,0" data-index-in-node="9">i &lt;= 5</code>):</strong> Selama kondisi ini <strong data-path-to-node="9,1,0" data-index-in-node="37">True</strong>, loop akan terus jalan. Begitu <strong data-path-to-node="9,1,0" data-index-in-node="73">False</strong>, loop berhenti.</p>
+                </li>
+                <li>
+                <p data-path-to-node="9,2,0"><strong data-path-to-node="9,2,0" data-index-in-node="0">Perubahan (<code data-path-to-node="9,2,0" data-index-in-node="11">i++</code>):</strong> Di setiap akhir putaran, variabel <code data-path-to-node="9,2,0" data-index-in-node="51">i</code> bakal ditambah 1 supaya loop-nya nggak jalan selamanya (<em data-path-to-node="9,2,0" data-index-in-node="109">infinite loop</em>).</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="10" />
+                <h3 data-path-to-node="11">2. Mengolah Array dengan <code data-path-to-node="11" data-index-in-node="25">for</code> Loop</h3>
+                <p data-path-to-node="12">Inilah kegunaan paling nyata buat kamu. Bayangkan kamu punya array daftar laptop yang kamu pakai buat koding:</p>
+                <div class="code-block ng-tns-c2107590554-482 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQngM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-482 ng-star-inserted"><span class="ng-tns-c2107590554-482">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-482 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-482">
+                <div class="animated-opacity ng-tns-c2107590554-482">
+                <pre class="ng-tns-c2107590554-482"><code class="code-container formatted ng-tns-c2107590554-482" data-test-id="code-content"><span class="hljs-keyword">const</span> laptop = [<span class="hljs-string">"Asus"</span>, <span class="hljs-string">"MacBook"</span>, <span class="hljs-string">"Dell"</span>];
+
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; laptop.length; i++) {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Laptop saya: "</span> + laptop[i]);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="14"><strong data-path-to-node="14" data-index-in-node="0">Kenapa pakai <code data-path-to-node="14" data-index-in-node="13">i &lt; laptop.length</code>?</strong> Karena indeks array mulai dari <code data-path-to-node="14" data-index-in-node="63">0</code>. Jadi kalau panjang array-nya 3, indeksnya adalah 0, 1, dan 2. Makanya kita pakai "kurang dari 3".</p>
+                <hr data-path-to-node="15" />
+                <h3 data-path-to-node="16">3. Nested Loop (Loop di dalam Loop)</h3>
+                <p data-path-to-node="17">Sama seperti <code data-path-to-node="17" data-index-in-node="13">if</code>, loop juga bisa bersarang. Ini biasanya dipakai kalau kamu punya data tabel (baris dan kolom).</p>
+                <div class="code-block ng-tns-c2107590554-483 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQnwM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-483 ng-star-inserted"><span class="ng-tns-c2107590554-483">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-483 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-483">
+                <div class="animated-opacity ng-tns-c2107590554-483">
+                <pre class="ng-tns-c2107590554-483"><code class="code-container formatted ng-tns-c2107590554-483" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> baris = <span class="hljs-number">1</span>; baris &lt;= <span class="hljs-number">3</span>; baris++) {
+                    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> kolom = <span class="hljs-number">1</span>; kolom &lt;= <span class="hljs-number">2</span>; kolom++) {
+                        <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`Koordinat: <span class="hljs-subst">${baris}</span>, <span class="hljs-subst">${kolom}</span>`</span>);
+                    }
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="19" />
+                <h3 data-path-to-node="20">4. Break dan Continue</h3>
+                <p data-path-to-node="21">Kadang kita mau kontrol lebih dalam di tengah-tengah loop:</p>
+                <ul data-path-to-node="22">
+                <li>
+                <p data-path-to-node="22,0,0"><strong data-path-to-node="22,0,0" data-index-in-node="0"><code data-path-to-node="22,0,0" data-index-in-node="0">break</code></strong>: Berhenti total dan keluar dari loop sekarang juga.</p>
+                </li>
+                <li>
+                <p data-path-to-node="22,1,0"><strong data-path-to-node="22,1,0" data-index-in-node="0"><code data-path-to-node="22,1,0" data-index-in-node="0">continue</code></strong>: Lewati putaran ini saja, dan langsung lanjut ke putaran berikutnya.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-484 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQoAM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-484 ng-star-inserted"><span class="ng-tns-c2107590554-484">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-484 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-484">
+                <div class="animated-opacity ng-tns-c2107590554-484">
+                <pre class="ng-tns-c2107590554-484"><code class="code-container formatted ng-tns-c2107590554-484" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5</span>; i++) {
+                    <span class="hljs-keyword">if</span> (i === <span class="hljs-number">3</span>) <span class="hljs-keyword">continue</span>; <span class="hljs-comment">// Angka 3 dilewati, nggak bakal di-print</span>
+                    <span class="hljs-keyword">if</span> (i === <span class="hljs-number">5</span>) <span class="hljs-keyword">break</span>;    <span class="hljs-comment">// Pas angka 5, loop bubar total</span>
+                    <span class="hljs-built_in">console</span>.log(i);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="24" />
+                <h3 data-path-to-node="25">5. Kenapa Ini Penting buat Dashboard Kamu?</h3>
+                <p data-path-to-node="26">Saat kamu narik data dari PHP/MySQL, datanya biasanya dalam bentuk <em data-path-to-node="26" data-index-in-node="67">Array of Objects</em>. Kamu bakal pakai <code data-path-to-node="26" data-index-in-node="102">for</code> loop untuk bikin elemen HTML secara otomatis:</p>
+                <div class="code-block ng-tns-c2107590554-485 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQoQM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-485 ng-star-inserted"><span class="ng-tns-c2107590554-485">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-485 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-485">
+                <div class="animated-opacity ng-tns-c2107590554-485">
+                <pre class="ng-tns-c2107590554-485"><code class="code-container formatted ng-tns-c2107590554-485" data-test-id="code-content"><span class="hljs-keyword">const</span> transactions = [{<span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">5000</span>}, {<span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">10000</span>}];
+
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; transactions.length; i++) {
+                    <span class="hljs-comment">// Di sini kamu bisa bikin baris tabel Bootstrap pakai JavaScript</span>
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`Memproses Transaksi ID: <span class="hljs-subst">${transactions[i].id}</span>`</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="28" />
+                <h3 data-path-to-node="29">Ringkasan:</h3>
+                <ul data-path-to-node="30">
+                <li>
+                <p data-path-to-node="30,0,0"><strong data-path-to-node="30,0,0" data-index-in-node="0"><code data-path-to-node="30,0,0" data-index-in-node="0">for</code> loop</strong> = Mesin pengulang otomatis.</p>
+                </li>
+                <li>
+                <p data-path-to-node="30,1,0">Jangan lupa <strong data-path-to-node="30,1,0" data-index-in-node="12"><code data-path-to-node="30,1,0" data-index-in-node="12">i++</code></strong> (atau <code data-path-to-node="30,1,0" data-index-in-node="22">i--</code>) supaya nggak jadi <em data-path-to-node="30,1,0" data-index-in-node="45">infinite loop</em> yang bikin laptopmu hang.</p>
+                </li>
+                <li>
+                <p data-path-to-node="30,2,0">Sangat pas buat memproses <strong data-path-to-node="30,2,0" data-index-in-node="26">Array</strong> berdasarkan indeksnya.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

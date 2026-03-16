@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita lanjut ke <strong data-path-to-node="0" data-index-in-node="26">While Loop</strong>. Kalau <code data-path-to-node="0" data-index-in-node="44">for</code> loop tadi biasanya kita pakai kalau sudah tahu mau mengulang berapa kali (misal: sepanjang isi Array), nah <strong data-path-to-node="0" data-index-in-node="155">While Loop</strong> ini lebih fleksibel.</p>
+                <p data-path-to-node="1"><strong data-path-to-node="1" data-index-in-node="0">While Loop</strong> itu ibaratnya: <em data-path-to-node="1" data-index-in-node="26">"Lakukan terus hal ini, SELAMA kondisinya masih benar."</em> Kita nggak selalu tahu kapan dia bakal berhenti.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Struktur Dasar <code data-path-to-node="3" data-index-in-node="18">while</code></h3>
+                <p data-path-to-node="4">Strukturnya lebih simpel dari <code data-path-to-node="4" data-index-in-node="30">for</code>, tapi kamu harus hati-hati dalam mengatur variabel "penghitung"-nya.</p>
+                <div class="code-block ng-tns-c2107590554-503 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQvAM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-503 ng-star-inserted"><span class="ng-tns-c2107590554-503">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-503 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-503">
+                <div class="animated-opacity ng-tns-c2107590554-503">
+                <pre class="ng-tns-c2107590554-503"><code class="code-container formatted ng-tns-c2107590554-503" data-test-id="code-content"><span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; <span class="hljs-comment">// 1. Inisialisasi di luar</span>
+
+                <span class="hljs-keyword">while</span> (i &lt;= <span class="hljs-number">5</span>) { <span class="hljs-comment">// 2. Kondisi</span>
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Putaran ke-"</span> + i);
+                    
+                    i++; <span class="hljs-comment">// 3. Perubahan (WAJIB, supaya tidak infinite loop)</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="6" />
+                <h3 data-path-to-node="7">2. Bedanya dengan <code data-path-to-node="7" data-index-in-node="18">for</code> Loop</h3>
+                <p data-path-to-node="8">Sebenarnya, apa pun yang bisa dikerjakan <code data-path-to-node="8" data-index-in-node="41">for</code>, bisa juga dikerjakan <code data-path-to-node="8" data-index-in-node="67">while</code>. Bedanya cuma di penempatan kodingannya saja:</p>
+                <ul data-path-to-node="9">
+                <li>
+                <p data-path-to-node="9,0,0"><strong data-path-to-node="9,0,0" data-index-in-node="0"><code data-path-to-node="9,0,0" data-index-in-node="0">for</code></strong>: Semua (awal, kondisi, perubahan) dikumpul jadi satu di atas. Cocok buat perulangan yang jumlahnya pasti.</p>
+                </li>
+                <li>
+                <p data-path-to-node="9,1,0"><strong data-path-to-node="9,1,0" data-index-in-node="0"><code data-path-to-node="9,1,0" data-index-in-node="0">while</code></strong>: Kondisi saja yang di atas. Cocok buat perulangan yang tergantung pada situasi tertentu (misal: selama user belum klik tombol stop, atau selama data masih ada di database).</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="10" />
+                <h3 data-path-to-node="11">3. Bahaya Terbesar: Infinite Loop!</h3>
+                <p data-path-to-node="12">Karena perubahan (<code data-path-to-node="12" data-index-in-node="18">i++</code>) ditulis di dalam blok kode, seringkali pemula lupa menulisnya. Akibatnya? Kondisinya bakal <code data-path-to-node="12" data-index-in-node="114">true</code> terus selamanya, dan browser kamu bakal <strong data-path-to-node="12" data-index-in-node="159">hang</strong> atau <em data-path-to-node="12" data-index-in-node="169">crash</em>.</p>
+                <div class="code-block ng-tns-c2107590554-504 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQvQM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-504 ng-star-inserted"><span class="ng-tns-c2107590554-504">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-504 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-504">
+                <div class="animated-opacity ng-tns-c2107590554-504">
+                <pre class="ng-tns-c2107590554-504"><code class="code-container formatted ng-tns-c2107590554-504" data-test-id="code-content"><span class="hljs-comment">// CONTOH SALAH (JANGAN DITIRU!)</span>
+                <span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">while</span> (i &lt;= <span class="hljs-number">5</span>) {
+                    <span class="hljs-built_in">console</span>.log(i);
+                    <span class="hljs-comment">// Lupa tulis i++</span>
+                } 
+                <span class="hljs-comment">// Browser bakal lola karena i akan selalu 1 dan selamanya &lt;= 5.</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="14" />
+                <h3 data-path-to-node="15">4. Saudara Kembar: <code data-path-to-node="15" data-index-in-node="19">do...while</code></h3>
+                <p data-path-to-node="16">Ada satu variasi lagi, yaitu <strong data-path-to-node="16" data-index-in-node="29"><code data-path-to-node="16" data-index-in-node="29">do...while</code></strong>. Bedanya tipis tapi penting:</p>
+                <ul data-path-to-node="17">
+                <li>
+                <p data-path-to-node="17,0,0"><strong data-path-to-node="17,0,0" data-index-in-node="0"><code data-path-to-node="17,0,0" data-index-in-node="0">while</code></strong>: Cek kondisi dulu, baru jalanin kode. (Kalau dari awal salah, kode nggak pernah jalan).</p>
+                </li>
+                <li>
+                <p data-path-to-node="17,1,0"><strong data-path-to-node="17,1,0" data-index-in-node="0"><code data-path-to-node="17,1,0" data-index-in-node="0">do...while</code></strong>: Jalanin kode dulu minimal satu kali, baru cek kondisi.</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-505 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQvgM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-505 ng-star-inserted"><span class="ng-tns-c2107590554-505">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-505 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-505">
+                <div class="animated-opacity ng-tns-c2107590554-505">
+                <pre class="ng-tns-c2107590554-505"><code class="code-container formatted ng-tns-c2107590554-505" data-test-id="code-content"><span class="hljs-keyword">let</span> i = <span class="hljs-number">10</span>;
+
+                <span class="hljs-keyword">do</span> {
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Ini pasti muncul sekali!"</span>);
+                    i++;
+                } <span class="hljs-keyword">while</span> (i &lt; <span class="hljs-number">5</span>); 
+                <span class="hljs-comment">// Meskipun 10 tidak kurang dari 5, pesan di atas tetap muncul sekali.</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="19" />
+                <h3 data-path-to-node="20">5. Kenapa Ini Penting buat Dashboard &amp; Blog Kamu?</h3>
+                <p data-path-to-node="21">Di dunia nyata, <code data-path-to-node="21" data-index-in-node="16">while</code> sering dipakai untuk hal-hal yang sifatnya menunggu atau mencari:</p>
+                <ol start="1" data-path-to-node="22">
+                <li>
+                <p data-path-to-node="22,0,0"><strong data-path-to-node="22,0,0" data-index-in-node="0">Membaca Data Stream:</strong> Selama masih ada data yang masuk dari server, terus tampilkan di dashboard.</p>
+                </li>
+                <li>
+                <p data-path-to-node="22,1,0"><strong data-path-to-node="22,1,0" data-index-in-node="0">Game Logics:</strong> Selama <code data-path-to-node="22,1,0" data-index-in-node="20">nyawa &gt; 0</code>, terus jalankan game-nya.</p>
+                </li>
+                <li>
+                <p data-path-to-node="22,2,0"><strong data-path-to-node="22,2,0" data-index-in-node="0">Unique ID Generator:</strong> Terus acak angka <code data-path-to-node="22,2,0" data-index-in-node="38">while</code> angka tersebut sudah ada di database (sampai dapet angka yang benar-benar baru).</p>
+                </li>
+                </ol>
+                <hr data-path-to-node="23" />
+                <h3 data-path-to-node="24">Ringkasan:</h3>
+                <ul data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0"><strong data-path-to-node="25,0,0" data-index-in-node="0"><code data-path-to-node="25,0,0" data-index-in-node="0">while</code></strong>: Cek dulu baru lari.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0"><strong data-path-to-node="25,1,0" data-index-in-node="0"><code data-path-to-node="25,1,0" data-index-in-node="0">do...while</code></strong>: Lari dulu satu langkah baru cek.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0">Selalu pastikan ada baris kode yang bisa mengubah kondisi jadi <code data-path-to-node="25,2,0" data-index-in-node="63">false</code> supaya loop-nya bisa berhenti.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

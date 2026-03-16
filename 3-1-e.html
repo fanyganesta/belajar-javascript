@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita tuntaskan pasangan sejatinya parameter, yaitu <strong data-path-to-node="0" data-index-in-node="62">Argument</strong>.</p>
+                <p data-path-to-node="1">Kalau tadi parameter adalah "label" atau "wadah" di definisi fungsi, maka <strong data-path-to-node="1" data-index-in-node="74">Argument</strong> adalah <strong data-path-to-node="1" data-index-in-node="90">isi aslinya</strong> yang kamu lempar pas fungsi itu dipanggil. Di JavaScript, urusan argument ini punya beberapa keunikan yang nggak ada di bahasa lain, lho.</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu Argument?</h3>
+                <p data-path-to-node="4">Argument adalah nilai nyata yang dikirim ke fungsi. Kamu bisa mengirim apa saja sebagai argument: String, Number, Boolean, Array, Object, bahkan Function lain.</p>
+                <div class="code-block ng-tns-c2107590554-1402 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQpAk">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-1402 ng-star-inserted"><span class="ng-tns-c2107590554-1402">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-1402 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-1402">
+                <div class="animated-opacity ng-tns-c2107590554-1402">
+                <pre class="ng-tns-c2107590554-1402"><code class="code-container formatted ng-tns-c2107590554-1402" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">simpanLog</span>(<span class="hljs-params">pesan</span>) </span>{ <span class="hljs-comment">// 'pesan' adalah parameter</span>
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"LOG: "</span> + pesan);
+                }
+
+                simpanLog(<span class="hljs-string">"User login ke Dashboard"</span>); <span class="hljs-comment">// "User login..." adalah ARGUMENT</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="6" />
+                <h3 data-path-to-node="7">2. Sifat Dinamis Argument di JS</h3>
+                <p data-path-to-node="8">JavaScript itu sangat santai. Kalau kamu kasih argument lebih banyak atau lebih sedikit dari jumlah parameternya, dia nggak bakal langsung <em data-path-to-node="8" data-index-in-node="139">error</em> (beda sama beberapa bahasa lain yang ketat).</p>
+                <ul data-path-to-node="9">
+                <li>
+                <p data-path-to-node="9,0,0"><strong data-path-to-node="9,0,0" data-index-in-node="0">Kurang Argument:</strong> Parameter yang nggak dapet jatah bakal bernilai <code data-path-to-node="9,0,0" data-index-in-node="65">undefined</code>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="9,1,0"><strong data-path-to-node="9,1,0" data-index-in-node="0">Lebih Argument:</strong> Argument sisanya bakal diabaikan (tapi tetap bisa diakses pakai trik khusus).</p>
+                </li>
+                </ul>
+                <div class="code-block ng-tns-c2107590554-1403 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQpQk">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-1403 ng-star-inserted"><span class="ng-tns-c2107590554-1403">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-1403 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-1403">
+                <div class="animated-opacity ng-tns-c2107590554-1403">
+                <pre class="ng-tns-c2107590554-1403"><code class="code-container formatted ng-tns-c2107590554-1403" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">cekData</span>(<span class="hljs-params">a, b</span>) </span>{
+                    <span class="hljs-built_in">console</span>.log(a, b);
+                }
+
+                cekData(<span class="hljs-string">"Fany"</span>); <span class="hljs-comment">// Output: Fany undefined (b nggak ada isinya)</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="11" />
+                <h3 data-path-to-node="12">3. Objek <code data-path-to-node="12" data-index-in-node="9">arguments</code> (Cara Klasik)</h3>
+                <p data-path-to-node="13">Di dalam setiap fungsi (kecuali <em data-path-to-node="13" data-index-in-node="32">Arrow Function</em>), ada objek sakti bawaan JavaScript bernama <strong data-path-to-node="13" data-index-in-node="91"><code data-path-to-node="13" data-index-in-node="91">arguments</code></strong>. Objek ini menampung <strong data-path-to-node="13" data-index-in-node="122">semua</strong> nilai yang kamu lempar, biarpun kamu nggak nulis parameternya di awal.</p>
+                <div class="code-block ng-tns-c2107590554-1404 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQpgk">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-1404 ng-star-inserted"><span class="ng-tns-c2107590554-1404">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-1404 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-1404">
+                <div class="animated-opacity ng-tns-c2107590554-1404">
+                <pre class="ng-tns-c2107590554-1404"><code class="code-container formatted ng-tns-c2107590554-1404" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">tambahSemua</span>() </span>{
+                    <span class="hljs-keyword">let</span> total = <span class="hljs-number">0</span>;
+                    <span class="hljs-comment">// 'arguments' bentuknya mirip array (tapi bukan array beneran)</span>
+                    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-built_in">arguments</span>.length; i++) {
+                        total += <span class="hljs-built_in">arguments</span>[i];
+                    }
+                    <span class="hljs-keyword">return</span> total;
+                }
+
+                <span class="hljs-built_in">console</span>.log(tambahSemua(<span class="hljs-number">10</span>, <span class="hljs-number">20</span>, <span class="hljs-number">30</span>, <span class="hljs-number">40</span>)); <span class="hljs-comment">// Output: 100</span>
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <blockquote data-path-to-node="15">
+                <p data-path-to-node="15,0"><strong data-path-to-node="15,0" data-index-in-node="0">Catatan:</strong> Di JavaScript modern, kita lebih disarankan pakai <strong data-path-to-node="15,0" data-index-in-node="59">Rest Parameter (<code data-path-to-node="15,0" data-index-in-node="75">...</code>)</strong> yang sudah kita bahas tadi karena lebih fleksibel (bisa pakai metode Array).</p>
+                </blockquote>
+                <hr data-path-to-node="16" />
+                <h3 data-path-to-node="17">4. Melempar Fungsi sebagai Argument (Callback)</h3>
+                <p data-path-to-node="18">Ini salah satu kekuatan utama JavaScript yang bakal sering kamu pakai di Dashboard (misalnya buat <em data-path-to-node="18" data-index-in-node="98">event listener</em> atau ambil data API). Kamu bisa masukin fungsi ke dalam fungsi lain!</p>
+                <div class="code-block ng-tns-c2107590554-1405 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQpwk">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-1405 ng-star-inserted"><span class="ng-tns-c2107590554-1405">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-1405 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-1405">
+                <div class="animated-opacity ng-tns-c2107590554-1405">
+                <pre class="ng-tns-c2107590554-1405"><code class="code-container formatted ng-tns-c2107590554-1405" data-test-id="code-content"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">prosesTransaksi</span>(<span class="hljs-params">total, callback</span>) </span>{
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Memproses transaksi sebesar: "</span> + total);
+                    callback(); <span class="hljs-comment">// Menjalankan fungsi yang dikirim sebagai argument</span>
+                }
+
+                prosesTransaksi(<span class="hljs-number">50000</span>, <span class="hljs-function"><span class="hljs-keyword">function</span>() </span>{
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">"Selesai! Notifikasi terkirim."</span>);
+                });
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="20" />
+                <h3 data-path-to-node="21">5. Tips Pro: Melempar Object sebagai Argument</h3>
+                <p data-path-to-node="22">Seperti yang sempat kita bahas di bagian parameter, melempar satu <strong data-path-to-node="22" data-index-in-node="66">Object</strong> sebagai argument jauh lebih aman daripada melempar banyak string/angka secara berurutan.</p>
+                <div class="code-block ng-tns-c2107590554-1406 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQqAk">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-1406 ng-star-inserted"><span class="ng-tns-c2107590554-1406">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-1406 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-1406">
+                <div class="animated-opacity ng-tns-c2107590554-1406">
+                <pre class="ng-tns-c2107590554-1406"><code class="code-container formatted ng-tns-c2107590554-1406" data-test-id="code-content"><span class="hljs-comment">// Memanggil dengan object argument</span>
+                updateWebsite({
+                    <span class="hljs-attr">url</span>: <span class="hljs-string">"fanyganesta.github.io"</span>,
+                    <span class="hljs-attr">theme</span>: <span class="hljs-string">"dark"</span>,
+                    <span class="hljs-attr">isSEO</span>: <span class="hljs-literal">true</span>
+                });
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <p data-path-to-node="24">Dengan begini, kamu nggak perlu hafal urutannya. Yang penting nama kuncinya (<em data-path-to-node="24" data-index-in-node="77">key</em>) sesuai.</p>
+                <hr data-path-to-node="25" />
+                <h3 data-path-to-node="26">Ringkasan Buat Kamu:</h3>
+                <ul data-path-to-node="27">
+                <li>
+                <p data-path-to-node="27,0,0"><strong data-path-to-node="27,0,0" data-index-in-node="0">Argument</strong>: Nilai nyata yang dimasukkan saat panggil fungsi.</p>
+                </li>
+                <li>
+                <p data-path-to-node="27,1,0"><strong data-path-to-node="27,1,0" data-index-in-node="0">Flexible</strong>: Boleh kurang (jadi <code data-path-to-node="27,1,0" data-index-in-node="29">undefined</code>) atau lebih (diabaikan).</p>
+                </li>
+                <li>
+                <p data-path-to-node="27,2,0"><strong data-path-to-node="27,2,0" data-index-in-node="0"><code data-path-to-node="27,2,0" data-index-in-node="0">arguments</code></strong>: Objek bawaan buat ngintip semua argument yang masuk.</p>
+                </li>
+                <li>
+                <p data-path-to-node="27,3,0"><strong data-path-to-node="27,3,0" data-index-in-node="0">Versatile</strong>: Bisa berupa tipe data apa pun, termasuk fungsi lain.</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

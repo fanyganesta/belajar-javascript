@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Javascript</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container-fluid d-flex flex-column p-0 vh-100">
+        <header class="sticky-top">
+            <div class="navbar navbar-expand-md navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <div class="navbar-brand">
+                        Belajar Js
+                    </div>
+
+                    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#sidebar" type="button">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container-fluid d-flex p-0 flex-grow-1 overflow-hidden">
+            <div class="offcanvas-md" id="sidebar">
+                <div class="bg-dark text-light h-100 p-3 overflow-y-auto" style="width: 260px">
+                    <div id="aside" class="d-flex flex-column">
+                        <script>
+                            fetch('sidebar.html').then(response => response.text()).then(data => {
+                                document.getElementById('aside').innerHTML = data;
+
+                                const CurrentPage = window.location.pathname.split('/').pop() || 'index.html';
+                                const Links = document.querySelectorAll('.nav a');
+
+                                Links.forEach(link =>{
+                                    if(CurrentPage == 'index.html'){
+                                        document.querySelector('a[href^="1-1-a.html"]').classList.add('active');
+                                        let a = document.querySelector('a[href^="1-1-a.html"]').parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                        
+                                    }else if(CurrentPage == link.getAttribute('href')){
+                                        link.classList.add('active');
+
+                                        let a = link.parentElement.parentElement.parentElement;
+                                        a.classList.remove('collapse');
+                                    }
+                                });
+                            })
+                        </script>
+                    </div>
+                </div>
+            </div>
+
+            <main class="container-fluid flex-grow-1 py-4 flex-grow-1 overflow-y-auto">
+                <p data-path-to-node="0">Kita masuk ke <strong data-path-to-node="0" data-index-in-node="25"><code data-path-to-node="0" data-index-in-node="25">for...in</code></strong>. Kalau sebelumnya kita sudah bahas loop yang fokus ke urutan atau angka, <code data-path-to-node="0" data-index-in-node="107">for...in</code> ini punya spesialisasi khusus: <strong data-path-to-node="0" data-index-in-node="147">mengintip isi di dalam Object.</strong></p>
+                <p data-path-to-node="1">Di proyek <strong data-path-to-node="1" data-index-in-node="10">Dashboard</strong> kamu, ini bakal berguna banget kalau kamu punya data profil user atau settingan aplikasi yang bentuknya bukan daftar (array), tapi pasangan "Kunci &amp; Nilai" (<em data-path-to-node="1" data-index-in-node="177">Key &amp; Value</em>).</p>
+                <hr data-path-to-node="2" />
+                <h3 data-path-to-node="3">1. Apa itu <code data-path-to-node="3" data-index-in-node="11">for...in</code>?</h3>
+                <p data-path-to-node="4">Loop ini digunakan untuk mengulangi semua <strong data-path-to-node="4" data-index-in-node="42">properti</strong> (key) yang bisa dihitung dari sebuah <strong data-path-to-node="4" data-index-in-node="88">Object</strong>. Sederhananya, dia bakal keliling ke semua "pintu" di dalam sebuah rumah (object) dan kasih tahu kamu nama ruangannya.</p>
+                <p data-path-to-node="5"><strong data-path-to-node="5" data-index-in-node="0">Strukturnya:</strong></p>
+                <div class="code-block ng-tns-c2107590554-537 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ8wM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-537 ng-star-inserted"><span class="ng-tns-c2107590554-537">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-537 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-537">
+                <div class="animated-opacity ng-tns-c2107590554-537">
+                <pre class="ng-tns-c2107590554-537"><code class="code-container formatted ng-tns-c2107590554-537" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> object) {
+                    <span class="hljs-comment">// Kode yang dijalankan untuk setiap properti</span>
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="7" />
+                <h3 data-path-to-node="8">2. Contoh Kasus: Data Transaksi</h3>
+                <p data-path-to-node="9">Bayangkan kamu punya satu data transaksi dari database PHP-mu dalam bentuk object:</p>
+                <div class="code-block ng-tns-c2107590554-538 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ9AM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-538 ng-star-inserted"><span class="ng-tns-c2107590554-538">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-538 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-538">
+                <div class="animated-opacity ng-tns-c2107590554-538">
+                <pre class="ng-tns-c2107590554-538"><code class="code-container formatted ng-tns-c2107590554-538" data-test-id="code-content"><span class="hljs-keyword">const</span> transaksi = {
+                    <span class="hljs-attr">id</span>: <span class="hljs-string">"TRX001"</span>,
+                    <span class="hljs-attr">customer</span>: <span class="hljs-string">"Fany Ganesta"</span>,
+                    <span class="hljs-attr">total</span>: <span class="hljs-number">500000</span>,
+                    <span class="hljs-attr">status</span>: <span class="hljs-string">"Lunas"</span>
+                };
+
+                <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> properti <span class="hljs-keyword">in</span> transaksi) {
+                    <span class="hljs-comment">// 'properti' akan berisi: id, customer, total, status</span>
+                    <span class="hljs-comment">// transaksi[properti] akan berisi nilainya</span>
+                    <span class="hljs-built_in">console</span>.log(<span class="hljs-string">`<span class="hljs-subst">${properti}</span>: <span class="hljs-subst">${transaksi[properti]}</span>`</span>);
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="11" />
+                <h3 data-path-to-node="12">3. Kenapa Tidak Pakai <code data-path-to-node="12" data-index-in-node="22">for</code> Biasa?</h3>
+                <p data-path-to-node="13">Object itu tidak punya "nomor urut" atau indeks seperti Array (<code data-path-to-node="13" data-index-in-node="63">0, 1, 2...</code>). Object itu isinya acak. Jadi, kamu tidak bisa pakai <code data-path-to-node="13" data-index-in-node="128">i &lt; object.length</code> karena Object tidak punya properti <code data-path-to-node="13" data-index-in-node="181">.length</code>. Di sinilah <code data-path-to-node="13" data-index-in-node="201">for...in</code> jadi pahlawan.</p>
+                <hr data-path-to-node="14" />
+                <h3 data-path-to-node="15">4. Bisakah Digunakan untuk Array?</h3>
+                <p data-path-to-node="16">Bisa, tapi <strong data-path-to-node="16" data-index-in-node="11">SANGAT TIDAK DISARANKAN</strong>.</p>
+                <p data-path-to-node="17">Kalau kamu pakai <code data-path-to-node="17" data-index-in-node="17">for...in</code> di Array, dia bakal mengambil <strong data-path-to-node="17" data-index-in-node="56">indeksnya</strong> (0, 1, 2) sebagai string, bukan nilainya. Selain itu, kalau ada properti tambahan di Array tersebut, <code data-path-to-node="17" data-index-in-node="167">for...in</code> bakal ikut ngambil, dan itu bisa bikin bug di kodinganmu.</p>
+                <ul data-path-to-node="18">
+                <li>
+                <p data-path-to-node="18,0,0"><strong data-path-to-node="18,0,0" data-index-in-node="0">Pake <code data-path-to-node="18,0,0" data-index-in-node="5">for...in</code></strong> -&gt; Untuk <strong data-path-to-node="18,0,0" data-index-in-node="23">Object</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="18,1,0"><strong data-path-to-node="18,1,0" data-index-in-node="0">Pake <code data-path-to-node="18,1,0" data-index-in-node="5">for...of</code> atau <code data-path-to-node="18,1,0" data-index-in-node="19">for</code> biasa</strong> -&gt; Untuk <strong data-path-to-node="18,1,0" data-index-in-node="38">Array</strong>.</p>
+                </li>
+                </ul>
+                <hr data-path-to-node="19" />
+                <h3 data-path-to-node="20">5. Tips Pro: Mengecek Properti Milik Sendiri</h3>
+                <p data-path-to-node="21">Kadang sebuah object punya "warisan" properti dari <em data-path-to-node="21" data-index-in-node="51">prototype</em>-nya. Agar kamu cuma ambil data yang emang ada di object itu saja, biasanya dikombinasikan dengan <code data-path-to-node="21" data-index-in-node="158">hasOwnProperty</code>:</p>
+                <div class="code-block ng-tns-c2107590554-539 ng-animate-disabled ng-trigger ng-trigger-codeBlockRevealAnimation" data-hveid="0" data-ved="0CAAQhtANahgKEwiV0cC6m6OTAxUAAAAAHQAAAAAQ9QM">
+                <div class="code-block-decoration header-formatted gds-title-s ng-tns-c2107590554-539 ng-star-inserted"><span class="ng-tns-c2107590554-539">JavaScript</span>
+                <div class="buttons ng-tns-c2107590554-539 ng-star-inserted">&nbsp;</div>
+                </div>
+                <div class="formatted-code-block-internal-container ng-tns-c2107590554-539">
+                <div class="animated-opacity ng-tns-c2107590554-539">
+                <pre class="ng-tns-c2107590554-539"><code class="code-container formatted ng-tns-c2107590554-539" data-test-id="code-content"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> transaksi) {
+                    <span class="hljs-keyword">if</span> (transaksi.hasOwnProperty(key)) {
+                        <span class="hljs-built_in">console</span>.log(key + <span class="hljs-string">" adalah data asli transaksi."</span>);
+                    }
+                }
+                </code></pre>
+                </div>
+                </div>
+                </div>
+                <hr data-path-to-node="23" />
+                <h3 data-path-to-node="24">Ringkasan Buat Kamu:</h3>
+                <ul data-path-to-node="25">
+                <li>
+                <p data-path-to-node="25,0,0"><strong data-path-to-node="25,0,0" data-index-in-node="0"><code data-path-to-node="25,0,0" data-index-in-node="0">for...in</code></strong> = Ahlinya <strong data-path-to-node="25,0,0" data-index-in-node="19">Object</strong>.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,1,0">Dia mengambil <strong data-path-to-node="25,1,0" data-index-in-node="14">Key</strong> (nama properti), bukan nilainya langsung.</p>
+                </li>
+                <li>
+                <p data-path-to-node="25,2,0">Sangat pas buat bikin tampilan "Detail Transaksi" atau "Profil User" di dashboard kamu secara otomatis tanpa perlu tulis satu-satu nama field-nya</p>
+                </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
